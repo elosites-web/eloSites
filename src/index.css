@@ -2422,3 +2422,17 @@ html {
 .home-offer a:hover { text-decoration: underline; }
 .home-offer-example { padding: clamp(1.3rem, 3vw, 2.2rem); background: #0e162b; border: 1px solid #303b54; border-radius: 1.35rem; }
 @media (max-width: 720px) { .home-offer { grid-template-columns: 1fr; } }
+
+.static-page {
+  max-width: 64rem;
+  margin: auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  line-height: 1.65;
+}
+.static-page nav, .static-page footer { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.static-page main { margin-block: 3rem; }
+.static-page h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; }
+.static-page h2 { margin-top: 1.5rem; font-size: 1.4rem; }
+.static-page p { margin-block: 1rem; }
+.static-page a { color: #9edfff; text-decoration: underline; }
+.static-page img { max-width: 100%; height: auto; }

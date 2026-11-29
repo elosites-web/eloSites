@@ -1,3 +1,4 @@
+import { followInApp } from '../sitePages';
 import React, { useEffect } from 'react';
 import {
   ArrowLeft,
@@ -60,15 +61,15 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10 relative z-10">
         {/* Barra superior acessível de navegação (próxima ao topo) */}
         <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-[#090e26] border border-blue-500/30 shadow-xl shadow-black/60">
-          <button
-            type="button"
-            onClick={onBack}
+          <a
+            href="/portfolio/"
+            onClick={event => followInApp(event, onBack)}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 border border-blue-400/40 hover:border-blue-300 transition-all cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             aria-label="Voltar para o Portfólio de Trabalhos"
           >
             <ArrowLeft className="w-4 h-4 text-blue-400" />
             <span>Voltar ao Portfólio</span>
-          </button>
+          </a>
 
           {/* Breadcrumb e Status */}
           <div className="flex items-center gap-2 sm:gap-3 flex-wrap text-xs sm:text-sm">
@@ -376,14 +377,14 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={onBack}
+            <a
+              href="/portfolio/"
+              onClick={event => followInApp(event, onBack)}
               className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 border border-blue-400/40 transition-colors cursor-pointer shadow-sm"
             >
               <ArrowLeft className="w-4 h-4 text-blue-400" />
               <span>Voltar ao Portfólio</span>
-            </button>
+            </a>
 
             <a
               href={whatsappUrl(projectWhatsappMessage)}

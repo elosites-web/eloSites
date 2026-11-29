@@ -1,0 +1,76 @@
+"""Run after npm run build with python tests/portfolio_pages.py."""
+from urllib.parse import urlsplit
+import unittest
+import xml.etree.ElementTree as ET
+
+from playwright.sync_api import expect
+from site_browser import BrowserSite
+
+
+PROJECTS = ("jv-salvaia", "toledo-seguranca", "garagem-mailasque", "duelo-fim-de-ano")
+ORIGIN = "https://elosites.ia.br"
+
+
+class PortfolioPages(BrowserSite):
+    @property
+    def base(self):
+        return f"http://127.0.0.1:{self.server.server_port}"
+
+    def test_html_links_sitemap_and_previews_without_javascript(self):
+        page = self.browser.new_page(java_script_enabled=False)
+        paths = ["/", "/servicos/", "/portfolio/"] + [f"/portfolio/{p}/" for p in PROJECTS]
+        xml = page.request.get(self.base + "/sitemap.xml").text()
+        self.assertEqual([n.text for n in ET.fromstring(xml).findall(".//{*}loc")], [ORIGIN + p for p in paths])
+        titles = set()
+        images = set()
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertEqual(page.goto(self.base + path).status, 200)
+                expect(page.get_by_role("heading", level=1)).to_be_visible()
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", ORIGIN + path)
+                expect(page.locator('meta[property="og:url"]')).to_have_attribute("content", ORIGIN + path)
+                titles.add(page.title())
+                if path == "/portfolio/":
+                    for p in PROJECTS:
+                        expect(page.locator(f'main a[href="/portfolio/{p}/"]')).to_be_visible()
+                elif path.startswith("/portfolio/"):
+                    expect(page.get_by_role("heading", name="Desafio")).to_be_visible()
+                    expect(page.get_by_role("heading", name="Solução")).to_be_visible()
+                    image = page.locator('meta[property="og:image"]').get_attribute("content")
+                    response = page.request.get(self.base + urlsplit(image).path)
+                    self.assertEqual(response.status, 200)
+                    self.assertEqual(response.headers["content-type"], "image/jpeg")
+                    images.add(image)
+        self.assertEqual(len(titles), len(paths))
+        self.assertEqual(len(images), len(PROJECTS))
+        self.assertEqual(page.request.get(self.base + "/portfolio/projeto-inexistente/").status, 404)
+        self.assertIn("noindex", page.request.get(self.base + "/cartao/").text())
+        page.close()
+
+    def test_old_links_direct_access_reload_and_history(self):
+        page = self.browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        for project in PROJECTS:
+            path = f"/portfolio/{project}/"
+            page.goto(self.base + "/?utm_source=teste#case/" + project)
+            expect(page).to_have_url(self.base + path + "?utm_source=teste")
+            expect(page.locator("#case-detail-page h1")).to_be_visible()
+            page.reload()
+            expect(page.locator("#case-detail-page h1")).to_be_visible()
+            expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", ORIGIN + path)
+            expect(page.locator('meta[property="og:image"]')).to_have_attribute("content", ORIGIN + "/portfolio-previas/" + project + ".jpg")
+        page.goto(self.base + "/#case-jv-salvaia-mobile")
+        expect(page).to_have_url(self.base + "/portfolio/jv-salvaia/#mobile")
+        expect(page.locator("#project-image-view")).to_be_visible()
+        page.goto(self.base + "/#portfolio")
+        expect(page).to_have_url(self.base + "/portfolio/")
+        page.locator('a[href="/portfolio/toledo-seguranca/"]').filter(has_text="Ver o projeto").click()
+        expect(page.locator("#case-detail-page h1")).to_have_text("Toledo Segurança")
+        page.go_back()
+        expect(page.locator("#portfolio")).to_be_visible()
+        page.go_forward()
+        expect(page.locator("#case-detail-page h1")).to_be_visible()
+        page.close()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,3 +1,4 @@
+import { followInApp, screenUrl } from '../sitePages';
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { EloLogo } from './EloLogo';
@@ -220,9 +221,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   const selectSection = (event: React.MouseEvent<HTMLAnchorElement>, id: ScreenId) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    onSelectScreen(id);
+    followInApp(event, () => onSelectScreen(id));
   };
 
   // Botão com identidade visual do logotipo ēloSites
@@ -329,7 +328,7 @@ export const Header: React.FC<HeaderProps> = ({
                   return (
                     <a
                       key={item.id}
-                      href={`#${item.id}`}
+                      href={screenUrl(item.id)}
                       ref={isActive ? activeDesktopItemRef : undefined}
                       onClick={(event) => selectSection(event, item.id)}
                       onPointerEnter={() => preloadScreen(item.id)}
@@ -395,7 +394,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="w-full flex justify-center"
                   >
                     <a
-                      href={`#${screen.id}`}
+                      href={screenUrl(screen.id)}
                       ref={isActive ? activeMenuItemRef : undefined}
                       onClick={(event) => selectSection(event, screen.id)}
                       onPointerEnter={() => preloadScreen(screen.id)}

@@ -6,6 +6,12 @@ from playwright.sync_api import expect
 from site_browser import BrowserSite
 
 
+def screen_url(route):
+    if route == "inicio":
+        return "/"
+    return f"/{route}/" if route in ("servicos", "portfolio") else f"/#{route}"
+
+
 class NavigationTests(BrowserSite):
     @contextmanager
     def page_at(self, path, width=1440, height=900):
@@ -24,7 +30,7 @@ class NavigationTests(BrowserSite):
     def active(self, nav, route):
         selection = nav.locator('a[aria-current="page"]')
         expect(selection).to_have_count(1)
-        expect(selection).to_have_attribute("href", "#" + route)
+        expect(selection).to_have_attribute("href", screen_url(route))
         return selection
 
     def test_mobile_reopening_history_and_resize(self):
@@ -35,9 +41,9 @@ class NavigationTests(BrowserSite):
             for target in ("servicos", "avaliacoes", "orcamento", "portfolio", "faq"):
                 opener.click()
                 expect(self.active(drawer, current)).to_be_focused()
-                drawer.locator(f'a[href="#{target}"]').click()
+                drawer.locator(f'a[href="{screen_url(target)}"]').click()
                 expect(drawer).to_have_count(0)
-                self.assertEqual(page.url.split("#")[-1], target)
+                self.assertTrue(page.url.endswith(screen_url(target)))
                 current = target
             page.go_back()
             opener.click()
@@ -57,17 +63,17 @@ class NavigationTests(BrowserSite):
             nav = page.get_by_role("navigation", name="Navegação institucional")
             expect(page.locator("#project-image-view")).to_be_visible()
             self.active(nav, "portfolio")
-            nav.locator('a[href="#servicos"]').click()
+            nav.locator('a[href="/servicos/"]').click()
             self.active(nav, "servicos")
-            nav.locator('a[href="#avaliacoes"]').click()
+            nav.locator('a[href="/#avaliacoes"]').click()
             self.active(nav, "avaliacoes")
             page.go_back()
             self.active(nav, "servicos")
             page.go_back()
             expect(page.locator("#project-image-view")).to_be_visible()
             self.active(nav, "portfolio")
-            page.evaluate("""() => ['faq','portfolio','inicio'].forEach(id =>
-                document.querySelector('header nav a[href="#' + id + '"]').click())""")
+            page.evaluate("""() => ['/#faq','/portfolio/','/'].forEach(url =>
+                document.querySelector('header nav a[href="' + url + '"]').click())""")
             self.active(nav, "inicio")
             expect(page.locator("#inicio")).to_be_visible()
 
@@ -76,7 +82,7 @@ class NavigationTests(BrowserSite):
             expect(page.locator("#home-offer-title")).to_be_visible()
             expect(page.locator("#fundador")).to_have_count(0)
             nav = page.get_by_role("navigation", name="Navegação institucional")
-            nav.locator('a[href="#faq"]').click()
+            nav.locator('a[href="/#faq"]').click()
             expect(page.locator("#technical-specialties-heading")).to_be_attached()
             ids = page.locator("#faq, #contato, #fundador, #base-tecnica-especialidades").evaluate_all(
                 "(elements) => elements.map(e => e.id)")

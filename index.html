@@ -4,13 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Title & Meta Primários -->
-    <title>Criação de sites em Jundiaí para todo o Brasil | ēloSites</title>
-    <meta name="description" content="Mostre o que você vende e receba pedidos pelo WhatsApp. A ēloSites cria sites e landing pages em Jundiaí (SP) para pequenos negócios de todo o Brasil." />
-    
-    <!-- Checklist SEO Item 3: Canonical Tag Oficial -->
-    <link rel="canonical" href="https://elosites.ia.br/" />
-    
+    <!-- page-meta -->
     <!-- Checklist SEO Item 2 & Robots -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
@@ -23,40 +17,26 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     
-    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://elosites.ia.br/" />
-    <meta property="og:title" content="Criação de sites em Jundiaí para todo o Brasil | ēloSites" />
-    <meta property="og:description" content="Mostre o que você vende e receba pedidos pelo WhatsApp. A ēloSites cria sites e landing pages em Jundiaí (SP) para pequenos negócios de todo o Brasil." />
-    <meta property="og:image" content="https://elosites.ia.br/og-image.png" />
-    <meta property="og:image:secure_url" content="https://elosites.ia.br/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Criação de sites em Jundiaí para todo o Brasil | ēloSites" />
     <meta property="og:site_name" content="ēloSites" />
     <meta property="og:locale" content="pt_BR" />
-
-    <!-- Twitter Cards -->
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://elosites.ia.br/" />
-    <meta name="twitter:title" content="Criação de sites em Jundiaí para todo o Brasil | ēloSites" />
-    <meta name="twitter:description" content="Mostre o que você vende e receba pedidos pelo WhatsApp. A ēloSites cria sites e landing pages em Jundiaí (SP) para pequenos negócios de todo o Brasil." />
-    <meta name="twitter:image" content="https://elosites.ia.br/og-image.png" />
-
     <!-- PWA Web App Manifest & Theme -->
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#050814" />
 
     <link rel="preload" as="font" type="font/woff2" href="/fonts/plusjakartasans-normal.woff2" crossorigin />
 
-    <!-- Checklist SEO Item 6: Dados Estruturados Schema.org (ProfessionalService / LocalBusiness) -->
+    <!-- Checklist SEO Item 6: Dados Estruturados Schema.org (Organization) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "ProfessionalService",
+          "@type": "Organization",
+          "sameAs": ["https://www.instagram.com/elosites.ia/"],
           "@id": "https://elosites.ia.br/#organization",
           "name": "ēloSites",
           "url": "https://elosites.ia.br",
@@ -110,8 +90,7 @@
     </script>
   </head>
   <body class="bg-[#050814] text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
-    <div id="root"></div>
-    <noscript><p>A ēloSites cria sites em Jundiaí para pequenos negócios de todo o Brasil. Apresente seus produtos e receba pedidos pelo WhatsApp. <a href="/cartao/">Fale com Everton e peça seu orçamento.</a></p></noscript>
+    <div id="root"><!-- page-content --></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

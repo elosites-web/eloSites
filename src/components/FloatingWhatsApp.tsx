@@ -194,7 +194,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({
             <div className="flex items-center justify-between gap-1.5">
               <div className="flex items-center gap-2 min-w-0">
                 <a
-                  href="#inicio"
+                  href="/"
                   onClick={(e) => {
                     e.preventDefault();
                     window.location.hash = 'inicio';
