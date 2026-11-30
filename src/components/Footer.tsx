@@ -1,3 +1,4 @@
+import { screenUrl } from '../sitePages';
 import React from 'react';
 import { EloLogo, logoSrcSet } from './EloLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -134,7 +135,7 @@ export const Footer: React.FC<FooterProps> = ({
                 return (
                   <li key={item.id}>
                     <a
-                      href={item.href}
+                      href={screenUrl(item.href.slice(1))}
                       aria-current={isActive ? 'page' : undefined}
                       className={`text-left transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] duration-200 relative flex items-center gap-2 py-0.5 cursor-pointer group hover:-translate-y-0.5 hover:translate-x-1 ${
                         isActive
@@ -158,14 +159,13 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Serviços e Formatos */}
           <div className="md:col-span-4 space-y-3">
-            <button
-              type="button"
-              onClick={() => handleSelectInstitutionalScreen('servicos')}
+            <a
+              href="/servicos/"
               className="text-left text-xs font-mono font-semibold uppercase tracking-wider text-slate-200 hover:text-cyan-300 transition-colors cursor-pointer group flex items-center gap-1.5"
             >
               <span>Serviços de Desenvolvimento</span>
               <span className="text-cyan-400 group-hover:translate-x-1 transition-transform">→</span>
-            </button>
+            </a>
             <p className="text-[13px] text-slate-300/90 leading-relaxed">
               Criação de landing pages focadas em contato e conversão pelo WhatsApp, e sites institucionais completos para apresentar sua empresa com credibilidade.
             </p>

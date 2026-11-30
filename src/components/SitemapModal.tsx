@@ -1,36 +1,24 @@
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import { generateSitemapXml, indexedPaths } from '../sitemap';
+import { projectUrl, screenUrl, SITE_ORIGIN } from '../sitePages';
+import { PORTFOLIO_PROJECTS } from '../portfolioData';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Copy, Check, Download, ExternalLink, Globe, FileCode2, ListTree, HelpCircle } from 'lucide-react';
-import { SCREENS, ScreenId } from '../types';
+import { SCREENS } from '../types';
 
 interface SitemapModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onNavigateToScreen?: (screenId: ScreenId) => void;
 }
 
-export interface SitemapEntry {
-  path: string;
-  url: string;
-  screenId: ScreenId;
-  title: string;
-  isCanonicalIndexable: boolean;
-}
-
-export const generateSitemapXml = (baseUrl: string): string => {
-  const cleanBase = baseUrl.replace(/\/+$/, '');
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${cleanBase}/</loc>
-  </url>
-</urlset>`;
-};
+const sitemapXml = generateSitemapXml();
+const sitemapEntries = [
+  ...SCREENS.map(screen => ({ path: screenUrl(screen.id), title: screen.title })),
+  ...PORTFOLIO_PROJECTS.map(project => ({ path: projectUrl(project.id), title: project.title })),
+].map(entry => ({ ...entry, url: SITE_ORIGIN + entry.path, isCanonicalIndexable: indexedPaths.includes(entry.path) }));
 
 export const SitemapModal: React.FC<SitemapModalProps> = ({
   isOpen,
   onClose,
-  onNavigateToScreen,
 }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -41,29 +29,6 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
   useEffect(() => {
     onCloseRef.current = onClose;
   });
-
-  const baseUrl = useMemo(() => {
-    if (typeof window !== 'undefined' && window.location.origin) {
-      return window.location.origin;
-    }
-    return 'https://elosites.ia.br';
-  }, []);
-
-  const sitemapXml = useMemo(() => generateSitemapXml(baseUrl), [baseUrl]);
-
-  const sitemapEntries: SitemapEntry[] = useMemo(() => {
-    const cleanBase = baseUrl.replace(/\/+$/, '');
-    return SCREENS.map((s) => {
-      const isHome = s.id === 'inicio';
-      return {
-        path: isHome ? '/' : `/#${s.id}`,
-        url: isHome ? `${cleanBase}/` : `${cleanBase}/#${s.id}`,
-        screenId: s.id,
-        title: s.title,
-        isCanonicalIndexable: isHome,
-      };
-    });
-  }, [baseUrl]);
 
   // Acessibilidade: Trava de foco e ESC
   useEffect(() => {
@@ -224,7 +189,7 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
               }`}
             >
               <ListTree className="w-3.5 h-3.5" />
-              <span>URL Canônica & Seções ({sitemapEntries.length})</span>
+              <span>Páginas e seções ({sitemapEntries.length})</span>
             </button>
             <button
               type="button"
@@ -277,8 +242,8 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
           {activeTab === 'xml' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs text-slate-400">
-                <span>Arquivo XML oficial contendo exclusivamente a URL canônica indexável</span>
-                <span className="font-mono text-indigo-300">1 URL canônica indexável</span>
+                <span>Páginas incluídas no sitemap</span>
+                <span className="font-mono text-indigo-300">{indexedPaths.length} URLs</span>
               </div>
               <div className="relative rounded-xl border border-slate-800 bg-[#070B14] p-4 overflow-x-auto text-xs font-mono leading-relaxed text-slate-300 shadow-inner">
                 <pre className="whitespace-pre">
@@ -291,7 +256,7 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
           {activeTab === 'routes' && (
             <div className="space-y-3">
               <p className="text-xs text-slate-400">
-                URL canônica principal indexável pelos motores de busca e âncoras internas de navegação da SPA:
+                Páginas e seções do site
               </p>
               <div className="grid grid-cols-1 gap-2.5">
                 {sitemapEntries.map((entry, idx) => (
@@ -323,23 +288,15 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
                           {entry.isCanonicalIndexable ? 'Canônica' : 'Seção'}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (onNavigateToScreen) {
-                            onNavigateToScreen(entry.screenId);
-                            onClose();
-                          } else {
-                            window.location.hash = entry.screenId;
-                            onClose();
-                          }
-                        }}
+                      <a
+                        href={entry.path}
+                        onClick={onClose}
                         className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
                         title={`Navegar para ${entry.title}`}
                         aria-label={`Navegar para ${entry.title}`}
                       >
                         <ExternalLink className="w-4 h-4" />
-                      </button>
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -355,7 +312,7 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
                   Passo a passo para envio no Google Search Console
                 </h4>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Envie seu sitemap diretamente para que o Google indexe a URL canônica oficial da aplicação após a publicação.
+                  Envie seu sitemap diretamente para informar ao Google quais páginas você quer indexar após a publicação.
                 </p>
               </div>
 
@@ -370,7 +327,7 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
                   <strong className="text-white">Envie o arquivo:</strong> no campo "Adicionar um novo sitemap", digite exatamente <code className="bg-slate-800 text-indigo-300 px-1.5 py-0.5 rounded font-mono">sitemap.xml</code> e clique no botão <strong>Enviar</strong>.
                 </li>
                 <li className="p-3 rounded-lg bg-slate-900/60 border border-slate-800">
-                  <strong className="text-white">Status de sucesso:</strong> o Google exibirá o status em verde com a URL canônica principal descoberta sem erros de fragmentos (#).
+                  <strong className="text-white">Status de sucesso:</strong> o Google exibirá o status em verde com as URLs descobertas sem erros de fragmentos (#).
                 </li>
               </ol>
 
@@ -401,7 +358,7 @@ export const SitemapModal: React.FC<SitemapModalProps> = ({
         {/* Modal Footer */}
         <div className="p-4 border-t border-slate-800 bg-slate-950/70 flex flex-wrap items-center justify-between gap-3 text-xs">
           <span className="text-slate-400 text-[11px]">
-            Arquivo estático correspondente em <code className="font-mono text-indigo-300">/public/sitemap.xml</code>
+            Endereço do sitemap <code className="font-mono text-indigo-300">/sitemap.xml</code>
           </span>
           <button
             type="button"

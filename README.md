@@ -41,7 +41,7 @@ Antes de qualquer commit na `main`, rode `npm run lint` e `npm run build`. Os do
 
 ```
 index.html            Meta tags, SEO, JSON-LD e preloads
-public/               Imagens, favicons, manifest, robots, sitemap, sw.js e _headers
+public/               Imagens, favicons, manifest, robots, sw.js e _headers
 src/
   main.tsx            Entrada; define o nível de movimento (data-motion-tier) e registra o SW
   App.tsx             Roteador por telas, atalhos de teclado e carregamento sob demanda
@@ -55,7 +55,7 @@ src/
 
 ## Como o site funciona
 
-- **Telas em vez de rotas.** A navegação troca de tela por hash (`#home`, `#inicio`, `#portfolio`, `#servicos`, `#processo`, `#orcamento`, `#faq`, `#parceria-trafego`), definido em `SCREENS` (`src/types.ts`). Telas secundárias e modais são carregados sob demanda.
+- **URLs públicas.** O build gera HTML para a home, `/servicos/`, `/portfolio/` e cada projeto do catálogo, além de `/sitemap.xml`. As outras telas usam fragmentos. Os links antigos continuam funcionando. O cartão fica em `/cartao/`.
 - **Níveis de movimento.** `getMotionTier()` classifica o dispositivo em `full`, `lite` ou `none`. Efeitos pesados (inclinação 3D dos cards, parallax, marquee) só rodam no `full`; `prefers-reduced-motion`, economia de dados, aparelhos fracos e navegadores embutidos (Instagram, Facebook, TikTok, Line) recebem versões mais leves.
 - **Botão do WhatsApp.** O botão flutuante e o balão ficam em `src/components/FloatingWhatsApp.tsx`. O horário de resposta (segunda a sexta, 09h às 18h) só muda a cor e a mensagem do balão.
 - **Compartilhar cartão (opcional).** A página estática `/cartao/` tem o botão "Compartilhar cartão" (`#share-card`). Ele usa a Web Share API quando disponível e, nos demais casos (inclusive navegadores embutidos do Instagram e do Facebook), abre um painel acessível com WhatsApp, Facebook, Instagram (abre o Instagram e copia o link) e copiar link. A imagem de compartilhamento fica em `public/cartao/og-cartao.png` (1200x630). O destino do Instagram é configurável em `INSTAGRAM_PROFILE_URL`, no script da própria página. O botão X no topo fecha o cartão e leva de volta ao card do fundador em `/#fundador`. O recurso é opcional e não interfere no restante do site; sem JavaScript, o botão de compartilhar cai no WhatsApp.
@@ -71,7 +71,7 @@ src/
 | Projetos do portfólio e imagens | `src/components/PortfolioSection.tsx` e `public/portifolio-*.webp` |
 | Serviços | `src/components/ServicesSection.tsx` |
 | FAQ visível | `src/components/FaqSection.tsx` |
-| SEO, meta tags, JSON-LD | `index.html` |
+| SEO, prévias e dados estruturados | `src/sitePages.ts`, `scripts/staticPages.tsx`, `index.html` |
 
 **Atenção:** o número do WhatsApp aparece em dois lugares (`whatsappNumber` em `SITE_CONFIG` e `WHATSAPP_PHONE_NUMBER` em `src/whatsappMessages.ts`). Se o número mudar, altere os dois, além do JSON-LD no `index.html`.
 

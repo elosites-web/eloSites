@@ -1,5 +1,5 @@
 // Service Worker básico para ēloSites — Caching e Suporte Offline
-const CACHE_NAME = 'elosites-cache-v9';
+const CACHE_NAME = 'elosites-cache-v10';
 const CARD_PAGE_PATH = '/cartao/index.html';
 
 // Recursos estáticos essenciais do shell (sem imagens pesadas de OG ou fallback redundante)
@@ -99,7 +99,11 @@ self.addEventListener('fetch', (event) => {
 
           const cached = await caches.match(request);
           if (cached) return cached;
-          return caches.match('/index.html');
+          if (url.pathname === '/' || url.pathname === '/index.html') {
+            const home = await caches.match('/index.html');
+            if (home) return home;
+          }
+          return new Response('Página indisponível sem conexão.', { status: 503 });
         })
     );
     return;

@@ -1,3 +1,4 @@
+import { staticPages } from './scripts/staticPages';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
@@ -54,7 +55,8 @@ function cartaoFallbackPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), cartaoFallbackPlugin()],
+    appType: 'mpa' as const,
+    plugins: [react(), tailwindcss(), cartaoFallbackPlugin(), staticPages()],
     build: {
       target: 'es2019',
       rollupOptions: {

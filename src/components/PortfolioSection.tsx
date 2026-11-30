@@ -1,3 +1,4 @@
+import { followInApp, projectUrl } from '../sitePages';
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { shouldReduceMedia } from '../mediaPrefs';
@@ -266,14 +267,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Rodapé do Card com Ações */}
           <div className="pt-3 border-t border-blue-500/20 flex flex-wrap items-center justify-between gap-2.5 w-full">
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => onOpenCase(project.id)}
+              <a
+                href={projectUrl(project.id)}
+                onClick={event => followInApp(event, () => onOpenCase(project.id))}
                 className="cta-primary inline-flex items-center justify-center text-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-md cursor-pointer group/casebtn"
               >
                 <span>Ver o projeto</span>
                 <ArrowRight className="w-3.5 h-3.5 text-white transition-transform group-hover/casebtn:translate-x-0.5" />
-              </button>
+              </a>
 
               <a
                 href={project.href}
@@ -362,7 +363,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <span>PORTFÓLIO DE PROJETOS REAIS</span>
             </div>
             <SplitLines
-              as="h2"
+              as="h1"
               text="Sites reais no ar para apresentar seu negócio"
               className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance leading-tight"
             />
@@ -459,14 +460,14 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
               <div className="card-action-cluster flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0 pt-2 lg:pt-0">
                 {onNavigateToServices && (
-                  <button
-                    type="button"
-                    onClick={onNavigateToServices}
+                  <a
+                    href="/servicos/"
+                    onClick={event => followInApp(event, onNavigateToServices)}
                     className="w-full sm:w-auto inline-flex items-center justify-center text-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 border border-blue-300/50 shadow-lg shadow-blue-900/60 hover:shadow-[0_0_24px_rgba(59,130,246,0.6)] active:scale-[0.98] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     <span className="text-center font-bold text-white drop-shadow-sm">Ver Formatos & Condições</span>
                     <ArrowRight className="w-4 h-4 text-white" />
-                  </button>
+                  </a>
                 )}
                 <MagneticButton
                   href={whatsappInquiryUrl}

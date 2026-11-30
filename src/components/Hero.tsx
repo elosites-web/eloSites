@@ -1,3 +1,4 @@
+import { followInApp } from '../sitePages';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   motion,
@@ -251,18 +252,6 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
     };
   }, [activeTab, isReduced]);
 
-  const handleScrollToPortfolio = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (onNavigateToPortfolio) {
-      onNavigateToPortfolio();
-    } else {
-      const portfolio = document.querySelector('#portfolio');
-      if (portfolio) {
-        portfolio.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
-
   // Referência do container do Hero institucional para animações controladas por scroll
   const heroInicioRef = useRef<HTMLElement>(null);
 
@@ -463,14 +452,14 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </a>
 
-                  <button
-                    type="button"
-                    onClick={handleScrollToPortfolio}
+                  <a
+                    href="/portfolio/"
+                    onClick={event => followInApp(event, onNavigateToPortfolio)}
                     className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-blue-400/40 text-slate-200 hover:text-white transition-all text-sm sm:text-base font-medium inline-flex items-center justify-center gap-2 cursor-pointer backdrop-blur-sm"
                   >
                     <Sparkles className="w-4 h-4 text-blue-400" />
                     <span>Ver projetos reais</span>
-                  </button>
+                  </a>
                 </div>
               </BiReveal>
             </motion.div>

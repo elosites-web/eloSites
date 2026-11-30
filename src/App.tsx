@@ -1,3 +1,4 @@
+import { pageMeta, projectUrl, routeAtLocation, screenUrl, withCurrentSearch } from './sitePages';
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'motion/react';
 import { SectionErrorBoundary } from './components/SectionErrorBoundary';
@@ -153,7 +154,11 @@ const ProjectImageView = lazyTracked('ProjectImageView', () =>
 );
 
 export default function App() {
-  const [currentScreen, setCurrentScreen] = useState<ScreenId>('inicio');
+  const [currentScreen, setCurrentScreen] = useState<ScreenId>(() => {
+    const route = routeAtLocation(location);
+    if (route.startsWith('case/')) return 'portfolio';
+    return SCREENS.find(s => s.id === route)?.id ?? 'inicio';
+  });
   const [direction, setDirection] = useState<number>(1);
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
   const [hasMountedLegal, setHasMountedLegal] = useState<boolean>(false);
@@ -174,7 +179,9 @@ export default function App() {
   const { heroRef, eligible } = useWhatsAppEligibility();
   const whatsApp = useWhatsAppSchedule(eligible, isWhatsAppBubbleOpen);
   const [activeProject, setActiveProject] = useState<PortfolioProjectData | null>(null);
-  const [catalogStatus, setCatalogStatus] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [catalogStatus, setCatalogStatus] = useState<'idle' | 'loading' | 'error'>(() =>
+    routeAtLocation(location).startsWith('case/') ? 'loading' : 'idle'
+  );
   const routeVersion = useRef(0);
   const [activeImageView, setActiveImageView] = useState<{
     projectId: string;
@@ -457,8 +464,12 @@ export default function App() {
   // Sincronização centralizada e bidirecional do histórico (popstate + hashchange)
   const syncRouteFromHash = useCallback(
     async (source: 'init' | 'popstate' | 'hashchange' | 'direct') => {
-      const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
-      const requestedHash = window.location.hash;
+      const rawHash = routeAtLocation(window.location);
+      const requestedUrl = location.href;
+      const replaceRoute = (href: string) => {
+        const url = withCurrentSearch(href);
+        if (location.pathname + location.search + location.hash !== url) history.replaceState(history.state, '', url);
+      };
 
       // popstate e hashchange podem chegar em frames diferentes para a mesma navegação.
       if (
@@ -534,7 +545,7 @@ export default function App() {
       if (projectId) {
         // Em uma navegação interna, mantenha a página de origem até salvar seu scroll.
         if (source === 'init') setCatalogStatus('loading');
-        const isCurrent = () => version === routeVersion.current && window.location.hash === requestedHash;
+        const isCurrent = () => version === routeVersion.current && location.href === requestedUrl;
         try {
           const { getProjectById } = await import('./portfolioData');
           if (!isCurrent()) return;
@@ -548,6 +559,7 @@ export default function App() {
       if (imageMatch && project) {
         const pId = project.id;
         const iType = (imageMatch[2] || imageMatch[4] || imageMatch[6]) as 'desktop' | 'mobile';
+        replaceRoute(projectUrl(pId) + `#${iType}`);
         const prevRouteKey = currentRouteKeyRef.current;
         if (
           !isRestoringScrollRef.current &&
@@ -568,6 +580,7 @@ export default function App() {
       // 2. Rota de estudo de caso completo
       if (caseMatch && project) {
         const pId = project.id;
+        replaceRoute(projectUrl(pId));
         const prevRouteKey = currentRouteKeyRef.current;
         if (!isRestoringScrollRef.current && prevRouteKey === 'portfolio') {
           scrollPositionsRef.current['portfolio'] = window.scrollY || window.pageYOffset || 0;
@@ -592,14 +605,20 @@ export default function App() {
       if (rawHash === 'home') {
         setCurrentScreen('inicio');
         currentRouteKeyRef.current = 'inicio';
-        if (window.location.hash !== '#inicio') {
-          window.history.replaceState(null, '', '#inicio');
-        }
+        replaceRoute('/');
         scrollToInstitutionalTop();
         return;
       }
 
       // 5. Rota raiz vazia ou Início oficial
+      if (['inicio', 'portfolio', 'servicos'].includes(rawHash) && location.hash !== '#main-content') {
+        replaceRoute(screenUrl(rawHash));
+      } else if (['solucoes-web', 'solucoes', 'especialidades'].includes(rawHash)) {
+        replaceRoute('/servicos/');
+      } else if (location.pathname !== '/' && location.hash && location.hash !== '#main-content') {
+        replaceRoute('/' + location.hash);
+      }
+
       if (rawHash === '' || rawHash === 'inicio') {
         currentRouteKeyRef.current = 'inicio';
         setCurrentScreen((prev) => {
@@ -826,7 +845,7 @@ export default function App() {
       scrollPositionsRef.current[screenId] = 0;
       currentRouteKeyRef.current = screenId;
 
-      const targetHash = `#${screenId}`;
+      const targetUrl = withCurrentSearch(screenUrl(screenId));
       lastHandledHashRef.current = screenId;
 
       const applyScreenUpdate = () => {
@@ -841,8 +860,8 @@ export default function App() {
         applyScreenUpdate();
       }
 
-      if (window.location.hash !== targetHash) {
-        window.history.pushState(null, '', targetHash);
+      if (location.pathname + location.search + location.hash !== targetUrl) {
+        window.history.pushState(null, '', targetUrl);
       }
 
       scrollToInstitutionalTop();
@@ -850,121 +869,29 @@ export default function App() {
     [currentScreen, direction, scrollToInstitutionalTop]
   );
 
+  const openPortfolioUrl = (path: string) => {
+    const href = withCurrentSearch(path);
+    if (location.pathname + location.search + location.hash !== href) history.pushState(null, '', href);
+    void syncRouteFromHash('direct');
+  };
+
   const currentIndex = SCREENS.findIndex((s) => s.id === currentScreen);
   const previousScreen = currentIndex > 0 ? SCREENS[currentIndex - 1] : null;
   const nextScreen = currentIndex < SCREENS.length - 1 ? SCREENS[currentIndex + 1] : null;
 
   // Sincronização dinâmica de meta tags OpenGraph, Twitter Cards, Canonical e Title para cada seção/tela/case
   useEffect(() => {
-    // Helper para atualizar ou criar meta tag
-    const updateMeta = (selector: string, attrName: 'name' | 'property', attrValue: string, content: string) => {
-      let element = document.querySelector<HTMLMetaElement>(selector);
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(attrName, attrValue);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    // Caso 1: Captura de tela ampliada
-    if (activeImageView) {
-      const project = activeProject;
-      if (project) {
-        const typeLabel = activeImageView.imageType === 'mobile' ? 'Mobile (Celular)' : 'Desktop (Computador)';
-        const pageTitle = `${project.title} — Captura ${typeLabel} em Alta Resolução | ēloSites`;
-        const pageDesc = `Visualização em tamanho real da captura ${typeLabel} do site ${project.title}, desenvolvido com foco em conversão pela ēloSites.`;
-        const canonicalUrl = 'https://elosites.ia.br/';
-
-        document.title = pageTitle;
-        updateMeta('meta[name="description"]', 'name', 'description', pageDesc);
-
-        let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-        if (!canonicalLink) {
-          canonicalLink = document.createElement('link');
-          canonicalLink.setAttribute('rel', 'canonical');
-          document.head.appendChild(canonicalLink);
-        }
-        canonicalLink.setAttribute('href', canonicalUrl);
-
-        updateMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
-        updateMeta('meta[property="og:description"]', 'property', 'og:description', pageDesc);
-        updateMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-        updateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
-        updateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', pageDesc);
-        updateMeta('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
-        return;
-      }
+    if (!activeProject && catalogStatus !== 'idle') return;
+    const { title, canonical, tags } = pageMeta(currentScreen, activeProject);
+    document.title = activeImageView && activeProject
+      ? `${activeProject.title} — Captura ${activeImageView.imageType} | ēloSites`
+      : title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+    for (const [key, value] of Object.entries(tags)) {
+      const attribute = key.startsWith('og:') ? 'property' : 'name';
+      document.querySelector(`meta[${attribute}="${key}"]`)?.setAttribute('content', value);
     }
-
-    // Caso 2: Estudo de Caso de Sucesso
-    if (activeCaseId) {
-      const project = activeProject;
-      if (project) {
-        const pageTitle = `${project.title} — Estudo de Caso de Sucesso | ēloSites`;
-        const pageDesc = `Estudo de caso do site ${project.title} desenvolvido pela ēloSites. ${project.challenge}`;
-        const canonicalUrl = 'https://elosites.ia.br/';
-
-        document.title = pageTitle;
-        updateMeta('meta[name="description"]', 'name', 'description', pageDesc);
-
-        let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-        if (!canonicalLink) {
-          canonicalLink = document.createElement('link');
-          canonicalLink.setAttribute('rel', 'canonical');
-          document.head.appendChild(canonicalLink);
-        }
-        canonicalLink.setAttribute('href', canonicalUrl);
-
-        updateMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
-        updateMeta('meta[property="og:description"]', 'property', 'og:description', pageDesc);
-        updateMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-        updateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
-        updateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', pageDesc);
-        updateMeta('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
-        return;
-      }
-    }
-
-    // Caso 3: Telas institucionais regulares
-    const meta = SCREENS.find((s) => s.id === currentScreen) || SCREENS[0];
-    const isHome = currentScreen === 'inicio';
-
-    const pageTitle = isHome
-      ? 'Criação de sites em Jundiaí para todo o Brasil | ēloSites'
-      : `${meta.title} | ēloSites — Sites profissionais e landing pages`;
-
-    const pageDesc = isHome
-      ? 'Mostre o que você vende e receba pedidos pelo WhatsApp. A ēloSites cria sites e landing pages em Jundiaí (SP) para pequenos negócios de todo o Brasil.'
-      : `${meta.description} Sites feitos em Jundiaí, com atendimento em todo o Brasil.`;
-
-    const canonicalUrl = 'https://elosites.ia.br/';
-
-    // Atualiza o <title> do documento
-    document.title = pageTitle;
-
-    // Meta Description padrão
-    updateMeta('meta[name="description"]', 'name', 'description', pageDesc);
-
-    // Canonical Tag
-    let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', canonicalUrl);
-
-    // OpenGraph dinâmico
-    updateMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
-    updateMeta('meta[property="og:description"]', 'property', 'og:description', pageDesc);
-    updateMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-
-    // Twitter Cards dinâmico
-    updateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
-    updateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', pageDesc);
-    updateMeta('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
-  }, [currentScreen, activeCaseId, activeImageView, activeProject]);
+  }, [currentScreen, activeImageView, activeProject, catalogStatus]);
 
   const currentMeta = SCREENS[currentIndex] || SCREENS[0];
 
@@ -1003,13 +930,13 @@ export default function App() {
             <div className="home-offer-intro">
               <h2 id="home-offer-title">O que você recebe?</h2>
               <p>Um site com o seu nome, suas fotos e um link que você pode mandar para qualquer cliente. Ele abre no celular e no computador.</p>
-              <a href="#portfolio">Ver sites que já entregamos →</a>
+              <a href="/portfolio/">Ver sites que já entregamos →</a>
             </div>
             <div className="home-offer-example">
               <h3>Do produto à conversa</h3>
               <p>Imagine que você vende sacos de lixo. Na página, o cliente vê os tamanhos, quantas unidades vêm no pacote e o preço. Toca em “Pedir pelo WhatsApp” e combina o pedido com você.</p>
               <p>A ēloSites cria as páginas e os botões. Você cuida do pagamento, do estoque e da entrega. Se também quiser anunciar, a gestão de anúncios é contratada à parte.</p>
-              <a href="#servicos">Escolher o formato do meu site →</a>
+              <a href="/servicos/">Escolher o formato do meu site →</a>
             </div>
           </section>
         </>
@@ -1034,10 +961,10 @@ export default function App() {
               <PortfolioSection
                 onNavigateToServices={() => navigateToScreen('servicos')}
                 onOpenCase={(id) => {
-                  window.location.hash = `case/${id}`;
+                  openPortfolioUrl(projectUrl(id));
                 }}
                 onOpenImage={(id, type) => {
-                  window.location.hash = `case/${id}/${type}`;
+                  openPortfolioUrl(projectUrl(id) + `#${type}`);
                 }}
               />
             </Suspense>
@@ -1228,10 +1155,10 @@ export default function App() {
                   project={activeProject}
                   imageType={activeImageView.imageType}
                   onBack={() => {
-                    window.location.hash = `case/${activeProject.id}`;
+                    openPortfolioUrl(projectUrl(activeProject.id));
                   }}
                   onSwitchType={(type) => {
-                    window.location.hash = `case/${activeProject.id}/${type}`;
+                    openPortfolioUrl(projectUrl(activeProject.id) + `#${type}`);
                   }}
                 />
               </Suspense>
@@ -1247,10 +1174,10 @@ export default function App() {
                 <CaseDetailPage
                   project={activeProject}
                   onBack={() => {
-                    window.location.hash = 'portfolio';
+                    openPortfolioUrl('/portfolio/');
                   }}
                   onOpenImage={(type) => {
-                    window.location.hash = `case/${activeProject.id}/${type}`;
+                    openPortfolioUrl(projectUrl(activeProject.id) + `#${type}`);
                   }}
                 />
               </Suspense>
@@ -1281,10 +1208,10 @@ export default function App() {
         )}
         {!activeProject && catalogStatus === 'idle' && (
           <nav className="section-steps" aria-label="Continuar explorando o site">
-            {previousScreen && <a href={`#${previousScreen.id}`}>← {previousScreen.shortTitle}</a>}
+            {previousScreen && <a href={screenUrl(previousScreen.id)}>← {previousScreen.shortTitle}</a>}
             {nextScreen
-              ? <a className="next-step" href={`#${nextScreen.id}`}>A seguir: {nextScreen.shortTitle} →</a>
-              : <a className="next-step" href="#orcamento">Pedir meu orçamento →</a>}
+              ? <a className="next-step" href={screenUrl(nextScreen.id)}>A seguir: {nextScreen.shortTitle} →</a>
+              : <a className="next-step" href="/#orcamento">Pedir meu orçamento →</a>}
           </nav>
         )}
       </main>
@@ -1344,7 +1271,6 @@ export default function App() {
           <SitemapModal
             isOpen={isSitemapOpen}
             onClose={() => setIsSitemapOpen(false)}
-            onNavigateToScreen={navigateToScreen}
           />
         </Suspense>
       )}
