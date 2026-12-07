@@ -56,12 +56,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         onMouseEnter={handleIntentPreload}
         onFocusCapture={handleIntentPreload}
         onTouchStart={handleIntentPreload}
-        className="glass-card-interactive surface-card portfolio-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-2xl bg-[#090E23] border border-blue-500/20 hover:border-blue-400/50 p-5 sm:p-6 md:p-8 flex flex-col justify-between h-full group shadow-2xl shadow-black/80 bracket-panel transition-all w-full min-w-0 max-w-full box-border !mb-0"
+        className="glass-card-interactive surface-card portfolio-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] p-5 sm:p-6 md:p-8 flex flex-col justify-between h-full group bracket-panel transition-all w-full min-w-0 max-w-full box-border !mb-0"
       >
         {/* Top Header / Informações */}
-        <div className="pb-3.5 sm:pb-4 border-b border-white/[0.06] flex flex-col gap-2.5 w-full">
+        <div className="pb-3.5 sm:pb-4 border-b border-[#303d59] flex flex-col gap-2.5 w-full">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="section-kicker text-[11px] font-mono uppercase bg-blue-950 text-blue-200 border border-blue-400/40 px-3 py-1 rounded-full font-bold">
+            <span className="section-kicker text-[11px] font-mono uppercase bg-[#10182c] text-[#ffde59] border border-[#303d59] px-3 py-1 rounded-full font-bold">
               {project.badge}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300 font-semibold bg-emerald-950/60 border border-emerald-400/40 px-2.5 py-0.5 rounded-full">
@@ -72,7 +72,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
           <div>
             <p className="text-xs text-slate-300 font-mono flex items-center gap-1.5 font-medium">
-              <span className="text-blue-400 font-bold">🌐</span>
+              <span className="text-[#acbfff] font-bold">🌐</span>
               <span>{project.urlLabel}</span>
             </p>
           </div>
@@ -81,15 +81,15 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         {/* Visual Mockup Area com Seletor */}
         <div className="pt-4 sm:pt-5 flex flex-col justify-between gap-4 w-full flex-1">
           {/* Controles de visualização: Composto, Desktop, Mobile */}
-          <div className="relative flex items-center justify-center gap-2 border-b border-white/[0.06] pb-3 w-full">
-            <div className="flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-blue-500/15 text-xs font-medium">
+          <div className="relative flex items-center justify-center gap-2 border-b border-[#303d59] pb-3 w-full">
+            <div className="flex items-center gap-1 bg-[#10182c]/90 p-1 rounded-xl border border-[#303d59] text-xs font-medium">
               <button
                 type="button"
                 onClick={() => setViewMode('composite')}
                 aria-label="Ver mockup composto sobreposto"
                 className={`flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                   viewMode === 'composite'
-                    ? 'bg-blue-600 text-white font-semibold shadow-[0_0_10px_rgba(37,99,235,0.5)]'
+                    ? 'bg-[#b6c8ff] text-[#10152a] font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -102,7 +102,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 aria-label="Ver imagem desktop"
                 className={`flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                   viewMode === 'desktop'
-                    ? 'bg-blue-600 text-white font-semibold shadow-[0_0_10px_rgba(37,99,235,0.5)]'
+                    ? 'bg-[#b6c8ff] text-[#10152a] font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -115,7 +115,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 aria-label="Ver imagem mobile"
                 className={`flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                   viewMode === 'mobile'
-                    ? 'bg-blue-600 text-white font-semibold shadow-[0_0_10px_rgba(37,99,235,0.5)]'
+                    ? 'bg-[#b6c8ff] text-[#10152a] font-semibold'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -132,7 +132,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   viewMode === 'mobile' ? 'mobile' : 'desktop'
                 )
               }
-              className="absolute right-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="absolute right-0 p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#10182c] transition-colors cursor-pointer"
               title="Abrir captura em tela cheia"
               aria-label="Abrir captura em tela cheia"
             >
@@ -143,27 +143,27 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           {/* Display do Mockup conforme Modo (centralizado e padronizado dentro do card) */}
           <Reveal
             variant="mask"
-            className="relative min-h-[300px] sm:min-h-[330px] w-full mx-auto my-auto flex items-center justify-center overflow-hidden rounded-xl bg-slate-950/70 border border-white/[0.05] p-3 sm:p-4"
+            className="relative min-h-[300px] sm:min-h-[330px] w-full mx-auto my-auto flex items-center justify-center overflow-hidden rounded-[1.1rem] bg-[#090e20] border border-[#303d59] p-3 sm:p-4"
           >
             {/* MODO 1: COMPOSTO (Desktop com largura total + Celular sobreposto à direita e abaixo) */}
             {viewMode === 'composite' && (
               <div className="relative w-full h-full flex items-center justify-center py-2 px-1 mx-auto my-auto">
                 {/* Desktop Window Frame com largura total expandida */}
-                <div className="w-full rounded-xl overflow-hidden border border-white/[0.12] bg-[#0c101a] shadow-2xl shadow-black/80 transition-transform duration-300 group-hover:scale-[1.01]">
+                <div className="w-full rounded-xl overflow-hidden border border-[#303d59] bg-[#090e20] transition-transform duration-300 group-hover:scale-[1.01]">
                   {/* Browser topbar */}
-                  <div className="px-3 py-1.5 bg-slate-900 border-b border-white/[0.08] flex items-center gap-2">
+                  <div className="px-3 py-1.5 bg-[#090e20] border-b border-[#303d59] flex items-center gap-2">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-rose-500/80" />
                       <span className="w-2 h-2 rounded-full bg-amber-500/80" />
                       <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
                     </div>
-                    <div className="flex-1 bg-slate-950 rounded px-2 py-0.5 text-[10px] text-slate-400 font-mono truncate border border-white/[0.05]">
+                    <div className="flex-1 bg-[#090e20] rounded px-2 py-0.5 text-[10px] text-slate-400 font-mono truncate border border-[#303d59]">
                       {project.urlLabel}
                     </div>
                   </div>
                   {/* Desktop Screenshot */}
                   <div
-                    className="aspect-[16/10] overflow-hidden bg-slate-900 cursor-pointer"
+                    className="aspect-[16/10] overflow-hidden bg-[#090e20] cursor-pointer"
                     onClick={() => onOpenImage(project.id, 'desktop')}
                     title="Clique para abrir captura Desktop completa"
                   >
@@ -181,13 +181,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
                 {/* Mobile Phone Mockup Sobreposto com 3D Breakout de Profundidade */}
                 <div
-                  className="absolute right-2 sm:right-3 bottom-2 sm:bottom-2.5 w-[35%] sm:w-[32%] max-w-[150px] sm:max-w-[165px] rounded-[20px] p-1.5 sm:p-2 bg-[#090d16] border-2 border-indigo-400/50 shadow-[0_20px_50px_rgba(0,0,0,0.95)] shadow-indigo-950/60 breakout-layer-front cursor-pointer z-20 hover:scale-105 transition-all duration-300"
+                  className="absolute right-2 sm:right-3 bottom-2 sm:bottom-2.5 w-[35%] sm:w-[32%] max-w-[150px] sm:max-w-[165px] rounded-[20px] p-1.5 sm:p-2 bg-[#090e20] border-2 border-[#303d59] breakout-layer-front cursor-pointer z-20 hover:scale-105 transition-all duration-300"
                   style={{ transform: 'translateZ(38px)' }}
                   onClick={() => onOpenImage(project.id, 'mobile')}
                   title="Clique para abrir captura Mobile completa"
                 >
                   {/* Phone screen */}
-                  <div className="rounded-[14px] overflow-hidden aspect-[9/18] bg-black border border-white/[0.1] w-full">
+                  <div className="rounded-[14px] overflow-hidden aspect-[9/18] bg-black border border-[#303d59] w-full">
                     <LazyPortfolioImage
                       src={project.mobileImage}
                       alt={`Versão Mobile do site ${project.title}`}
@@ -198,7 +198,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     />
                   </div>
                   {/* Badge visual */}
-                  <div className="absolute -bottom-1.5 -left-1.5 bg-indigo-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full shadow border border-indigo-400/30">
+                  <div className="absolute -bottom-1.5 -left-1.5 bg-[#b6c8ff] text-[#10152a] text-[9px] font-bold px-2 py-0.5 rounded-full border border-[#b6c8ff]">
                     📱 Mobile
                   </div>
                 </div>
@@ -208,8 +208,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {/* MODO 2: APENAS DESKTOP */}
             {viewMode === 'desktop' && (
               <div className="w-full h-full flex items-center justify-center py-2 px-1 mx-auto my-auto">
-                <div className="w-full rounded-xl overflow-hidden border border-white/[0.12] bg-[#0c101a] shadow-xl">
-                  <div className="px-3 py-2 bg-slate-900 border-b border-white/[0.08] flex items-center justify-between gap-2">
+                <div className="w-full rounded-xl overflow-hidden border border-[#303d59] bg-[#090e20]">
+                  <div className="px-3 py-2 bg-[#090e20] border-b border-[#303d59] flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
@@ -218,10 +218,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     <span className="text-[11px] text-slate-400 font-mono truncate">
                       {project.urlLabel}
                     </span>
-                    <span className="text-[10px] text-indigo-400 font-semibold uppercase">Desktop</span>
+                    <span className="text-[10px] text-[#acbfff] font-semibold uppercase">Desktop</span>
                   </div>
                   <div
-                    className="aspect-[16/10] overflow-hidden bg-slate-950 cursor-pointer"
+                    className="aspect-[16/10] overflow-hidden bg-[#090e20] cursor-pointer"
                     onClick={() => onOpenImage(project.id, 'desktop')}
                     title="Clique para abrir captura Desktop completa"
                   >
@@ -243,13 +243,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             {viewMode === 'mobile' && (
               <div className="flex items-center justify-center py-2 px-1 w-full h-full mx-auto my-auto">
                 <div
-                  className="w-[210px] sm:w-[240px] max-w-full rounded-[26px] p-2 sm:p-2.5 bg-[#090d16] border-2 border-indigo-500/50 shadow-2xl shadow-black cursor-pointer mx-auto"
+                  className="w-[210px] sm:w-[240px] max-w-full rounded-[26px] p-2 sm:p-2.5 bg-[#090e20] border-2 border-[#303d59] cursor-pointer mx-auto"
                   onClick={() => onOpenImage(project.id, 'mobile')}
                   title="Clique para abrir captura Mobile completa"
                 >
                   {/* Speaker pill */}
-                  <div className="w-12 h-1.5 bg-slate-700 mx-auto rounded-full mb-1.5" />
-                  <div className="rounded-[20px] overflow-hidden aspect-[9/18] bg-black border border-white/[0.1] w-full">
+                  <div className="w-12 h-1.5 bg-[#303d59] mx-auto rounded-full mb-1.5" />
+                  <div className="rounded-[20px] overflow-hidden aspect-[9/18] bg-black border border-[#303d59] w-full">
                     <LazyPortfolioImage
                       src={project.mobileImage}
                       alt={`Captura Mobile completa de ${project.title}`}
@@ -265,22 +265,22 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </Reveal>
 
           {/* Rodapé do Card com Ações */}
-          <div className="pt-3 border-t border-blue-500/20 flex flex-wrap items-center justify-between gap-2.5 w-full">
+          <div className="pt-3 border-t border-[#303d59] flex flex-wrap items-center justify-between gap-2.5 w-full">
             <div className="flex items-center gap-2">
               <a
                 href={projectUrl(project.id)}
                 onClick={event => followInApp(event, () => onOpenCase(project.id))}
-                className="cta-primary inline-flex items-center justify-center text-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white transition-all shadow-md cursor-pointer group/casebtn"
+                className="cta-primary inline-flex items-center justify-center text-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer group/casebtn"
               >
                 <span>Ver o projeto</span>
-                <ArrowRight className="w-3.5 h-3.5 text-white transition-transform group-hover/casebtn:translate-x-0.5" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#10152a] transition-transform group-hover/casebtn:translate-x-0.5" />
               </a>
 
               <a
                 href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center text-center gap-1 text-xs font-semibold text-slate-200 hover:text-white bg-[#0c122e] hover:bg-blue-950/80 border border-blue-400/40 rounded-lg p-2 transition-colors shadow-sm"
+                className="inline-flex items-center justify-center text-center gap-1 text-xs font-semibold text-slate-200 hover:text-white bg-[#10182c] hover:bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] rounded-lg p-2 transition-colors"
                 title="Abrir site publicado em nova aba"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-slate-200" aria-hidden="true" />
@@ -293,7 +293,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center text-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-300 shadow-md shadow-emerald-950/40 hover:shadow-[0_0_20px_rgba(37,211,102,0.6)] active:shadow-[0_0_28px_rgba(37,211,102,0.8)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
+              className="inline-flex items-center justify-center text-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-300 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 text-white shrink-0" />
               <span className="text-white font-bold tracking-tight text-center">Quero similar</span>
@@ -348,17 +348,17 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   return (
     <section
       id="portfolio"
-      className="section-auto-contain pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 bg-[#090D16]/30 backdrop-blur-[0.5px] relative"
+      className="section-auto-contain pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 bg-[#090e20]/30 backdrop-blur-[0.5px] relative"
     >
       {/* Luz ambiente de fundo */}
       <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/4 left-0 w-96 h-96 bg-indigo-500/[0.08] blur-[140px] rounded-full pointer-events-none" />
-      <div className="ambient-glow-orb ambient-glow-purple-soft absolute bottom-10 right-0 w-96 h-96 bg-violet-600/[0.08] blur-[140px] rounded-full pointer-events-none" />
+      <div className="ambient-glow-orb ambient-glow-indigo-soft absolute bottom-10 right-0 w-96 h-96 bg-indigo-600/[0.08] blur-[140px] rounded-full pointer-events-none" />
 
       <div className="page-shell page-x relative w-full">
         {/* Cabeçalho da Seção / Tela */}
         <div>
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-12">
-            <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-white/[0.08] text-indigo-300 text-xs sm:text-sm font-semibold uppercase">
+            <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10182c] border border-[#303d59] text-[#ffde59] text-xs sm:text-sm font-semibold uppercase">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               <span>PORTFÓLIO DE PROJETOS REAIS</span>
             </div>
@@ -376,10 +376,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setFilter('all')}
-                className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer ${
+                className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   filter === 'all'
-                    ? 'bg-blue-600 text-white border border-blue-400 shadow-md shadow-blue-900/50'
-                    : 'bg-[#0c122e] text-slate-200 hover:text-white border border-blue-500/30 hover:border-blue-400'
+                    ? 'bg-[#b6c8ff] text-[#10152a] border border-[#b6c8ff]'
+                    : 'bg-[#10182c] text-slate-200 hover:text-white border border-[#303d59] hover:border-[#6677a1]'
                 }`}
               >
                 Todos ({PORTFOLIO_PROJECTS.length})
@@ -387,10 +387,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setFilter('landing')}
-                className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer ${
+                className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   filter === 'landing'
-                    ? 'bg-blue-600 text-white border border-blue-400 shadow-md shadow-blue-900/50'
-                    : 'bg-[#0c122e] text-slate-200 hover:text-white border border-blue-500/30 hover:border-blue-400'
+                    ? 'bg-[#b6c8ff] text-[#10152a] border border-[#b6c8ff]'
+                    : 'bg-[#10182c] text-slate-200 hover:text-white border border-[#303d59] hover:border-[#6677a1]'
                 }`}
               >
                 Landing Pages ({PORTFOLIO_PROJECTS.filter((p) => p.category === 'landing').length})
@@ -398,10 +398,10 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setFilter('institutional')}
-                className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer ${
+                className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   filter === 'institutional'
-                    ? 'bg-blue-600 text-white border border-blue-400 shadow-md shadow-blue-900/50'
-                    : 'bg-[#0c122e] text-slate-200 hover:text-white border border-blue-500/30 hover:border-blue-400'
+                    ? 'bg-[#b6c8ff] text-[#10152a] border border-[#b6c8ff]'
+                    : 'bg-[#10182c] text-slate-200 hover:text-white border border-[#303d59] hover:border-[#6677a1]'
                 }`}
               >
                 Sites Institucionais ({PORTFOLIO_PROJECTS.filter((p) => p.category === 'institutional').length})
@@ -448,13 +448,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           className="mt-6 sm:mt-7 lg:mt-8 w-full"
         >
           <Interactive3DCard maxTilt={3} className="w-full">
-            <div className="portfolio-card p-6 sm:p-7 md:p-8 rounded-2xl bg-[#090e26] border border-blue-400/40 hover:border-blue-400/70 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-2xl shadow-black/90 bracket-panel transition-all">
+            <div className="portfolio-card p-6 sm:p-7 md:p-8 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 bracket-panel transition-all">
               <div className="space-y-2 text-left w-full lg:max-w-xl">
-                <h3 className="text-xl sm:text-2xl font-bold text-white font-display tracking-tight drop-shadow-sm">
+                <h3 className="text-xl sm:text-2xl font-bold text-white font-display tracking-tight">
                   Quer um site com esse mesmo nível de acabamento?
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-100 font-medium leading-relaxed">
-                  Cada projeto recebe uma proposta sob medida para as necessidades do seu negócio. Pagamento facilitado: 50% no início e 50% na aprovação final (PIX), 20% de desconto para pagamento à vista no PIX, ou cartão de crédito em até 5x sem juros (e de 6x a 12x com taxas da operadora).
+                  Cada projeto recebe uma proposta sob medida para as necessidades do seu negócio. Pagamento facilitado: 50% no início e 50% na aprovação final (PIX), 20% de desconto para pagamento à vista no PIX, 15% à vista no débito, ou cartão de crédito em até 5x sem juros (e de 6x a 12x com taxas da operadora). Manutenção opcional de 10% do valor do projeto por mês, sem fidelidade e sem multa para cancelar.
                 </p>
               </div>
 
@@ -463,9 +463,9 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   <a
                     href="/servicos/"
                     onClick={event => followInApp(event, onNavigateToServices)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center text-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 border border-blue-300/50 shadow-lg shadow-blue-900/60 hover:shadow-[0_0_24px_rgba(59,130,246,0.6)] active:scale-[0.98] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="w-full sm:w-auto inline-flex items-center justify-center text-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold text-[#10152a] bg-[#b6c8ff] hover:bg-[#d1ddff] border border-[#b6c8ff] active:scale-[0.98] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59]"
                   >
-                    <span className="text-center font-bold text-white drop-shadow-sm">Ver Formatos & Condições</span>
+                    <span className="text-center font-bold text-[#10152a]">Ver Formatos & Condições</span>
                     <ArrowRight className="w-4 h-4 text-white" />
                   </a>
                 )}
@@ -475,11 +475,11 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   rel="noopener noreferrer"
                   strength={12}
                   glowColor="rgba(37, 211, 102, 0.45)"
-                  className="w-full sm:w-auto inline-flex items-center justify-center text-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 border border-emerald-300/50 shadow-lg shadow-emerald-950/60 hover:shadow-[0_0_24px_rgba(37,211,102,0.7)] active:scale-[0.98] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+                  className="w-full sm:w-auto inline-flex items-center justify-center text-center gap-2.5 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 border border-emerald-300/50 active:scale-[0.98] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   ariaLabel="Conversar no WhatsApp"
                 >
                   <WhatsAppIcon className="w-4 h-4 text-white" />
-                  <span className="text-center font-bold text-white drop-shadow-sm">Conversar no WhatsApp</span>
+                  <span className="text-center font-bold text-white">Conversar no WhatsApp</span>
                 </MagneticButton>
               </div>
             </div>

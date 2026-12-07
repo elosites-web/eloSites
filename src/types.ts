@@ -115,7 +115,13 @@ export const PAYMENT_CONDITIONS = {
     '50% no momento da contratação para início do projeto e 50% na entrega final (via PIX).',
   cashDiscountPercent: 20,
   cashDiscountText:
-    '20% de desconto sobre o valor do projeto orçado para pagamento à vista.',
+    '20% de desconto sobre o valor do projeto orçado para pagamento à vista no PIX.',
+  debitDiscountPercent: 15,
+  debitDiscountText:
+    '15% de desconto sobre o valor do projeto orçado para pagamento à vista no débito.',
+  maintenancePercent: 10,
+  maintenanceText:
+    'Manutenção opcional: 10% do valor do projeto por mês, sem fidelidade e sem multa para cancelar.',
   creditCardNoInterestMax: 5,
   creditCardNoInterestText:
     'Cartão de crédito em até 5x sem juros (1 entrada + 4 parcelas).',

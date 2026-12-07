@@ -723,10 +723,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
     <section
       id="avaliacoes"
       aria-label="Depoimentos de Clientes"
-      className="section-auto-contain pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 bg-[#050814] relative border-t border-blue-500/15 overflow-hidden"
+      className="section-auto-contain pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 bg-[#090e20] relative border-t border-[#303d59] overflow-hidden"
     >
       {/* Luzes ambiente de fundo azul elétrico e violeta */}
-      <div className="ambient-glow-orb ambient-glow-blue-soft absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-blue-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
+      <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-indigo-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
       <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-indigo-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
 
       <div className="page-shell page-x relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -741,8 +741,8 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           }}
           className="w-full mx-auto text-center space-y-3 mb-8 sm:mb-10"
         >
-          <div className="section-kicker inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-950/70 border border-blue-500/30 text-blue-300 text-xs font-semibold uppercase shadow-[0_0_15px_rgba(59,130,246,0.25)]">
-            <Sparkles className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+          <div className="section-kicker inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10182c] border border-[#303d59] text-[#ffde59] text-xs font-semibold uppercase">
+            <Sparkles className="w-3.5 h-3.5 text-[#ffde59]" aria-hidden="true" />
             <span>DEPOIMENTOS DE CLIENTES REAIS</span>
           </div>
 
@@ -758,7 +758,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
           {/* Destaque de métricas de confiabilidade */}
           <div className="pt-1 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-slate-300">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-white/[0.08] shadow-sm">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10182c] border border-[#303d59]">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span className="text-slate-300">Projetos reais publicados no ar</span>
             </div>
@@ -784,10 +784,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 key={tag.id}
                 type="button"
                 onClick={() => setSelectedTag(tag.id)}
-                className={`relative px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 ${
+                className={`relative px-3 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59] ${
                   isTagActive
-                    ? 'bg-blue-600/30 text-blue-200 border border-blue-400/50 shadow-[0_0_14px_rgba(59,130,246,0.3)]'
-                    : 'bg-slate-900/80 text-slate-400 hover:text-white border border-white/[0.08] hover:border-white/20'
+                    ? 'bg-[#b6c8ff]/30 text-[#d6e0ff] border border-[#6677a1]'
+                    : 'bg-[#10182c] text-slate-400 hover:text-white border border-[#303d59] hover:border-[#6677a1]'
                 }`}
                 aria-pressed={isTagActive}
               >
@@ -818,7 +818,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             aria-label="Carrossel 3D de Depoimentos"
             tabIndex={0}
             onKeyDown={handleKeyDown}
-            className="relative max-w-6xl mx-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/50 rounded-2xl"
+            className="relative max-w-6xl mx-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59] rounded-2xl"
           >
             {/* Anúncio acessível do slide ativo para leitores de tela */}
             <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -842,7 +842,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 perspective: `${geometry.perspective}px`,
                 perspectiveOrigin: '50% 50%',
               }}
-              className="relative w-full py-5 sm:py-8 px-1 sm:px-8 md:px-14 select-none touch-pan-y cursor-grab active:cursor-grabbing overflow-visible transition-all duration-300 ease-out hover:scale-[1.02] hover:shadow-2xl hover:shadow-indigo-500/10"
+              className="relative w-full py-5 sm:py-8 px-1 sm:px-8 md:px-14 select-none touch-pan-y cursor-grab active:cursor-grabbing overflow-visible transition-all duration-300 ease-out hover:scale-[1.02]"
             >
               {/* Iluminação direcional e brilho cinético azul/violeta durante a rotação do cilindro */}
               <div
@@ -853,8 +853,8 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 style={{
                   background:
                     rotationDirection === 'prev'
-                      ? 'radial-gradient(ellipse at 38% 50%, rgba(139, 92, 246, 0.24) 0%, rgba(59, 130, 246, 0.18) 42%, rgba(5, 8, 20, 0) 74%)'
-                      : 'radial-gradient(ellipse at 62% 50%, rgba(59, 130, 246, 0.24) 0%, rgba(139, 92, 246, 0.18) 42%, rgba(5, 8, 20, 0) 74%)',
+                      ? 'radial-gradient(ellipse at 38% 50%, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.18) 42%, rgba(9, 14, 32, 0) 74%)'
+                      : 'radial-gradient(ellipse at 62% 50%, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.18) 42%, rgba(9, 14, 32, 0) 74%)',
                   filter: 'blur(28px)',
                 }}
               />
@@ -866,12 +866,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                     aria-hidden="true"
                     className={`pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 w-[78%] max-w-[680px] h-7 rounded-[100%] border transition-all duration-500 ${
                       isRotating
-                        ? 'border-blue-400/35 shadow-[0_0_24px_rgba(59,130,246,0.25)]'
-                        : 'border-blue-500/15'
+                        ? 'border-[#6677a1]'
+                        : 'border-[#303d59]'
                     }`}
                     style={{
                       background:
-                        'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, rgba(99, 102, 241, 0.02) 60%, transparent 80%)',
+                        'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 60%, transparent 80%)',
                       transform: 'translateX(-50%) rotateX(76deg)',
                     }}
                   />
@@ -879,12 +879,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                     aria-hidden="true"
                     className={`pointer-events-none absolute left-1/2 bottom-2 -translate-x-1/2 w-[82%] max-w-[720px] h-8 rounded-[100%] border transition-all duration-500 ${
                       isRotating
-                        ? 'border-purple-400/40 shadow-[0_0_28px_rgba(139,92,246,0.28)]'
-                        : 'border-indigo-500/15'
+                        ? 'border-[#6677a1]'
+                        : 'border-[#303d59]'
                     }`}
                     style={{
                       background:
-                        'radial-gradient(ellipse at center, rgba(139, 92, 246, 0.12) 0%, rgba(59, 130, 246, 0.04) 58%, transparent 82%)',
+                        'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0.04) 58%, transparent 82%)',
                       transform: 'translateX(-50%) rotateX(76deg)',
                     }}
                   />
@@ -899,7 +899,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                     onClick={scrollPrev}
                     aria-label="Depoimento anterior"
                     title="Depoimento anterior (Seta para a esquerda)"
-                    className="hidden md:flex items-center justify-center absolute left-1 lg:left-2 top-1/2 -translate-y-1/2 z-[120] w-11 h-11 rounded-full bg-[#090E23]/90 hover:bg-blue-950/90 text-slate-200 hover:text-white border border-blue-400/35 hover:border-blue-400/80 shadow-[0_8px_24px_rgba(2,6,23,0.85),0_0_16px_rgba(59,130,246,0.22)] hover:shadow-[0_0_24px_rgba(59,130,246,0.48)] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="hidden md:flex items-center justify-center absolute left-1 lg:left-2 top-1/2 -translate-y-1/2 z-[120] w-11 h-11 rounded-full bg-[#10182c]/90 hover:bg-[#10182c] text-slate-200 hover:text-white border border-[#303d59] hover:border-[#6677a1] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59]"
                   >
                     <ChevronLeft className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -908,7 +908,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                     onClick={scrollNext}
                     aria-label="Próximo depoimento"
                     title="Próximo depoimento (Seta para a direita)"
-                    className="hidden md:flex items-center justify-center absolute right-1 lg:right-2 top-1/2 -translate-y-1/2 z-[120] w-11 h-11 rounded-full bg-[#090E23]/90 hover:bg-blue-950/90 text-slate-200 hover:text-white border border-blue-400/35 hover:border-blue-400/80 shadow-[0_8px_24px_rgba(2,6,23,0.85),0_0_16px_rgba(59,130,246,0.22)] hover:shadow-[0_0_24px_rgba(59,130,246,0.48)] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="hidden md:flex items-center justify-center absolute right-1 lg:right-2 top-1/2 -translate-y-1/2 z-[120] w-11 h-11 rounded-full bg-[#10182c]/90 hover:bg-[#10182c] text-slate-200 hover:text-white border border-[#303d59] hover:border-[#6677a1] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59]"
                   >
                     <ChevronRight className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -973,12 +973,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                         }}
                         tabIndex={isActive ? 0 : -1}
                         aria-label={`Depoimento de ${item.name}, ${item.companyOrProject}`}
-                        className={`relative w-full rounded-2xl bracket-panel overflow-hidden select-none flex flex-col justify-between h-full transition-[border-color,box-shadow,background-color] duration-300 ${
+                        className={`relative w-full rounded-[1.5rem] bracket-panel overflow-hidden select-none flex flex-col justify-between h-full transition-[border-color,background-color] duration-300 ${
                           isActive
                             ? isRotating
-                              ? 'bg-[#090E23]/95 border border-blue-400/85 shadow-[0_22px_55px_-12px_rgba(2,6,23,0.95),0_0_38px_-4px_rgba(59,130,246,0.52),0_0_22px_-4px_rgba(139,92,246,0.42)] ring-1 ring-purple-400/45 cursor-default'
-                              : 'bg-[#090E23]/95 border border-blue-500/65 shadow-[0_20px_50px_-12px_rgba(2,6,23,0.92),0_0_32px_-6px_rgba(59,130,246,0.38),0_0_18px_-6px_rgba(139,92,246,0.25)] ring-1 ring-blue-400/35 cursor-default'
-                            : 'bg-[#060A1A]/92 border border-blue-500/25 hover:border-blue-400/50 shadow-[0_14px_34px_-10px_rgba(2,6,23,0.85)] cursor-pointer'
+                              ? 'bg-[#10182c]/95 border border-[#6677a1] ring-1 ring-[#6677a1] cursor-default'
+                              : 'bg-[#10182c]/95 border border-[#303d59] ring-1 ring-[#303d59] cursor-default'
+                            : 'bg-[#090e20]/95 border border-[#303d59] hover:border-[#6677a1] cursor-pointer'
                         }`}
                       >
                         {/* Iluminação especular superior e reflexo direcional azul/violeta no painel ativo */}
@@ -989,7 +989,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                           }`}
                           style={{
                             background:
-                              'linear-gradient(180deg, rgba(59, 130, 246, 0.16) 0%, rgba(99, 102, 241, 0.06) 48%, rgba(9, 14, 35, 0) 100%)',
+                              'linear-gradient(180deg, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0.06) 48%, rgba(9, 14, 32, 0) 100%)',
                           }}
                         />
 
@@ -1001,7 +1001,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                           }`}
                           style={{
                             background:
-                              'linear-gradient(90deg, transparent 0%, rgba(96, 165, 250, 0.85) 35%, rgba(167, 139, 250, 0.85) 65%, transparent 100%)',
+                              'linear-gradient(90deg, transparent 0%, rgba(172, 191, 255, 0.85) 35%, rgba(172, 191, 255, 0.85) 65%, transparent 100%)',
                           }}
                         />
                         <div
@@ -1011,7 +1011,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                           }`}
                           style={{
                             background:
-                              'linear-gradient(90deg, transparent 0%, rgba(139, 92, 246, 0.7) 50%, transparent 100%)',
+                              'linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.7) 50%, transparent 100%)',
                           }}
                         />
 
@@ -1026,8 +1026,8 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                             style={{
                               background:
                                 initialState.sinTheta > 0
-                                  ? 'linear-gradient(90deg, rgba(59, 130, 246, 0.06) 0%, rgba(5, 8, 20, 0.35) 55%, rgba(2, 6, 23, 0.65) 100%)'
-                                  : 'linear-gradient(270deg, rgba(139, 92, 246, 0.06) 0%, rgba(5, 8, 20, 0.35) 55%, rgba(2, 6, 23, 0.65) 100%)',
+                                  ? 'linear-gradient(90deg, rgba(99, 102, 241, 0.06) 0%, rgba(9, 14, 32, 0.35) 55%, rgba(9, 14, 32, 0.65) 100%)'
+                                  : 'linear-gradient(270deg, rgba(99, 102, 241, 0.06) 0%, rgba(9, 14, 32, 0.35) 55%, rgba(9, 14, 32, 0.65) 100%)',
                             }}
                           />
                         )}
@@ -1035,9 +1035,9 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                         {/* Conteúdo do Card com composição equilibrada, espaçamento proporcional e clara separação */}
                         <div className="p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-4 sm:gap-5 relative z-10 h-full">
                           {/* Top Bar do Card: Categoria e Contador */}
-                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-white/[0.08]">
+                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[#303d59]">
                             <div className="flex items-center gap-2">
-                              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-950/80 border border-blue-400/30 text-blue-300 text-[11px] font-semibold">
+                              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#10182c] border border-[#303d59] text-[#d6e0ff] text-[11px] font-semibold">
                                 <ShieldCheck
                                   className="w-3.5 h-3.5 text-emerald-400 shrink-0"
                                   aria-hidden="true"
@@ -1048,7 +1048,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
                             <div className="flex items-center gap-2">
                               {/* Contador de Slides */}
-                              <div className="font-mono text-[10px] text-blue-300 px-1.5 py-0.5 rounded bg-slate-900/90 border border-blue-500/20 tabular-nums">
+                              <div className="font-mono text-[10px] text-[#d6e0ff] px-1.5 py-0.5 rounded bg-[#10182c] border border-[#303d59] tabular-nums">
                                 0{idx + 1} / 0{total}
                               </div>
                             </div>
@@ -1056,25 +1056,25 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
                           {/* Corpo da Citação com largura de leitura equilibrada e entrelinha confortável */}
                           <div className="relative flex-1 flex flex-col justify-center py-1 sm:py-1.5">
-                            <div className="rounded-xl bg-slate-950/45 border border-blue-500/15 px-4 py-3.5 sm:px-5 sm:py-4 shadow-inner">
+                            <div className="rounded-[1.1rem] bg-[#090e20] border border-[#303d59] px-4 py-3.5 sm:px-5 sm:py-4">
                               <div className="flex items-center justify-between mb-2">
                                 <Quote
-                                  className="w-4 h-4 text-blue-400/50 shrink-0"
+                                  className="w-4 h-4 text-[#acbfff]/50 shrink-0"
                                   aria-hidden="true"
                                 />
-                                <span className="h-[1px] flex-1 ml-3 bg-gradient-to-r from-blue-500/20 via-indigo-500/10 to-transparent" />
+                                <span className="h-[1px] flex-1 ml-3 bg-gradient-to-r from-[#acbfff]/20 via-[#6366f1]/10 to-transparent" />
                               </div>
-                              <blockquote className="text-xs sm:text-[13px] md:text-sm text-slate-100 leading-[1.68] italic border-l-2 border-blue-500/45 pl-3 sm:pl-3.5 max-w-[60ch]">
+                              <blockquote className="text-xs sm:text-[13px] md:text-sm text-slate-100 leading-[1.68] italic border-l-2 border-[#6677a1] pl-3 sm:pl-3.5 max-w-[60ch]">
                                 “{item.quote}”
                               </blockquote>
                             </div>
                           </div>
 
                           {/* Rodapé com Dados do Cliente claramente separados da citação */}
-                          <div className="pt-3.5 border-t border-white/[0.08] flex items-center justify-between gap-3">
+                          <div className="pt-3.5 border-t border-[#303d59] flex items-center justify-between gap-3">
                             <div className="flex items-center gap-3 min-w-0">
                               <div className="relative shrink-0">
-                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-blue-600/35 via-indigo-600/30 to-purple-600/35 border border-blue-400/45 flex items-center justify-center text-blue-200 font-bold font-mono text-xs shadow-inner">
+                                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#d6e0ff] font-bold font-mono text-xs">
                                   {getInitials(item.name)}
                                 </div>
                               </div>
@@ -1083,7 +1083,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                                 <div className="font-display text-xs sm:text-sm font-bold text-white tracking-tight truncate">
                                   {item.name}
                                 </div>
-                                <p className="text-[11px] text-blue-300 font-medium truncate">
+                                <p className="text-[11px] text-[#d6e0ff] font-medium truncate">
                                   {item.role}
                                 </p>
                                 <p className="text-[10px] text-slate-400 truncate">
@@ -1100,10 +1100,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                                 onClick={(e) => e.stopPropagation()}
                                 tabIndex={isActive ? 0 : -1}
                                 aria-label={`Visitar o site publicado de ${item.companyOrProject}`}
-                                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/85 hover:bg-blue-950/80 border border-white/[0.08] hover:border-blue-400/40 text-[10px] font-medium text-slate-300 hover:text-white transition-colors shrink-0"
+                                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#10182c] hover:bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] text-[10px] font-medium text-slate-300 hover:text-white transition-colors shrink-0"
                               >
                                 <span>Ver site</span>
-                                <ExternalLink className="w-3 h-3 text-blue-400" aria-hidden="true" />
+                                <ExternalLink className="w-3 h-3 text-[#ffde59]" aria-hidden="true" />
                               </a>
                             )}
                           </div>
@@ -1126,7 +1126,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                     onClick={scrollPrev}
                     aria-label="Girar cilindro para o depoimento anterior"
                     title="Depoimento anterior"
-                    className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/85 hover:bg-blue-950/90 text-slate-200 hover:text-white border border-blue-500/25 hover:border-blue-400/60 shadow-[0_0_14px_rgba(59,130,246,0.18)] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#10182c] hover:bg-[#10182c] text-slate-200 hover:text-white border border-[#303d59] hover:border-[#6677a1] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59]"
                   >
                     <ChevronLeft className="w-4 h-4 sm:w-4.5 sm:h-4.5" aria-hidden="true" />
                   </button>
@@ -1134,7 +1134,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
 
                 {/* Indicadores dos slides minimalistas com identidade visual roxo/azul ēloSites */}
                 <div
-                  className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-900/75 border border-purple-500/20 backdrop-blur-sm shadow-[0_0_20px_rgba(99,102,241,0.12)]"
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#10182c] border border-[#303d59] backdrop-blur-sm"
                   role="tablist"
                   aria-label="Indicadores dos slides de depoimentos"
                 >
@@ -1150,12 +1150,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                         title={`Depoimento ${idx + 1} de ${total}: ${t.name}`}
                         onClick={() => scrollTo(idx)}
                         disabled={total <= 1}
-                        className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 ${
+                        className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59] focus-visible:ring-offset-2 focus-visible:ring-offset-[#090e20] ${
                           total <= 1
-                            ? 'w-7 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 shadow-[0_0_12px_rgba(168,85,247,0.7)] cursor-default'
+                            ? 'w-7 bg-[#b6c8ff] cursor-default'
                             : isCurrent
-                            ? 'w-7 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 shadow-[0_0_12px_rgba(168,85,247,0.7)] cursor-pointer'
-                            : 'w-2.5 bg-slate-700/80 hover:bg-slate-500 hover:border-purple-400/40 cursor-pointer'
+                            ? 'w-7 bg-[#b6c8ff] cursor-pointer'
+                            : 'w-2.5 bg-[#303d59] hover:bg-[#6677a1] cursor-pointer'
                         }`}
                       />
                     );
@@ -1168,7 +1168,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                     onClick={scrollNext}
                     aria-label="Girar cilindro para o próximo depoimento"
                     title="Próximo depoimento"
-                    className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/85 hover:bg-blue-950/90 text-slate-200 hover:text-white border border-blue-500/25 hover:border-blue-400/60 shadow-[0_0_14px_rgba(59,130,246,0.18)] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#10182c] hover:bg-[#10182c] text-slate-200 hover:text-white border border-[#303d59] hover:border-[#6677a1] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59]"
                   >
                     <ChevronRight className="w-4 h-4 sm:w-4.5 sm:h-4.5" aria-hidden="true" />
                   </button>
@@ -1191,7 +1191,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.01, margin: '0px 0px 80px 0px' }}
-          className="glass-card-interactive surface-card mt-10 p-6 sm:p-7 md:p-8 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-slate-900/60 to-cyan-950/40 border border-white/[0.08] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 max-w-4xl mx-auto shadow-2xl shadow-black/60 bracket-panel"
+          className="glass-card-interactive surface-card mt-10 p-6 sm:p-7 md:p-8 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 max-w-4xl mx-auto bracket-panel"
         >
           <div className="space-y-2 text-left w-full lg:max-w-xl">
             <h4 className="font-display text-base sm:text-lg font-bold text-white">
@@ -1229,7 +1229,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                     onNavigateToServices();
                   }, 140);
                 }}
-                className="relative overflow-hidden inline-flex items-center justify-center text-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 bg-slate-800/80 hover:bg-indigo-950/70 border border-indigo-400/25 hover:border-indigo-300/50 transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] cursor-pointer"
+                className="relative overflow-hidden inline-flex items-center justify-center text-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-[#d6e0ff] bg-transparent hover:bg-[#10182c] border border-[#6677a1] transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] cursor-pointer"
               >
                 <span className="relative z-10 text-center">Ver Serviços & Condições</span>
                 <ArrowRight className="relative z-10 w-3.5 h-3.5" />
@@ -1239,9 +1239,9 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               href={whatsappUrl(SITE_CONFIG.portfolioWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-primary inline-flex items-center justify-center text-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-white transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] shadow-lg shadow-cyan-600/20 cursor-pointer"
+              className="cta-primary inline-flex items-center justify-center text-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] cursor-pointer"
             >
-              <WhatsAppIcon className="w-4 h-4 text-emerald-300" />
+              <WhatsAppIcon className="w-4 h-4 text-[#10152a]" />
               <span className="text-center">Conversar no WhatsApp</span>
             </a>
           </div>

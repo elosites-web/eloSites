@@ -175,7 +175,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
 
   return (
     <h1
-      className={`font-display text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.1] text-balance min-h-[88px] sm:min-h-[110px] lg:min-h-[120px] xl:min-h-[132px] ${className}`}
+      className={`font-display text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold tracking-[-0.035em] text-white leading-[1.1] text-balance min-h-[88px] sm:min-h-[110px] lg:min-h-[120px] xl:min-h-[132px] ${className}`}
       aria-label={FULL_SLOGAN}
     >
       <span className="sr-only">{FULL_SLOGAN}</span>
@@ -197,7 +197,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
                     }}
                     className={
                       wordObj.isHighlight
-                        ? 'bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300 bg-clip-text text-transparent'
+                        ? 'text-[#acbfff]'
                         : 'text-white'
                     }
                   >
@@ -208,7 +208,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
                       cursorRefs.current[idx] = el;
                     }}
                     style={{ display: isInitialCursor ? 'inline-block' : 'none' }}
-                    className={`w-[3px] sm:w-[3.5px] lg:w-[4px] h-[0.76em] ml-0.5 sm:ml-1 align-baseline rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)] ${
+                    className={`w-[3px] sm:w-[3.5px] lg:w-[4px] h-[0.76em] ml-0.5 sm:ml-1 align-baseline rounded-full bg-[#ffde59] ${
                       isReduced
                         ? 'animate-pulse opacity-70'
                         : 'animate-typewriter-cursor opacity-100'

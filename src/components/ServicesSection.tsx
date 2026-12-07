@@ -12,6 +12,8 @@ import {
   Percent,
   Split,
   Calendar,
+  Banknote,
+  Wrench,
   ArrowRight,
   ShieldCheck,
 } from 'lucide-react';
@@ -68,11 +70,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
   return (
     <section
       id="servicos"
-      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#090D16]/30 backdrop-blur-[0.5px] relative"
+      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#090e20]/30 backdrop-blur-[0.5px] relative"
     >
       {/* Luz ambiente de fundo */}
       <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/3 left-0 w-80 h-80 bg-indigo-500/[0.07] blur-[130px] rounded-full pointer-events-none" />
-      <div className="ambient-glow-orb ambient-glow-purple-soft absolute bottom-1/4 right-0 w-80 h-80 bg-purple-500/[0.07] blur-[130px] rounded-full pointer-events-none" />
+      <div className="ambient-glow-orb ambient-glow-indigo-soft absolute bottom-1/4 right-0 w-80 h-80 bg-indigo-500/[0.07] blur-[130px] rounded-full pointer-events-none" />
 
       <div className="page-shell page-x relative w-full">
         {/* Cabeçalho da Seção */}
@@ -87,7 +89,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
               className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance leading-tight"
             />
             <p className="text-base sm:text-lg text-slate-300/95 leading-relaxed">
-              Você escolhe uma página ou um site com várias páginas. O preço depende do conteúdo e do tamanho do projeto. Combinamos tudo antes, com parcelamento no cartão ou desconto à vista no Pix.
+              Você escolhe uma página ou um site com várias páginas. O preço depende do conteúdo e do tamanho do projeto. Combinamos tudo antes, com parcelamento no cartão ou desconto à vista no Pix e no débito.
             </p>
           </div>
 
@@ -108,15 +110,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                 >
                   <Interactive3DCard maxTilt={1.2} allowDrag={true} animatedBorder={false} className="h-full w-full min-w-0 max-w-full flex flex-col flex-1">
                     <article
-                      className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-2xl bg-[#090E23] border border-blue-500/20 hover:border-blue-400/50 p-5 sm:p-6 md:p-8 flex flex-col justify-between h-full flex-1 !mb-0 shadow-2xl shadow-black/80 bracket-panel transition-all w-full min-w-0 max-w-full box-border"
+                      className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] p-5 sm:p-6 md:p-8 flex flex-col justify-between h-full flex-1 !mb-0 bracket-panel transition-all w-full min-w-0 max-w-full box-border"
                     >
                       {/* Topo do card: Ícone + Badge + Título + Descrição */}
                       <div className="space-y-4 pb-6">
                         <div className="flex items-center justify-between gap-2.5 min-w-0">
-                          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.25)]">
+                          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59] shrink-0">
                             <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                           </div>
-                          <span className="text-[10px] min-[380px]:text-xs font-mono text-blue-300 bg-blue-950/90 px-2.5 min-[380px]:px-3 py-1 rounded-full border border-blue-500/40 font-medium whitespace-nowrap shrink-0">
+                          <span className="text-[10px] min-[380px]:text-xs font-mono text-[#d6e0ff] bg-[#10182c] px-2.5 min-[380px]:px-3 py-1 rounded-full border border-[#303d59] font-medium whitespace-nowrap shrink-0">
                             {service.badge}
                           </span>
                         </div>
@@ -131,7 +133,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                         </FadeInBlock>
 
                         {/* Destaques principais do formato */}
-                        <FadeInBlock delay={80} className="space-y-2.5 pt-4 border-t border-white/[0.06]">
+                        <FadeInBlock delay={80} className="space-y-2.5 pt-4 border-t border-[#303d59]">
                           <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold block">
                             Destaques do formato:
                           </span>
@@ -150,9 +152,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
 
                         {/* Caixa de Nota de Escopo */}
                         <FadeInBlock delay={110} className="pt-2">
-                          <div className="rounded-xl border border-white/[0.06] bg-slate-950/70 p-3.5">
+                          <div className="rounded-[1.1rem] border border-[#303d59] bg-[#10182c] p-3.5">
                             <div className="flex items-start gap-2.5 text-[13px] sm:text-[13.5px] text-slate-300 leading-relaxed">
-                              <Info className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+                              <Info className="w-4 h-4 text-[#ffde59] shrink-0 mt-0.5" aria-hidden="true" />
                               <span>{service.scopeNote}</span>
                             </div>
                           </div>
@@ -160,10 +162,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       </div>
 
                       {/* Bloco de Orçamento Personalizado & CTA */}
-                      <div className="mt-auto pt-5 border-t border-white/[0.08] space-y-4 flex flex-col justify-end">
-                        <FadeInBlock delay={140} className="p-3.5 sm:p-4 rounded-xl bg-slate-950/70 border border-white/[0.06] space-y-1.5">
+                      <div className="mt-auto pt-5 border-t border-[#303d59] space-y-4 flex flex-col justify-end">
+                        <FadeInBlock delay={140} className="p-3.5 sm:p-4 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] space-y-1.5">
                           <div className="flex items-center justify-between">
-                            <span className="text-[12.5px] sm:text-xs font-semibold text-indigo-300 uppercase tracking-wide">
+                            <span className="text-[12.5px] sm:text-xs font-semibold text-[#d6e0ff] uppercase tracking-wide">
                               Proposta Comercial
                             </span>
                             <span className="text-xs sm:text-[12.5px] text-emerald-400 font-mono font-medium">
@@ -171,7 +173,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                             </span>
                           </div>
                           <p className="text-[13px] sm:text-sm text-slate-200 leading-relaxed">
-                            Definido por escopo e necessidade. Pagamento em até 5x sem juros ou desconto no PIX.
+                            Definido por escopo e necessidade. Pagamento em até 5x sem juros ou desconto à vista no PIX e no débito.
                           </p>
                         </FadeInBlock>
 
@@ -181,10 +183,10 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                           rel="noopener noreferrer"
                           strength={3}
                           glowColor="rgba(99, 102, 241, 0.4)"
-                          className="cta-primary w-full inline-flex items-center justify-center text-center gap-2 py-3.5 px-4 rounded-xl text-sm sm:text-[14.5px] font-semibold text-white transition-all shadow-lg shadow-indigo-600/25 min-h-12"
+                          className="cta-primary w-full inline-flex items-center justify-center text-center gap-2 py-3.5 px-4 rounded-xl text-sm sm:text-[14.5px] font-semibold transition-all min-h-12"
                           ariaLabel={service.ctaLabel}
                         >
-                          <WhatsAppIcon className="w-4 h-4 text-emerald-300 shrink-0" />
+                          <WhatsAppIcon className="w-4 h-4 text-[#10152a] shrink-0" />
                           <span className="text-center">{service.ctaLabel}</span>
                         </MagneticButton>
                       </div>
@@ -211,9 +213,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
               </p>
             </div>
 
-            {/* 4 Blocos de Regras Comerciais com transição de entrada dinâmica ao rolar */}
+            {/* 6 Blocos de Regras Comerciais com transição de entrada dinâmica ao rolar */}
             <div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 service-list scroll-perf-list scroll-snap-y-container card-list-container"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 service-list scroll-perf-list scroll-snap-y-container card-list-container"
             >
               {/* Regra 1: 50% Entrada + 50% Final */}
               <BiReveal
@@ -222,9 +224,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                 className="h-full scroll-snap-card card-snap-item"
               >
                 <Interactive3DCard maxTilt={1.0} className="h-full">
-                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-2xl bg-[#090E23] border border-blue-500/20 hover:border-blue-400/50 p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 shadow-2xl shadow-black/80 bracket-panel transition-all">
+                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 bracket-panel transition-all">
                     <FadeInBlock delay={40} className="space-y-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.2)]">
+                      <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                         <Split className="w-5 h-5" />
                       </div>
                       <h4 className="text-base font-bold text-white">50% Início + 50% Entrega</h4>
@@ -233,7 +235,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
-                      <div className="text-[11px] font-mono text-blue-300 bg-blue-950/40 px-2.5 py-1 rounded border border-blue-500/20 text-center">
+                      <div className="text-[11px] font-mono text-[#d6e0ff] bg-[#10182c] px-2.5 py-1 rounded border border-[#303d59] text-center">
                         Ideal para fluxo de caixa
                       </div>
                     </div>
@@ -248,19 +250,19 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                 className="h-full scroll-snap-card card-snap-item"
               >
                 <Interactive3DCard maxTilt={1.0} className="h-full">
-                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-2xl bg-[#090E23] border border-emerald-500/40 hover:border-emerald-400/70 p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 shadow-2xl shadow-black/80 bracket-panel transition-all bg-gradient-to-b from-emerald-950/20 to-[#090E23]">
+                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-emerald-500/40 hover:border-emerald-400/70 p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 bracket-panel transition-all">
                     <FadeInBlock delay={60} className="space-y-3">
-                      <div className="w-10 h-10 rounded-xl bg-emerald-950/90 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-950/90 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
                         <Percent className="w-5 h-5" />
                       </div>
                       <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                        <h4 className="text-base font-bold text-white">20% de Desconto à Vista</h4>
+                        <h4 className="text-base font-bold text-white">20% de Desconto no PIX à Vista</h4>
                         <span className="text-[10px] font-bold uppercase bg-emerald-500 text-black px-2 py-0.5 rounded whitespace-nowrap">
                           Maior economia
                         </span>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Pagamento integral à vista no momento do fechamento garante 20% de desconto direto sobre o valor total do projeto orçado.
+                        Pagamento integral à vista no PIX no momento do fechamento garante 20% de desconto direto sobre o valor total do projeto orçado.
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
@@ -272,16 +274,42 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                 </Interactive3DCard>
               </BiReveal>
 
-              {/* Regra 3: Cartão até 5x sem juros */}
+              {/* Regra 3: 15% de Desconto à Vista no Débito */}
               <BiReveal
                 direction="left"
                 index={2}
                 className="h-full scroll-snap-card card-snap-item"
               >
                 <Interactive3DCard maxTilt={1.0} className="h-full">
-                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-2xl bg-[#090E23] border border-blue-500/20 hover:border-blue-400/50 p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 shadow-2xl shadow-black/80 bracket-panel transition-all">
+                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-emerald-500/40 hover:border-emerald-400/70 p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 bracket-panel transition-all">
                     <FadeInBlock delay={80} className="space-y-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.2)]">
+                      <div className="w-10 h-10 rounded-xl bg-emerald-950/90 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
+                        <Banknote className="w-5 h-5" />
+                      </div>
+                      <h4 className="text-base font-bold text-white">15% de Desconto no Débito à Vista</h4>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Pagamento integral à vista no débito no momento do fechamento garante 15% de desconto direto sobre o valor total do projeto orçado.
+                      </p>
+                    </FadeInBlock>
+                    <div className="mt-auto pt-4">
+                      <div className="text-[11px] font-mono text-emerald-300 bg-emerald-950/40 px-2.5 py-1 rounded border border-emerald-500/20 text-center">
+                        Desconto garantido à vista
+                      </div>
+                    </div>
+                  </div>
+                </Interactive3DCard>
+              </BiReveal>
+
+              {/* Regra 4: Cartão até 5x sem juros */}
+              <BiReveal
+                direction="left"
+                index={3}
+                className="h-full scroll-snap-card card-snap-item"
+              >
+                <Interactive3DCard maxTilt={1.0} className="h-full">
+                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 bracket-panel transition-all">
+                    <FadeInBlock delay={100} className="space-y-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                         <CreditCard className="w-5 h-5" />
                       </div>
                       <h4 className="text-base font-bold text-white">Até 5x Sem Juros no Cartão</h4>
@@ -290,7 +318,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
-                      <div className="text-[11px] font-mono text-blue-300 bg-blue-950/40 px-2.5 py-1 rounded border border-blue-500/20 text-center">
+                      <div className="text-[11px] font-mono text-[#d6e0ff] bg-[#10182c] px-2.5 py-1 rounded border border-[#303d59] text-center">
                         1 Entrada + 4 Parcelas Fixas
                       </div>
                     </div>
@@ -298,16 +326,16 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                 </Interactive3DCard>
               </BiReveal>
 
-              {/* Regra 4: Cartão de 6x a 12x */}
+              {/* Regra 5: Cartão de 6x a 12x */}
               <BiReveal
                 direction="right"
-                index={3}
+                index={4}
                 className="h-full scroll-snap-card card-snap-item"
               >
                 <Interactive3DCard maxTilt={1.0} className="h-full">
-                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-2xl bg-[#090E23] border border-blue-500/20 hover:border-blue-400/50 p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 shadow-2xl shadow-black/80 bracket-panel transition-all">
-                    <FadeInBlock delay={100} className="space-y-3">
-                      <div className="w-10 h-10 rounded-xl bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.2)]">
+                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 bracket-panel transition-all">
+                    <FadeInBlock delay={120} className="space-y-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                         <Calendar className="w-5 h-5" />
                       </div>
                       <h4 className="text-base font-bold text-white">De 6x até 12x no Cartão</h4>
@@ -316,7 +344,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
-                      <div className="text-[11px] font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-white/[0.05] text-center">
+                      <div className="text-[11px] font-mono text-[#bdcbe0] bg-[#10182c] px-2.5 py-1 rounded border border-[#303d59] text-center">
                         Parcelas mínimas mensais
                       </div>
                     </div>
@@ -325,10 +353,36 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
               </BiReveal>
             </div>
 
+              {/* Regra 6: Manutenção Opcional */}
+              <BiReveal
+                direction="left"
+                index={5}
+                className="h-full scroll-snap-card card-snap-item"
+              >
+                <Interactive3DCard maxTilt={1.0} className="h-full">
+                  <div className="glass-card-interactive surface-card service-card scroll-perf-card scroll-snap-card card-snap-item relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] p-5 sm:p-6 flex flex-col justify-between h-full !mb-0 bracket-panel transition-all">
+                    <FadeInBlock delay={140} className="space-y-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
+                        <Wrench className="w-5 h-5" />
+                      </div>
+                      <h4 className="text-base font-bold text-white">Manutenção Opcional 10%/mês</h4>
+                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Depois da entrega, você pode contratar a manutenção mensal por 10% do valor do projeto, sem fidelidade e sem multa para cancelar.
+                      </p>
+                    </FadeInBlock>
+                    <div className="mt-auto pt-4">
+                      <div className="text-[11px] font-mono text-[#d6e0ff] bg-[#10182c] px-2.5 py-1 rounded border border-[#303d59] text-center">
+                        Sem fidelidade, sem multa
+                      </div>
+                    </div>
+                  </div>
+                </Interactive3DCard>
+              </BiReveal>
+
             {/* Bloco de Orçamento Personalizado sob Medida */}
             <BiReveal direction="up" delay={150} className="mt-8 w-full">
               <Interactive3DCard maxTilt={0} className="w-full">
-                <div className="glass-card-interactive surface-card commercial-panel service-card scroll-perf-card relative rounded-2xl border border-blue-500/25 hover:border-blue-400/50 p-6 sm:p-8 !mb-0 shadow-2xl shadow-black/80 bracket-panel transition-all">
+                <div className="glass-card-interactive surface-card commercial-panel service-card scroll-perf-card relative rounded-[1.5rem] border border-[#303d59] hover:border-[#6677a1] p-6 sm:p-8 !mb-0 bracket-panel transition-all">
                   <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                     <FadeInBlock delay={30} className="space-y-2 text-center lg:text-left">
                       <div className="inline-flex items-center gap-1.5 font-mono text-xs text-(--cor-destaque-comercial) font-semibold uppercase">
@@ -374,9 +428,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
         </div>
 
         {/* Rodapé institucional com aviso de hospedagem e domínio */}
-        <div className="mt-12 sm:mt-16 max-w-3xl mx-auto rounded-2xl border border-white/[0.07] bg-slate-950/50 p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-slate-400 leading-relaxed text-center">
+        <div className="mt-12 sm:mt-16 max-w-3xl mx-auto rounded-[1.5rem] border border-[#303d59] bg-[#10182c]/50 p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-slate-400 leading-relaxed text-center">
           <p>
-            <ShieldCheck className="w-4 h-4 text-indigo-400 inline-block mr-1.5" />
+            <ShieldCheck className="w-4 h-4 text-[#ffde59] inline-block mr-1.5" />
             A entrega inclui a publicação do site no serviço de hospedagem definido para o projeto. Quando o domínio faz parte do orçamento, realizamos o registro em seu CPF ou CNPJ, configuramos os servidores DNS e, ao final, entregamos os arquivos, o repositório e os acessos da infraestrutura para você.
           </p>
         </div>

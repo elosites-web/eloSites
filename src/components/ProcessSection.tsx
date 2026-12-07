@@ -39,18 +39,18 @@ export const ProcessSection: React.FC = () => {
   return (
     <section
       id="como-funciona"
-      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#050814] relative border-t border-blue-500/15 overflow-x-clip"
+      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#090e20] relative border-t border-[#303d59] overflow-x-clip"
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#acbfff]/20 to-transparent pointer-events-none" />
       
       {/* Luz ambiente de fundo */}
-      <div className="ambient-glow-orb ambient-glow-blue-soft absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-blue-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
+      <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
 
       <div className="page-shell page-x max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <BiReveal direction="up">
           <div className="max-w-3xl mx-auto text-center space-y-4 mb-16 sm:mb-20">
-            <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-500/30 text-blue-300 text-xs font-semibold uppercase shadow-[0_0_15px_rgba(59,130,246,0.25)]">
-              <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+            <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10182c] border border-[#303d59] text-[#ffde59] text-xs font-semibold uppercase">
+              <Sparkles className="w-3.5 h-3.5 text-[#ffde59]" />
               <span>Como funciona</span>
             </div>
             <SplitLines
@@ -79,18 +79,18 @@ export const ProcessSection: React.FC = () => {
               >
                 <Interactive3DCard maxTilt={1.2} className="h-full flex flex-col flex-1">
                   <article
-                    className="relative rounded-2xl bg-[#090E23] border border-blue-500/20 hover:border-blue-400/50 h-full w-full p-6 sm:p-7 lg:p-8 flex flex-col justify-between flex-1 group shadow-2xl shadow-black/80 bracket-panel transition-all process-card scroll-perf-card scroll-snap-card card-snap-item"
+                    className="relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] h-full w-full p-6 sm:p-7 lg:p-8 flex flex-col justify-between flex-1 group bracket-panel transition-all process-card scroll-perf-card scroll-snap-card card-snap-item"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2.5 mb-6">
-                        <span className="font-mono text-xs font-bold text-blue-300 bg-blue-950/80 border border-blue-500/30 px-3 py-1 rounded-lg shadow-[0_0_10px_rgba(59,130,246,0.2)]">
+                        <span className="font-mono text-xs font-bold text-[#ffde59] bg-[#10182c] border border-[#303d59] px-3 py-1 rounded-lg">
                           {step.number}
                         </span>
-                        <div className="w-11 h-11 rounded-xl bg-blue-950/70 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-[0_0_12px_rgba(59,130,246,0.25)]">
+                        <div className="w-11 h-11 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                           <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
                       </div>
-                      <h3 className="font-display text-xl font-bold tracking-tight text-white mb-3 group-hover:text-blue-100 transition-colors">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-white mb-3 group-hover:text-[#d6e0ff] transition-colors">
                         {step.title}
                       </h3>
                       <p className="text-sm sm:text-[15px] xl:text-base text-slate-300 leading-relaxed font-normal">
@@ -106,9 +106,9 @@ export const ProcessSection: React.FC = () => {
 
         {/* Rodapé da seção de processo com aviso de domínio e hospedagem */}
         <BiReveal direction="up" delay={200}>
-          <div className="mt-12 sm:mt-16 max-w-3xl mx-auto rounded-2xl border border-blue-500/20 bg-blue-950/30 p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed text-center shadow-lg">
+          <div className="mt-12 sm:mt-16 max-w-3xl mx-auto rounded-[1.5rem] border border-[#303d59] bg-[#10182c] p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed text-center">
             <p>
-              <ShieldCheck className="w-4 h-4 text-blue-400 inline-block mr-1.5" />
+              <ShieldCheck className="w-4 h-4 text-[#ffde59] inline-block mr-1.5" />
               A publicação no serviço de hospedagem definido para o projeto já faz parte da entrega. Quando o domínio estiver previsto no orçamento, realizamos o registro em seu CPF ou CNPJ, configuramos os DNS e, na conclusão, entregamos os arquivos, o repositório e os acessos da infraestrutura para você.
             </p>
           </div>

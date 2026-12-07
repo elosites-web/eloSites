@@ -19,15 +19,15 @@ export const DigitalCardSection: React.FC = () => {
     <section
       id="cartao-digital"
       aria-labelledby="cartao-digital-title"
-      className="section-auto-contain pt-4 pb-16 sm:pb-20 bg-[#050814] relative overflow-x-clip scroll-mt-24"
+      className="section-auto-contain pt-4 pb-16 sm:pb-20 bg-[#090e20] relative overflow-x-clip scroll-mt-24"
     >
       <div className="page-shell page-x max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <BiReveal direction="up">
           <div
             id="cartao-de-visitas"
-            className="max-w-md mx-auto rounded-3xl p-6 sm:p-8 bg-[#070b1a] border border-indigo-500/20 shadow-2xl shadow-black/60 flex flex-col items-center text-center gap-5 scroll-mt-24"
+            className="max-w-md mx-auto rounded-3xl p-6 sm:p-8 bg-[#10182c] border border-[#303d59] flex flex-col items-center text-center gap-5 scroll-mt-24"
           >
-            <div className="rounded-full p-1 bg-gradient-to-tr from-blue-500 via-indigo-500 to-purple-600">
+            <div className="rounded-full p-1 bg-[#6366f1]">
               <img
                 src="/cartao/eu.webp"
                 alt="Everton Lopes, fundador da ēloSites"
@@ -35,7 +35,7 @@ export const DigitalCardSection: React.FC = () => {
                 height={132}
                 loading="lazy"
                 decoding="async"
-                className="block w-[132px] h-[132px] rounded-full object-cover bg-[#111a3e]"
+                className="block w-[132px] h-[132px] rounded-full object-cover bg-[#090e20]"
               />
             </div>
 
@@ -46,7 +46,7 @@ export const DigitalCardSection: React.FC = () => {
               >
                 Everton Lopes
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base font-semibold text-blue-300">
+              <p className="mt-1.5 text-sm sm:text-base font-semibold text-[#d6e0ff]">
                 Fundador da ēloSites
               </p>
               <p className="mt-2 text-sm text-slate-300 font-medium leading-relaxed max-w-xs mx-auto">
@@ -59,29 +59,29 @@ export const DigitalCardSection: React.FC = () => {
                 href={cardWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 min-h-[52px] px-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-500 hover:brightness-110 transition"
+                className="flex items-center justify-center gap-2.5 min-h-[52px] px-4 rounded-xl text-base font-bold text-[#10152a] bg-[#b6c8ff] hover:bg-[#d1ddff] transition"
               >
-                <WhatsAppIcon className="w-5 h-5 text-white" />
+                <WhatsAppIcon className="w-5 h-5 text-[#10152a]" />
                 Pedir orçamento no WhatsApp
               </a>
               <a
                 href={phoneHref}
-                className="flex items-center gap-3 min-h-[48px] px-4 rounded-xl text-sm text-slate-100 bg-[#090e23] border border-blue-500/20 hover:bg-blue-500/10 transition-colors"
+                className="flex items-center gap-3 min-h-[48px] px-4 rounded-xl text-sm text-slate-100 bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] transition-colors"
               >
-                <Phone className="w-5 h-5 text-blue-400 shrink-0" aria-hidden="true" />
+                <Phone className="w-5 h-5 text-[#ffde59] shrink-0" aria-hidden="true" />
                 <span>{SITE_CONFIG.whatsappDisplay}</span>
               </a>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="flex items-center gap-3 min-h-[48px] px-4 rounded-xl text-sm text-slate-100 bg-[#090e23] border border-blue-500/20 hover:bg-blue-500/10 transition-colors break-all"
+                className="flex items-center gap-3 min-h-[48px] px-4 rounded-xl text-sm text-slate-100 bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] transition-colors break-all"
               >
-                <Mail className="w-5 h-5 text-blue-400 shrink-0" aria-hidden="true" />
+                <Mail className="w-5 h-5 text-[#ffde59] shrink-0" aria-hidden="true" />
                 <span>{SITE_CONFIG.email}</span>
               </a>
               <a
                 href="/cartao/index.html"
                 aria-label="Abrir cartão de visitas digital de Everton Lopes em tela cheia"
-                className="flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-semibold text-blue-300 hover:text-white transition-colors"
+                className="flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl text-sm font-semibold text-[#acbfff] hover:text-white transition-colors"
               >
                 Abrir cartão em tela cheia
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

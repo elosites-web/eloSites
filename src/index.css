@@ -29,31 +29,31 @@
   --stagger: 45ms;
 
   /* Design Tokens Oficiais — Identidade Visual og-image.png & tokens.css */
-  --cor-fundo: #050814;
-  --cor-fundo-rgb: 5, 8, 20;
-  --cor-superficie: #090e23;
-  --cor-superficie-hover: #0e1738;
-  --cor-superficie-elevada: #111a3e;
-  --cor-primaria: #3b82f6;
-  --cor-primaria-hover: #2563eb;
+  --cor-fundo: #090e20;
+  --cor-fundo-rgb: 9, 14, 32;
+  --cor-superficie: #10182c;
+  --cor-superficie-hover: #10182c;
+  --cor-superficie-elevada: #10182c;
+  --cor-primaria: #6366f1;
+  --cor-primaria-hover: #4f46e5;
   --cor-acento: #6366f1;
-  --cor-acento-violet: #7c3aed;
-  --cor-glow: rgba(59, 130, 246, 0.4);
-  --cor-borda: rgba(59, 130, 246, 0.2);
-  --cor-borda-hover: rgba(59, 130, 246, 0.45);
+  --cor-acento-violet: #6366f1;
+  --cor-glow: rgba(99, 102, 241, 0.4);
+  --cor-borda: #303d59;
+  --cor-borda-hover: #6677a1;
 
   /* Amarelo da parceria nas decisões de orçamento. */
   --cor-destaque-comercial: #ffde59;
-  --cor-cta-comercial: var(--cor-destaque-comercial);
-  --cor-cta-comercial-hover: #ffea92;
-  --cor-cta-comercial-pressionado: #f2ca42;
+  --cor-cta-comercial: #b6c8ff; /* Pervinca: o CTA primário segue a seção de Tráfego Pago. */
+  --cor-cta-comercial-hover: #d1ddff;
+  --cor-cta-comercial-pressionado: #acbfff;
   --cor-cta-comercial-texto: #10152a;
 
   /* Cor de destaque dinâmica e adaptativa por seção */
-  --accent-color: #3b82f6;
-  --accent-color-rgb: 59, 130, 246;
-  --accent-glow: rgba(59, 130, 246, 0.35);
-  --accent-border: rgba(59, 130, 246, 0.3);
+  --accent-color: #6366f1;
+  --accent-color-rgb: 99, 102, 241;
+  --accent-glow: rgba(99, 102, 241, 0.35);
+  --accent-border: rgba(99, 102, 241, 0.3);
 }
 
 /* Renderização direta com altura real previsível para navegação e ancoragem precisas */
@@ -99,7 +99,7 @@ body {
   width: 100%;
   -webkit-tap-highlight-color: transparent;
   font-weight: 460;
-  color: #f8fafc;
+  color: #edf2f9;
   letter-spacing: -0.011em;
   line-height: 1.6;
 }
@@ -117,11 +117,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-weight: 750;
+  font-weight: 700;
 }
 
 h2 {
-  font-weight: 720;
+  font-weight: 700;
 }
 
 h3 {
@@ -138,7 +138,7 @@ p, li, dd, dt, blockquote {
   font-weight: 460;
 }
 
-/* Elevação de contraste de tons secundários sobre fundo escuro (#050814 / #080D1A)
+/* Elevação de contraste de tons secundários sobre fundo escuro (#090e20)
    Promove o contraste de 5.8:1 para 10.4:1 (WCAG AAA) para máxima nitidez */
 .text-slate-400 {
   color: #cbd5e1;
@@ -314,10 +314,10 @@ article {
 
 /* Glass panel floating aesthetic com aceleração por hardware e estética obsidian profunda */
 .glass-panel {
-  background-color: rgba(9, 14, 35, 0.88);
+  background-color: rgba(9, 14, 32, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(59, 130, 246, 0.16);
+  border: 1px solid #303d59;
   box-shadow:
     0 12px 32px -10px rgba(0, 0, 0, 0.7),
     0 0 20px -8px rgba(59, 130, 246, 0.15),
@@ -327,7 +327,7 @@ article {
 /* Superfície de vidro e obsidian "premium": realce superior, bordas finas com brilho elétrico e transições rápidas */
 .surface-card {
   position: relative;
-  background-color: #080e24;
+  background-color: #10182c;
   border: 1px solid var(--cor-borda);
   transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
   -webkit-font-smoothing: antialiased;
@@ -344,9 +344,6 @@ article {
 
 .surface-card:hover {
   border-color: var(--cor-borda-hover);
-  box-shadow:
-    0 14px 40px -12px rgba(0, 0, 0, 0.8),
-    0 0 28px -6px rgba(59, 130, 246, 0.3);
 }
 
 .surface-card::after {
@@ -355,11 +352,8 @@ article {
 
 /* Superfície sólida (sem vidro/blur), identidade escura dos cartões de Serviços com fundo obsidian puro */
 .card-solid {
-  background-color: #090e23;
-  border: 1px solid rgba(59, 130, 246, 0.16);
-  box-shadow:
-    0 10px 30px -10px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background-color: #10182c;
+  border: 1px solid #303d59;
 }
 
 /* Animação suave e orgânica de levitação/flutuação com oscilação sutil de opacidade (0.9 a 1.0) */
@@ -422,7 +416,7 @@ article {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(129, 140, 248, 0.35) 50%,
+    rgba(172, 191, 255, 0.35) 50%,
     transparent 100%
   );
   border: 0;
@@ -469,15 +463,11 @@ article.portfolio-card.bracket-panel::after {
   width: auto;
   height: auto;
   border-radius: inherit;
-  border: 1px solid rgba(96, 165, 250, 0.55);
-  box-shadow:
-    inset 0 0 14px rgba(59, 130, 246, 0.28),
-    0 0 14px rgba(59, 130, 246, 0.25);
+  border: 1px solid #303d59;
 }
 
 article.portfolio-card.bracket-panel::after {
-  border-color: rgba(125, 211, 252, 0.4);
-  box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.18);
+  border-color: #303d59;
 }
 
 /* Escala tipográfica em progressão geométrica (1.25 mobile). */
@@ -492,7 +482,7 @@ article.portfolio-card.bracket-panel::after {
 
 @media (max-width: 768px) {
   .glass-panel {
-    background-color: rgba(11, 16, 29, 0.94);
+    background-color: rgba(9, 14, 32, 0.94);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
   }
@@ -521,10 +511,7 @@ article.portfolio-card.bracket-panel::after {
 @media (hover: hover) and (pointer: fine) {
   .glass-card-interactive:hover,
   .surface-card:hover {
-    border-color: rgba(129, 140, 248, 0.5);
-    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.7),
-                0 0 20px -2px rgba(99, 102, 241, 0.25),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-color: #6677a1;
   }
 }
 
@@ -561,10 +548,9 @@ article.portfolio-card.bracket-panel::after {
 
 /* Enhanced global focus-visible styles with subtle inner glow effect without layout boundary shifts */
 *:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 3px solid #ffde59;
   outline-offset: 2px;
-  box-shadow: inset 0 0 10px rgba(129, 140, 248, 0.35), inset 0 0 2px rgba(165, 180, 252, 0.5);
-  transition: box-shadow var(--dur-press) var(--ease-out), outline-color var(--dur-press) var(--ease-out);
+  transition: outline-color var(--dur-press) var(--ease-out);
 }
 
 /* Subtle continuous breathing pulse for floating WhatsApp button */
@@ -667,7 +653,7 @@ article.portfolio-card.bracket-panel::after {
   }
   50% {
     transform: scale(1.045) translateZ(0);
-    box-shadow: 0 8px 26px rgba(147, 51, 234, 0.6), 0 0 0 10px rgba(99, 102, 241, 0);
+    box-shadow: 0 8px 26px rgba(99, 102, 241, 0.6), 0 0 0 10px rgba(99, 102, 241, 0);
   }
 }
 
@@ -858,33 +844,40 @@ button:not(.text-left):not([class*="text-left"]) > span:not(.text-left):not([cla
   text-align: center;
 }
 
-/* Botões de CTA Principal - Gradiente Elétrico Cobalto & Azul com efeito Neon Glow Premium */
+/* Botões de CTA Principal — pervinca (#b6c8ff) da seção de Tráfego Pago, sem gradiente nem glow */
 .cta-primary {
-  background-image: linear-gradient(135deg, #2563eb 0%, #2f6ed6 50%, #595bd8 100%) !important;
-  background-color: #2563eb !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(147, 197, 253, 0.5) !important;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4), 0 0 20px rgba(59, 130, 246, 0.35), 0 0 2px rgba(99, 102, 241, 0.3) !important;
+  background-image: none !important;
+  background-color: #b6c8ff !important;
+  color: #10152a !important;
+  border: 1px solid #b6c8ff !important;
+  box-shadow: none !important;
   letter-spacing: 0.015em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   will-change: transform, opacity;
   transition: transform var(--dur-press) var(--ease-out),
-              box-shadow var(--dur-hover) var(--ease-out),
+              background-color var(--dur-hover) var(--ease),
               border-color var(--dur-hover) var(--ease);
+}
+
+.cta-primary:focus-visible {
+  outline: 3px solid #ffde59 !important;
+  outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cta-primary:hover {
-    background-image: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #4f46e5 100%) !important;
-    border-color: rgba(191, 219, 254, 0.9) !important;
-    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.6), 0 0 32px rgba(59, 130, 246, 0.7), 0 0 50px rgba(99, 102, 241, 0.45), 0 0 2px rgba(255, 255, 255, 0.6) !important;
+    background-image: none !important;
+    background-color: #d1ddff !important;
+    border-color: #d1ddff !important;
+    box-shadow: none !important;
     transform: translateY(-2px);
   }
 }
 
 .cta-primary:active {
   transform: translateY(0) scale(0.97) !important;
-  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.5), 0 0 36px rgba(59, 130, 246, 0.9), 0 0 54px rgba(99, 102, 241, 0.6) !important;
+  background-color: #acbfff !important;
+  border-color: #acbfff !important;
+  box-shadow: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -921,7 +914,7 @@ a[id*="whatsapp"] {
 
 .commercial-kicker {
   color: var(--cor-destaque-comercial);
-  background-color: #071b33;
+  background-color: #10182c;
   border: 1px solid #303d59;
   font-family: var(--font-mono);
 }
@@ -939,7 +932,7 @@ a[id*="whatsapp"] {
   background-image: linear-gradient(135deg, rgb(99 102 241 / 12%), transparent 60%);
 }
 
-/* O caminho intermediário usa o azul claro dos botões da parceria. */
+/* Alias do CTA primário pervinca (agora igual ao .cta-commercial base); mantido por compatibilidade. */
 .cta-commercial-ice {
   --cor-cta-comercial: #b6c8ff;
   --cor-cta-comercial-hover: #d1ddff;
@@ -948,12 +941,12 @@ a[id*="whatsapp"] {
 
 /* O fundo opaco mantém o contraste também sobre vidro e fotografia. */
 :is(a, button).cta-commercial {
-  min-height: 44px;
+  min-height: 48px;
   background-color: var(--cor-cta-comercial);
   color: var(--cor-cta-comercial-texto);
   border: 1px solid transparent;
   text-shadow: none;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 30%);
+  box-shadow: none;
   cursor: pointer;
   transition: background-color var(--dur-hover) var(--ease),
               transform var(--dur-press) var(--ease-out);
@@ -975,7 +968,7 @@ a[id*="whatsapp"] {
 }
 
 .cta-commercial:focus-visible {
-  outline: 2px solid var(--cor-destaque-comercial);
+  outline: 3px solid var(--cor-destaque-comercial);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--cor-fundo);
 }
@@ -983,7 +976,7 @@ a[id*="whatsapp"] {
 button.cta-commercial:disabled {
   background-color: var(--cor-superficie-elevada);
   color: #cbd5e1;
-  border-color: #64748b;
+  border-color: #303d59;
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -1085,7 +1078,7 @@ button.cta-commercial:disabled {
 .high-contrast input:focus,
 .high-contrast textarea:focus,
 .high-contrast select:focus {
-  outline: 3px solid #facc15 !important;
+  outline: 3px solid #ffde59 !important;
   outline-offset: 2px !important;
 }
 
@@ -1279,22 +1272,22 @@ button.cta-commercial:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #c8d1e3;
+  color: #bdcbe0;
   border-radius: .7rem;
   font-weight: 500;
   text-decoration: none;
   transition: color .16s, background-color .16s;
 }
 .nav-top-link { padding: .42rem .62rem; font-size: .875rem; white-space: nowrap; }
-.nav-drawer-link { width: min(100%, 24rem); min-height: 44px; padding: .6rem 1rem; font-size: 1.05rem; background: #101a30; }
-.nav-menu-link-item:hover { color: #fff; background-color: #1a2741; }
+.nav-drawer-link { width: min(100%, 24rem); min-height: 44px; padding: .6rem 1rem; font-size: 1.05rem; background: #10182c; }
+.nav-menu-link-item:hover { color: #fff; background-color: #10182c; }
 .nav-menu-link-item[aria-current="page"] {
   color: #fff;
   font-weight: 650;
-  background: #273150;
-  box-shadow: inset 0 0 0 1px #909fe862;
+  background: #10182c;
+  box-shadow: inset 0 0 0 1px #6677a1;
 }
-.nav-menu-link-item:focus-visible { outline: 2px solid #c0d4ff; outline-offset: 2px; }
+.nav-menu-link-item:focus-visible { outline: 3px solid #ffde59; outline-offset: 2px; }
 
 .nav-menu-link-text {
   font-size: var(--menu-font-size, clamp(0.9375rem, min(3.2dvh, 4.2vw), 1.35rem));
@@ -1523,13 +1516,13 @@ button.cta-commercial:disabled {
   max-height: 18vh;
   object-fit: contain;
   /* Glow minimalista e refinado alinhado às cores do logo e botão de menu (roxo e índigo) */
-  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.22)) drop-shadow(0 0 22px rgba(99, 102, 241, 0.15));
+  filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.22)) drop-shadow(0 0 22px rgba(99, 102, 241, 0.15));
   transition: filter 0.35s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .group:hover .hero-home-logo {
-    filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.35)) drop-shadow(0 0 28px rgba(99, 102, 241, 0.22));
+    filter: drop-shadow(0 0 14px rgba(99, 102, 241, 0.35)) drop-shadow(0 0 28px rgba(99, 102, 241, 0.22));
   }
 }
 
@@ -1629,10 +1622,10 @@ button.cta-commercial:disabled {
   opacity: 0;
   background: conic-gradient(
     from var(--fb-angle, 0deg),
-    rgba(52, 211, 153, 0) 0deg,
-    rgba(52, 211, 153, 0.85) 90deg,
+    rgba(172, 191, 255, 0) 0deg,
+    rgba(172, 191, 255, 0.85) 90deg,
     rgba(99, 102, 241, 0.7) 180deg,
-    rgba(52, 211, 153, 0) 310deg
+    rgba(172, 191, 255, 0) 310deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -1744,9 +1737,9 @@ button.cta-commercial:disabled {
   gap: 0.55rem;
   padding: 0.45rem 0.95rem;
   border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(11, 16, 29, 0.97) 50%, rgba(30, 27, 75, 0.45) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  background: #10182c;
+  border: 1px solid #303d59;
+  box-shadow: none;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   will-change: transform, opacity;
@@ -1762,11 +1755,9 @@ button.cta-commercial:disabled {
 @media (hover: hover) and (pointer: fine) {
   .audience-pill:hover {
     transform: translateY(-2px);
-    border-color: rgba(165, 180, 252, 0.6);
-    background: linear-gradient(135deg, rgba(30, 27, 75, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
-    box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.35),
-                0 0 18px -2px rgba(129, 140, 248, 0.35),
-                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    border-color: #6677a1;
+    background: #10182c;
+    box-shadow: none;
   }
 }
 
@@ -1811,18 +1802,18 @@ button.cta-commercial:disabled {
   }
 }
 
-/* ===== Fundo estático azul marinho (#080D1A) com grade tecnológica sutil ===== */
+/* ===== Fundo estático azul-noite (#090e20) com grade tecnológica sutil ===== */
 html,
 body,
 #root {
   min-height: 100%;
-  background-color: #080D1A;
+  background-color: #090e20;
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center top;
-  color: #f1f5f9;
+  color: #edf2f9;
 }
 
 
@@ -1876,7 +1867,7 @@ html[data-in-app="true"] .nav-menu-modal-container {
 
 html[data-motion-tier="none"] .glass-panel[class*="backdrop-blur"],
 html[data-in-app="true"] .glass-panel[class*="backdrop-blur"] {
-  background-color: rgba(11, 16, 29, 0.94);
+  background-color: rgba(9, 14, 32, 0.94);
 }
 
 /* Tier "none": substitui blobs decorativos com filter: blur() caro por gradientes radiais estáticos equivalentes,
@@ -1888,8 +1879,8 @@ html[data-motion-tier="none"] .ambient-glow-orb {
   animation: none !important;
   background-image: radial-gradient(
     closest-side,
-    rgba(37, 99, 235, 0.14) 0%,
-    rgba(37, 99, 235, 0.05) 45%,
+    rgba(99, 102, 241, 0.14) 0%,
+    rgba(99, 102, 241, 0.05) 45%,
     transparent 100%
   ) !important;
 }
@@ -1897,8 +1888,8 @@ html[data-motion-tier="none"] .ambient-glow-orb {
 html[data-motion-tier="none"] .ambient-glow-orb.ambient-glow-blue-soft {
   background-image: radial-gradient(
     closest-side,
-    rgba(37, 99, 235, 0.1) 0%,
-    rgba(37, 99, 235, 0.035) 48%,
+    rgba(99, 102, 241, 0.1) 0%,
+    rgba(99, 102, 241, 0.035) 48%,
     transparent 100%
   ) !important;
 }
@@ -1924,8 +1915,8 @@ html[data-motion-tier="none"] .ambient-glow-orb.ambient-glow-indigo-soft {
 html[data-motion-tier="none"] .ambient-glow-orb.ambient-glow-purple-soft {
   background-image: radial-gradient(
     closest-side,
-    rgba(139, 92, 246, 0.1) 0%,
-    rgba(139, 92, 246, 0.035) 48%,
+    rgba(99, 102, 241, 0.1) 0%,
+    rgba(99, 102, 241, 0.035) 48%,
     transparent 100%
   ) !important;
 }
@@ -1933,15 +1924,15 @@ html[data-motion-tier="none"] .ambient-glow-orb.ambient-glow-purple-soft {
 html[data-motion-tier="none"] .ambient-glow-orb.ambient-glow-cyan-soft {
   background-image: radial-gradient(
     closest-side,
-    rgba(6, 182, 212, 0.09) 0%,
-    rgba(6, 182, 212, 0.03) 48%,
+    rgba(99, 102, 241, 0.09) 0%,
+    rgba(99, 102, 241, 0.03) 48%,
     transparent 100%
   ) !important;
 }
 
 html[data-motion-tier="none"] article.portfolio-card.bracket-panel::before,
 html[data-motion-tier="none"] article.portfolio-card.bracket-panel::after {
-  box-shadow: 0 0 8px rgba(59, 130, 246, 0.18);
+  box-shadow: none;
 }
 
 html[data-motion-tier="none"] .floating-badge,
@@ -2039,11 +2030,11 @@ html[data-motion-tier="none"] .whatsapp-bubble-interactive {
   z-index: 25;
   background: conic-gradient(
     from var(--border-angle, 0deg),
-    rgba(59, 130, 246, 0.85) 0deg,
-    rgba(56, 189, 248, 0.95) 90deg,
-    rgba(129, 140, 248, 0.9) 180deg,
-    rgba(56, 189, 248, 0.95) 270deg,
-    rgba(59, 130, 246, 0.85) 360deg
+    rgba(99, 102, 241, 0.85) 0deg,
+    rgba(172, 191, 255, 0.95) 90deg,
+    rgba(99, 102, 241, 0.9) 180deg,
+    rgba(172, 191, 255, 0.95) 270deg,
+    rgba(99, 102, 241, 0.85) 360deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -2266,7 +2257,7 @@ html {
 
 .hero-pillar-card {
   box-sizing: border-box;
-  background-color: #0b1229;
+  background-color: #10182c;
   word-break: normal;
   overflow-wrap: break-word;
 }
@@ -2347,16 +2338,16 @@ html {
   }
 
   .custom-cursor-ring[data-interactive="true"] {
-    border-color: rgba(56, 189, 248, 0.9);
-    background-color: rgba(59, 130, 246, 0.12);
+    border-color: rgba(172, 191, 255, 0.9);
+    background-color: rgba(99, 102, 241, 0.12);
     box-shadow:
-      0 0 18px rgba(56, 189, 248, 0.45),
-      inset 0 0 8px rgba(56, 189, 248, 0.25);
+      0 0 18px rgba(99, 102, 241, 0.45),
+      inset 0 0 8px rgba(99, 102, 241, 0.25);
   }
 
   .custom-cursor-dot[data-interactive="true"] {
     background-color: #ffffff;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 1);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 1);
   }
 }
 
@@ -2375,12 +2366,12 @@ html {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(125deg, #0b1429, #101a34 60%, #0b1022);
+  background: linear-gradient(125deg, #090e20, #10182c 60%, #090e20);
 }
 .nav-ambient::before, .nav-ambient::after { content: ""; position: absolute; inset: 0; }
 .nav-ambient::before { background: url('/media/circuitos.svg') center / 28rem auto; opacity: .18; }
 .nav-ambient::after {
-  background: radial-gradient(ellipse at 65% 30%, #6974b73b, transparent 62%);
+  background: radial-gradient(ellipse at 65% 30%, rgba(99, 102, 241, 0.2), transparent 62%);
 }
 @keyframes nav-light { to { opacity: .35; transform: translateX(-4%); } }
 @keyframes badge-rise { 50% { transform: translateY(-3px); } }
@@ -2393,34 +2384,34 @@ html {
     will-change: auto;
   }
 }
-.hero-intro-copy { max-width: 34rem; margin-top: 1rem; color: #dbe5f3; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.6; }
+.hero-intro-copy { max-width: 34rem; margin-top: 1rem; color: #bdcbe0; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.6; }
 #inicio .hero-pillar-title { font-size: .875rem; line-height: 1.4; }
-#inicio .hero-pillar-subtitle, #hero-showcase-summary p { font-size: .8125rem; line-height: 1.55; color: #d4dfef; }
+#inicio .hero-pillar-subtitle, #hero-showcase-summary p { font-size: .8125rem; line-height: 1.55; color: #bdcbe0; }
 #hero-showcase-summary p, #inicio .hero-pillars-expanded-text { font-size: .9375rem; line-height: 1.55; }
 #hero-showcase-summary .grid span { font-size: .82rem; line-height: 1.4; }
 .section-steps {
   display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem;
   margin: 0 auto; max-width: 77rem; padding: 1.25rem max(1rem, 3vw);
-  border-top: 1px solid #29344a; color: #d3def0; font-size: .94rem;
+  border-top: 1px solid #303d59; color: #bdcbe0; font-size: .94rem;
 }
 .section-steps a { display: inline-flex; align-items: center; min-height: 44px; }
 .section-steps a:hover { color: white; text-decoration: underline; }
-.section-steps .next-step { margin-left: auto; font-weight: 650; color: #bdccff; }
+.section-steps .next-step { margin-left: auto; font-weight: 650; color: #d6e0ff; }
 .price-notice { display: block; margin-top: .75rem; padding: .65rem .85rem; border-radius: .5rem; background: #343022; color: #fff0bf; font-size: .875rem; }
 .price-notice a { margin-left: .3rem; text-decoration: underline; text-underline-offset: .15em; }
 
 .home-offer {
   max-width: 77rem; margin-inline: auto; padding: clamp(3rem, 6vw, 5.5rem) max(1rem, 3vw);
   display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: center; gap: clamp(1.75rem, 5vw, 4rem); color: #f4f7ff;
+  align-items: center; gap: clamp(1.75rem, 5vw, 4rem); color: #edf2f9;
 }
 .home-offer h2, .home-offer h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; }
 .home-offer h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .home-offer h3 { font-size: 1.35rem; }
-.home-offer p { margin-block: .85rem; color: #cbd6e6; line-height: 1.65; }
-.home-offer a { display: inline-flex; align-items: center; min-height: 44px; color: #bdcaff; font-weight: 650; }
+.home-offer p { margin-block: .85rem; color: #bdcbe0; line-height: 1.65; }
+.home-offer a { display: inline-flex; align-items: center; min-height: 44px; color: #acbfff; font-weight: 650; }
 .home-offer a:hover { text-decoration: underline; }
-.home-offer-example { padding: clamp(1.3rem, 3vw, 2.2rem); background: #0e162b; border: 1px solid #303b54; border-radius: 1.35rem; }
+.home-offer-example { padding: clamp(1.3rem, 3vw, 2.2rem); background: #10182c; border: 1px solid #303d59; border-radius: 1.35rem; }
 @media (max-width: 720px) { .home-offer { grid-template-columns: 1fr; } }
 
 .static-page {
@@ -2434,5 +2425,5 @@ html {
 .static-page h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; }
 .static-page h2 { margin-top: 1.5rem; font-size: 1.4rem; }
 .static-page p { margin-block: 1rem; }
-.static-page a { color: #9edfff; text-decoration: underline; }
+.static-page a { color: #acbfff; text-decoration: underline; }
 .static-page img { max-width: 100%; height: auto; }

@@ -78,7 +78,7 @@ export const Footer: React.FC<FooterProps> = ({
     <footer
       ref={footerRef}
       data-visible={footerVisible}
-      className="relative bg-gradient-to-b from-[#0e1b48] via-[#0b163b] to-[#08112e] border-t border-blue-400/30 text-slate-300 text-sm pb-[3px] overflow-hidden"
+      className="relative bg-[#090e20] border-t border-blue-400/30 text-slate-300 text-sm pb-[3px] overflow-hidden"
     >
       <div className="nav-ambient" aria-hidden="true" />
 
@@ -90,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({
               type="button"
               id="footer-brand-logo-link"
               onClick={handleNavigateHome}
-              className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1 -ml-1 transition-opacity hover:opacity-90 text-left flex items-center shrink-0 cursor-pointer"
+              className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59] rounded-lg p-1 -ml-1 transition-opacity hover:opacity-90 text-left flex items-center shrink-0 cursor-pointer"
               aria-label="ēloSites — Ir para a Página Inicial (Início)"
             >
               <EloLogo size="md" isFooter />
@@ -104,7 +104,7 @@ export const Footer: React.FC<FooterProps> = ({
                 href={footerWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-w-0 inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] border border-emerald-300/60 text-slate-950 shadow-lg shadow-emerald-950/40 hover:shadow-[0_0_22px_rgba(37,211,102,0.65)] active:scale-[0.97] transition-transform duration-150 text-[11px] sm:text-xs font-bold tracking-wide cursor-pointer"
+                className="flex-1 min-w-0 inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] border border-emerald-300/60 text-slate-950 active:scale-[0.97] transition-transform duration-150 text-[11px] sm:text-xs font-bold tracking-wide cursor-pointer"
               >
                 <WhatsAppIcon className="w-4 h-4 text-slate-950 shrink-0" />
                 <span className="text-slate-950 text-center truncate sm:whitespace-normal">Falar no WhatsApp</span>
@@ -114,9 +114,9 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   id="footer-email-link"
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex-1 min-w-0 inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-blue-500/50 hover:shadow-[0_0_15px_rgba(59,130,246,0.35)] transition-colors text-[11px] sm:text-xs font-medium"
+                  className="flex-1 min-w-0 inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-lg bg-[#10182c] border border-[#303d59] text-slate-300 hover:text-white hover:border-[#6677a1] transition-colors text-[11px] sm:text-xs font-medium"
                 >
-                  <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                  <Mail className="w-4 h-4 text-[#ffde59] shrink-0" />
                   <span className="text-center truncate sm:whitespace-normal">{SITE_CONFIG.email}</span>
                 </a>
               )}
@@ -139,14 +139,14 @@ export const Footer: React.FC<FooterProps> = ({
                       aria-current={isActive ? 'page' : undefined}
                       className={`text-left transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] duration-200 relative flex items-center gap-2 py-0.5 cursor-pointer group hover:-translate-y-0.5 hover:translate-x-1 ${
                         isActive
-                          ? 'text-cyan-300 font-semibold drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]'
-                          : 'text-slate-400 hover:text-cyan-300 hover:drop-shadow-[0_0_10px_rgba(34,211,238,0.65)]'
+                          ? 'text-[#ffde59] font-semibold'
+                          : 'text-slate-400 hover:text-[#ffde59]'
                       }`}
                     >
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] shrink-0"
+                          className="w-1.5 h-1.5 rounded-full bg-[#ffde59] shrink-0"
                         />
                       )}
                       <span className="transition-transform duration-200">{item.label}</span>
@@ -161,10 +161,10 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="md:col-span-4 space-y-3">
             <a
               href="/servicos/"
-              className="text-left text-xs font-mono font-semibold uppercase tracking-wider text-slate-200 hover:text-cyan-300 transition-colors cursor-pointer group flex items-center gap-1.5"
+              className="text-left text-xs font-mono font-semibold uppercase tracking-wider text-slate-200 hover:text-[#ffde59] transition-colors cursor-pointer group flex items-center gap-1.5"
             >
               <span>Serviços de Desenvolvimento</span>
-              <span className="text-cyan-400 group-hover:translate-x-1 transition-transform">→</span>
+              <span className="text-[#ffde59] group-hover:translate-x-1 transition-transform">→</span>
             </a>
             <p className="text-[13px] text-slate-300/90 leading-relaxed">
               Criação de landing pages focadas em contato e conversão pelo WhatsApp, e sites institucionais completos para apresentar sua empresa com credibilidade.
@@ -172,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="pt-2 text-[11px] text-slate-400 flex items-center gap-2">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 animate-pulse" />
               </span>
               <span>Projetos sob medida • Atendimento direto com o desenvolvedor</span>
             </div>
@@ -180,7 +180,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Linha Inferior com Copyright, Botão Voltar ao Topo e Políticas */}
-        <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-12 pt-8 border-t border-[#303d59] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>© {currentYear} ēloSites. Todos os direitos reservados.</span>
             <button
@@ -188,7 +188,7 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={onOpenPrivacy}
               onPointerEnter={onPrefetchLegal}
               onFocus={onPrefetchLegal}
-              className="text-slate-400 hover:text-indigo-300 transition-colors underline-offset-4 hover:underline cursor-pointer"
+              className="text-slate-400 hover:text-[#acbfff] transition-colors underline-offset-4 hover:underline cursor-pointer"
             >
               Política de Privacidade
             </button>
@@ -197,7 +197,7 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={onOpenTerms}
               onPointerEnter={onPrefetchLegal}
               onFocus={onPrefetchLegal}
-              className="text-slate-400 hover:text-indigo-300 transition-colors underline-offset-4 hover:underline cursor-pointer"
+              className="text-slate-400 hover:text-[#acbfff] transition-colors underline-offset-4 hover:underline cursor-pointer"
             >
               Termos de Uso
             </button>
@@ -215,14 +215,14 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Última linha do rodapé: Linha com quebra em telas móveis e sem quebra no desktop */}
-        <div className="mt-8 pt-6 border-t border-slate-800/60 flex flex-col items-center justify-center text-center select-none overflow-hidden max-w-full px-2">
+        <div className="mt-8 pt-6 border-t border-[#303d59] flex flex-col items-center justify-center text-center select-none overflow-hidden max-w-full px-2">
           <div className="flex flex-col md:flex-row md:flex-nowrap items-center justify-center gap-1.5 md:gap-2.5 text-[9px] min-[380px]:text-[10px] sm:text-[10.5px] font-semibold tracking-wide sm:tracking-wider uppercase text-slate-300 md:whitespace-nowrap">
             <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 shrink-0">
               <span>CRIADO E DESENVOLVIDO POR</span>
               <button
                 type="button"
                 onClick={handleNavigateHome}
-                className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded transition-transform hover:scale-105 active:scale-95 inline-flex items-center align-middle cursor-pointer"
+                className="group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59] rounded transition-transform hover:scale-105 active:scale-95 inline-flex items-center align-middle cursor-pointer"
                 aria-label="ēloSites — Ir para a Página Inicial (Home)"
               >
                 <picture className="inline-flex shrink-0">

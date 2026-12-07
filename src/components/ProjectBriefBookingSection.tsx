@@ -405,10 +405,10 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
   return (
     <section
       id="briefing-agendamento"
-      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#050814] relative border-t border-blue-500/15 overflow-x-clip"
+      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#090e20] relative border-t border-[#303d59] overflow-x-clip"
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/30 to-transparent pointer-events-none" />
-      <div className="ambient-glow-orb ambient-glow-blue-soft absolute top-1/3 left-1/2 -translate-x-1/2 w-[min(720px,100%)] h-[380px] bg-blue-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#acbfff]/30 to-transparent pointer-events-none" />
+      <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/3 left-1/2 -translate-x-1/2 w-[min(720px,100%)] h-[380px] bg-indigo-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
 
       <div className="page-shell page-x relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
@@ -430,19 +430,19 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
           </div>
 
           {/* Segmented Control / Tabs (Emil Kowalski Sliding Pill Pattern) */}
-          <div className="max-w-md mx-auto mb-10 p-1.5 rounded-2xl bg-slate-950/80 border border-blue-500/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] grid grid-cols-2 gap-1.5 relative">
+          <div className="max-w-md mx-auto mb-10 p-1.5 rounded-[1.5rem] bg-[#090e20] border border-[#303d59] grid grid-cols-2 gap-1.5 relative">
             <button
               type="button"
               onClick={() => setActiveTab('briefing')}
               className={`relative z-10 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-160 flex items-center justify-center text-center gap-2 pressable ${
-                activeTab === 'briefing' ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'briefing' ? 'text-[#10152a]' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               {activeTab === 'briefing' && (
                 <motion.span
                   layoutId="active-tab-highlight"
                   transition={{ type: 'spring', duration: 0.35, bounce: 0.12 }}
-                  className="absolute inset-0 rounded-xl bg-blue-600 shadow-[0_4px_16px_rgba(37,99,235,0.5)] border border-blue-400/50 z-[-1]"
+                  className="absolute inset-0 rounded-xl bg-[#b6c8ff] border border-[#b6c8ff] z-[-1]"
                 />
               )}
               <FileText className="w-4 h-4 shrink-0" />
@@ -453,14 +453,14 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
               type="button"
               onClick={() => setActiveTab('booking')}
               className={`relative z-10 py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors duration-160 flex items-center justify-center text-center gap-2 pressable ${
-                activeTab === 'booking' ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                activeTab === 'booking' ? 'text-[#10152a]' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               {activeTab === 'booking' && (
                 <motion.span
                   layoutId="active-tab-highlight"
                   transition={{ type: 'spring', duration: 0.35, bounce: 0.12 }}
-                  className="absolute inset-0 rounded-xl bg-blue-600 shadow-[0_4px_16px_rgba(37,99,235,0.5)] border border-blue-400/50 z-[-1]"
+                  className="absolute inset-0 rounded-xl bg-[#b6c8ff] border border-[#b6c8ff] z-[-1]"
                 />
               )}
               <Calendar className="w-4 h-4 shrink-0" />
@@ -476,9 +476,9 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
             viewport={{ once: true, amount: 0.08, margin: '0px 0px -40px 0px' }}
             className="w-full"
           >
-            <div className="surface-card commercial-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden bracket-panel border border-blue-500/25 shadow-2xl">
+            <div className="surface-card commercial-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden bracket-panel border border-[#303d59]">
             <div
-              className="ambient-glow-orb ambient-glow-blue-soft pointer-events-none absolute top-0 right-0 w-80 h-80 rounded-full bg-blue-500/[0.05] blur-3xl"
+              className="ambient-glow-orb ambient-glow-indigo-soft pointer-events-none absolute top-0 right-0 w-80 h-80 rounded-full bg-[#6366f1]/[0.05] blur-3xl"
               style={{ position: 'absolute' }}
               aria-hidden="true"
             />
@@ -494,7 +494,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                 >
                   <div className="mb-8">
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
-                      <FileText className="w-5 h-5 text-blue-400" />
+                      <FileText className="w-5 h-5 text-[#ffde59]" />
                       <span>Conte como você imagina o site</span>
                     </h3>
                     <p className="mt-1.5 text-sm text-slate-300/90 leading-relaxed">
@@ -543,12 +543,12 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                       ? 'briefing-name-success'
                                       : undefined
                                   }
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
                                     nameStatus.status === 'error'
                                       ? 'border-2 border-rose-500/80 bg-rose-950/10 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/30'
                                       : nameStatus.status === 'success'
                                       ? 'border border-emerald-500/70 bg-emerald-950/10 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -605,12 +605,12 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                       ? 'briefing-email-success'
                                       : undefined
                                   }
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
                                     emailStatus.status === 'error'
                                       ? 'border-2 border-rose-500/80 bg-rose-950/10 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/30'
                                       : emailStatus.status === 'success'
                                       ? 'border border-emerald-500/70 bg-emerald-950/10 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -672,12 +672,12 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                       ? 'briefing-whatsapp-success'
                                       : undefined
                                   }
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
                                     whatsappStatus.status === 'error'
                                       ? 'border-2 border-rose-500/80 bg-rose-950/10 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/30'
                                       : whatsappStatus.status === 'success'
                                       ? 'border border-emerald-500/70 bg-emerald-950/10 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -734,12 +734,12 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                       ? 'briefing-business-success'
                                       : undefined
                                   }
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
                                     businessStatus.status === 'error'
                                       ? 'border-2 border-rose-500/80 bg-rose-950/10 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/30'
                                       : businessStatus.status === 'success'
                                       ? 'border border-emerald-500/70 bg-emerald-950/10 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -784,10 +784,10 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   onChange={(e) =>
                                     setBriefingData((prev) => ({ ...prev, segment: e.target.value }))
                                   }
-                                  className="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-blue-500/20 text-white text-sm focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all appearance-none cursor-pointer"
+                                  className="w-full px-4 py-3 rounded-xl bg-[#090e20] border border-[#303d59] text-white text-sm focus:outline-none focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff] transition-all appearance-none cursor-pointer"
                                 >
                                   {segmentsList.map((item) => (
-                                    <option key={item} value={item} className="bg-slate-900 text-white">
+                                    <option key={item} value={item} className="bg-[#10182c] text-white">
                                       {item}
                                     </option>
                                   ))}
@@ -813,10 +813,10 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   onChange={(e) =>
                                     setBriefingData((prev) => ({ ...prev, projectType: e.target.value }))
                                   }
-                                  className="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-blue-500/20 text-white text-sm focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all appearance-none cursor-pointer"
+                                  className="w-full px-4 py-3 rounded-xl bg-[#090e20] border border-[#303d59] text-white text-sm focus:outline-none focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff] transition-all appearance-none cursor-pointer"
                                 >
                                   {projectTypesList.map((item) => (
-                                    <option key={item} value={item} className="bg-slate-900 text-white">
+                                    <option key={item} value={item} className="bg-[#10182c] text-white">
                                       {item}
                                     </option>
                                   ))}
@@ -847,21 +847,21 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                 onChange={(e) =>
                                   setBriefingData((prev) => ({ ...prev, investmentRange: e.target.value }))
                                 }
-                                className="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-blue-500/20 text-white text-sm focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all appearance-none cursor-pointer"
+                                className="w-full px-4 py-3 rounded-xl bg-[#090e20] border border-[#303d59] text-white text-sm focus:outline-none focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff] transition-all appearance-none cursor-pointer"
                               >
-                                <option value="" className="bg-slate-900 text-slate-400">
+                                <option value="" className="bg-[#10182c] text-slate-400">
                                   Selecione uma faixa (opcional)
                                 </option>
-                                <option value="De R$ 500 a R$ 700" className="bg-slate-900 text-white">
+                                <option value="De R$ 500 a R$ 700" className="bg-[#10182c] text-white">
                                   De R$ 500 a R$ 700
                                 </option>
-                                <option value="De R$ 700 a R$ 900" className="bg-slate-900 text-white">
+                                <option value="De R$ 700 a R$ 900" className="bg-[#10182c] text-white">
                                   De R$ 700 a R$ 900
                                 </option>
-                                <option value="De R$ 900 a R$ 1.200" className="bg-slate-900 text-white">
+                                <option value="De R$ 900 a R$ 1.200" className="bg-[#10182c] text-white">
                                   De R$ 900 a R$ 1.200
                                 </option>
-                                <option value="Prefiro conversar" className="bg-slate-900 text-white">
+                                <option value="Prefiro conversar" className="bg-[#10182c] text-white">
                                   Prefiro conversar
                                 </option>
                               </select>
@@ -887,7 +887,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                 setBriefingData((prev) => ({ ...prev, description: e.target.value }))
                               }
                               placeholder="Ex: Quero que os clientes vejam meus serviços, valores e chamem direto no WhatsApp para agendar. Já tenho fotos do espaço e logotipo..."
-                              className="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-blue-500/20 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all resize-y"
+                              className="w-full px-4 py-3 rounded-xl bg-[#090e20] border border-[#303d59] text-white text-sm placeholder:text-slate-500 focus:outline-none focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff] transition-all resize-y"
                             />
                           </div>
 
@@ -906,7 +906,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                 aria-required="true"
                                 aria-invalid={agreedStatus.status === 'error'}
                                 aria-describedby={agreedStatus.status === 'error' ? 'briefing-lgpd-error' : undefined}
-                                className="mt-1 w-4 h-4 rounded border-slate-700 bg-slate-950 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                className="mt-1 w-4 h-4 rounded border-[#303d59] bg-[#090e20] text-[#6366f1] focus:ring-[#6366f1] cursor-pointer"
                               />
                               <label
                                 htmlFor="lgpd-consent-briefing"
@@ -916,11 +916,11 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                 <button
                                   type="button"
                                   onClick={onOpenPrivacy}
-                                  className="text-blue-400 underline hover:text-indigo-300 inline font-medium"
+                                  className="text-[#acbfff] underline hover:text-[#d6e0ff] inline font-medium"
                                 >
                                   Política de Privacidade
                                 </button>
-                                . <span className="text-amber-400/90 font-semibold" title="Obrigatório">*</span>
+                                . <span className="text-[#ffde59] font-semibold" title="Obrigatório">*</span>
                               </label>
                             </div>
                             <div aria-live="polite" className="min-h-[18px] mt-1.5">
@@ -957,24 +957,24 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                 onClick={handleCopyBriefing}
                                 disabled={!briefingData.agreedToLgpd}
                                 aria-disabled={!briefingData.agreedToLgpd}
-                                className={`cta-secondary inline-flex items-center justify-center text-center gap-2 px-5 py-4 rounded-xl text-sm font-semibold border border-slate-700/80 text-slate-200 min-h-12 transition-all ${
+                                className={`cta-secondary inline-flex items-center justify-center text-center gap-2 px-5 py-4 rounded-xl text-sm font-semibold border border-[#6677a1] text-[#d6e0ff] min-h-12 transition-all ${
                                   !briefingData.agreedToLgpd
-                                    ? 'opacity-40 cursor-not-allowed text-slate-500 border-slate-800'
+                                    ? 'opacity-40 cursor-not-allowed text-slate-500 border-[#303d59]'
                                     : 'hover:text-white pressable'
                                 }`}
                               >
                                 {copied ? (
                                   <Check className="w-4 h-4 text-emerald-400" />
                                 ) : (
-                                  <Copy className="w-4 h-4 text-blue-400" />
+                                  <Copy className="w-4 h-4 text-[#ffde59]" />
                                 )}
                                 <span className="text-center">{copied ? 'Copiado!' : 'Copiar Resumo'}</span>
                               </button>
                             </div>
 
                             {!briefingData.agreedToLgpd && (
-                              <p className="mt-3 text-xs text-amber-300/85 flex items-center gap-1.5 font-medium">
-                                <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+                              <p className="mt-3 text-xs text-[#fff0bf] flex items-center gap-1.5 font-medium">
+                                <AlertCircle className="w-3.5 h-3.5 shrink-0 text-[#ffde59]" aria-hidden="true" />
                                 <span>Marque a caixa de consentimento com a Política de Privacidade acima para liberar o envio do orçamento.</span>
                               </p>
                             )}
@@ -994,7 +994,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                 >
                   <div className="mb-8">
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
-                      <Calendar className="w-5 h-5 text-blue-400" />
+                      <Calendar className="w-5 h-5 text-[#ffde59]" />
                       <span>Agendar Reunião Online (30 minutos)</span>
                     </h3>
                     <p className="mt-1.5 text-sm text-slate-300/90 leading-relaxed">
@@ -1037,12 +1037,12 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   aria-required="true"
                                   aria-invalid={nameVal.status === 'error'}
                                   aria-describedby={nameVal.status === 'error' ? 'booking-name-error' : undefined}
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
                                     nameVal.status === 'error'
                                       ? 'border-2 border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/30'
                                       : nameVal.status === 'success'
                                       ? 'border border-emerald-500/70 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -1084,10 +1084,10 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   }}
                                   placeholder="Ex: Studio Bella Estética"
                                   aria-invalid={businessVal.status === 'error'}
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
                                     businessVal.status === 'success'
                                       ? 'border border-emerald-500/70 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -1131,12 +1131,12 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   aria-required="true"
                                   aria-invalid={contactVal.status === 'error'}
                                   aria-describedby={contactVal.status === 'error' ? 'booking-contact-error' : undefined}
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm placeholder:text-slate-500 focus:outline-none transition-all ${
                                     contactVal.status === 'error'
                                       ? 'border-2 border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/30'
                                       : contactVal.status === 'success'
                                       ? 'border border-emerald-500/70 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -1181,12 +1181,12 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   aria-required="true"
                                   aria-invalid={dateVal.status === 'error'}
                                   aria-describedby={dateVal.status === 'error' ? 'booking-date-error' : undefined}
-                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-slate-950/90 text-white text-sm focus:outline-none transition-all cursor-pointer ${
+                                  className={`w-full pl-4 pr-10 py-3 rounded-xl bg-[#090e20] text-white text-sm focus:outline-none transition-all cursor-pointer ${
                                     dateVal.status === 'error'
                                       ? 'border-2 border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-500/30'
                                       : dateVal.status === 'success'
                                       ? 'border border-emerald-500/70 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400/40'
-                                      : 'border border-blue-500/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400'
+                                      : 'border border-[#303d59] focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff]'
                                   }`}
                                 />
                                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
@@ -1223,10 +1223,10 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   onChange={(e) =>
                                     setBookingData({ ...bookingData, preferredTimeSlot: e.target.value })
                                   }
-                                  className="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-blue-500/20 text-white text-sm focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all appearance-none cursor-pointer"
+                                  className="w-full px-4 py-3 rounded-xl bg-[#090e20] border border-[#303d59] text-white text-sm focus:outline-none focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff] transition-all appearance-none cursor-pointer"
                                 >
                                   {timeSlotsList.map((slot) => (
-                                    <option key={slot} value={slot} className="bg-slate-900 text-white">
+                                    <option key={slot} value={slot} className="bg-[#10182c] text-white">
                                       {slot}
                                     </option>
                                   ))}
@@ -1252,11 +1252,11 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   }
                                   className={`px-3.5 py-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-2 pressable ${
                                     bookingData.platform === 'Google Meet'
-                                      ? 'bg-indigo-600/25 border-indigo-400 text-white shadow-sm'
-                                      : 'bg-slate-950/80 border-white/[0.08] text-slate-400 hover:text-white'
+                                      ? 'bg-[#b6c8ff]/20 border-[#6677a1] text-[#d6e0ff]'
+                                      : 'bg-[#090e20] border-[#303d59] text-slate-400 hover:text-white'
                                   }`}
                                 >
-                                  <Video className="w-4 h-4 text-indigo-400" />
+                                  <Video className="w-4 h-4 text-[#acbfff]" />
                                   <span>Google Meet</span>
                                 </button>
 
@@ -1267,8 +1267,8 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   }
                                   className={`px-3.5 py-3 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-2 pressable ${
                                     bookingData.platform === 'WhatsApp Vídeo'
-                                      ? 'bg-emerald-600/25 border-emerald-400 text-white shadow-sm'
-                                      : 'bg-slate-950/80 border-white/[0.08] text-slate-400 hover:text-white'
+                                      ? 'bg-emerald-600/25 border-emerald-400 text-white'
+                                      : 'bg-[#090e20] border-[#303d59] text-slate-400 hover:text-white'
                                   }`}
                                 >
                                   <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
@@ -1291,10 +1291,10 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                   onChange={(e) =>
                                     setBookingData({ ...bookingData, meetingTopic: e.target.value })
                                   }
-                                  className="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-blue-500/20 text-white text-sm focus:outline-none focus:border-blue-400 focus:ring-1 focus:ring-blue-400 transition-all appearance-none cursor-pointer"
+                                  className="w-full px-4 py-3 rounded-xl bg-[#090e20] border border-[#303d59] text-white text-sm focus:outline-none focus:border-[#acbfff] focus:ring-1 focus:ring-[#acbfff] transition-all appearance-none cursor-pointer"
                                 >
                                   {meetingTopicsList.map((topic) => (
-                                    <option key={topic} value={topic} className="bg-slate-900 text-white">
+                                    <option key={topic} value={topic} className="bg-[#10182c] text-white">
                                       {topic}
                                     </option>
                                   ))}
@@ -1319,7 +1319,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                 }}
                                 aria-invalid={agreedVal.status === 'error'}
                                 aria-describedby={agreedVal.status === 'error' ? 'booking-lgpd-error' : undefined}
-                                className="mt-1 w-4 h-4 rounded border-slate-700 bg-slate-950 text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                                className="mt-1 w-4 h-4 rounded border-[#303d59] bg-[#090e20] text-[#6366f1] focus:ring-[#6366f1] cursor-pointer"
                               />
                               <label
                                 htmlFor="lgpd-consent-booking"
@@ -1329,7 +1329,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                                 <button
                                   type="button"
                                   onClick={onOpenPrivacy}
-                                  className="text-indigo-400 underline hover:text-indigo-300 inline"
+                                  className="text-[#acbfff] underline hover:text-[#d6e0ff] inline"
                                 >
                                   Política de Privacidade
                                 </button>
@@ -1355,9 +1355,9 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                         type="submit"
                         disabled={!bookingData.agreedToLgpd}
                         aria-disabled={!bookingData.agreedToLgpd}
-                        className={`cta-primary inline-flex items-center justify-center text-center gap-2.5 px-6 py-4 rounded-xl text-sm sm:text-base font-semibold text-white min-h-12 flex-1 transition-all ${
+                        className={`cta-primary inline-flex items-center justify-center text-center gap-2.5 px-6 py-4 rounded-xl text-sm sm:text-base font-semibold min-h-12 flex-1 transition-all ${
                           !bookingData.agreedToLgpd
-                            ? 'opacity-40 cursor-not-allowed bg-slate-800 border border-slate-700/60 shadow-none pointer-events-auto'
+                            ? 'opacity-40 cursor-not-allowed bg-[#10182c] border border-[#303d59] shadow-none pointer-events-auto'
                             : 'pressable'
                         }`}
                       >
@@ -1368,16 +1368,16 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
                       <button
                         type="button"
                         onClick={handleOpenGoogleCalendar}
-                        className="cta-secondary inline-flex items-center justify-center text-center gap-2 px-4 py-4 rounded-xl text-xs sm:text-sm font-semibold border border-slate-700/80 text-slate-200 hover:text-white pressable min-h-12"
+                        className="cta-secondary inline-flex items-center justify-center text-center gap-2 px-4 py-4 rounded-xl text-xs sm:text-sm font-semibold border border-[#6677a1] text-[#d6e0ff] hover:text-white pressable min-h-12"
                       >
-                        <CalendarPlus className="w-4 h-4 text-indigo-400" />
+                        <CalendarPlus className="w-4 h-4 text-[#acbfff]" />
                         <span className="text-center">Salvar no Google Agenda</span>
                       </button>
                     </div>
 
                     {!bookingData.agreedToLgpd && (
-                      <p className="mt-3 text-xs text-amber-300/85 flex items-center gap-1.5 font-medium">
-                        <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-400" aria-hidden="true" />
+                      <p className="mt-3 text-xs text-[#fff0bf] flex items-center gap-1.5 font-medium">
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 text-[#ffde59]" aria-hidden="true" />
                         <span>Marque a caixa de consentimento com a Política de Privacidade acima para liberar a confirmação do agendamento.</span>
                       </p>
                     )}
@@ -1386,13 +1386,13 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
               )}
             </AnimatePresence>
 
-            <div className="mt-8 pt-6 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+            <div className="mt-8 pt-6 border-t border-[#303d59] flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                 <span>Dados protegidos pela LGPD · Sem spam ou repasses</span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-indigo-400" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-[#acbfff]" aria-hidden="true" />
                 <span>Retorno em até 2 horas em horário comercial</span>
               </div>
             </div>

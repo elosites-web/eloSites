@@ -297,11 +297,11 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
       {/* Fundo técnico com gradiente e luzes volumétricas azuis da og-image.png com parallax sutil */}
       <motion.div
         style={isReduced ? undefined : { y: radialBgY }}
-        className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(37,99,235,0.22),rgba(5,8,20,0))] pointer-events-none"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(99,102,241,0.22),rgba(9,14,32,0))] pointer-events-none"
       />
       <motion.div
         style={isReduced ? undefined : { y: orb1Y }}
-        className="ambient-glow-orb ambient-glow-blue absolute top-1/4 right-10 w-[500px] h-[400px] bg-blue-600/12 blur-[140px] rounded-full pointer-events-none"
+        className="ambient-glow-orb ambient-glow-indigo absolute top-1/4 right-10 w-[500px] h-[400px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none"
       />
       <motion.div
         style={isReduced ? undefined : { y: orb2Y }}
@@ -356,8 +356,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   className="hero-pillars-grid animate-in fade-in zoom-in-95 duration-500 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pt-2 w-full max-w-xl items-stretch cursor-pointer select-none"
                 >
                   {/* Pilar 1 */}
-                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-xl bg-[#0b1229] border border-blue-500/20 shadow-sm group hover:border-blue-400/40 transition-colors h-full min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-2 shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.25)] group-hover:scale-110 transition-transform">
+                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] group hover:border-[#6677a1] transition-colors h-full min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59] mb-2 shrink-0 group-hover:scale-110 transition-transform">
                       <Monitor className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
@@ -371,8 +371,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   </div>
 
                   {/* Pilar 2 */}
-                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-xl bg-[#0b1229] border border-blue-500/20 shadow-sm group hover:border-blue-400/40 transition-colors h-full min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-2 shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.25)] group-hover:scale-110 transition-transform">
+                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] group hover:border-[#6677a1] transition-colors h-full min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59] mb-2 shrink-0 group-hover:scale-110 transition-transform">
                       <Zap className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
@@ -386,8 +386,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   </div>
 
                   {/* Pilar 3 */}
-                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-xl bg-[#0b1229] border border-blue-500/20 shadow-sm group hover:border-blue-400/40 transition-colors h-full min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-2 shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.25)] group-hover:scale-110 transition-transform">
+                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] group hover:border-[#6677a1] transition-colors h-full min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59] mb-2 shrink-0 group-hover:scale-110 transition-transform">
                       <Search className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
@@ -401,8 +401,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   </div>
 
                   {/* Pilar 4 */}
-                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-xl bg-[#0b1229] border border-blue-500/20 shadow-sm group hover:border-blue-400/40 transition-colors h-full min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-blue-950/80 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-2 shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.25)] group-hover:scale-110 transition-transform">
+                  <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] group hover:border-[#6677a1] transition-colors h-full min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59] mb-2 shrink-0 group-hover:scale-110 transition-transform">
                       <Smartphone className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
@@ -428,7 +428,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="hero-pillars-expanded-text rounded-xl bg-[#0b1229] border border-blue-500/20 px-3.5 py-3 text-xs sm:text-[13px] text-slate-200 leading-relaxed text-center">
+                    <p className="hero-pillars-expanded-text rounded-[1.1rem] bg-[#10182c] border border-[#303d59] px-3.5 py-3 text-xs sm:text-[13px] text-slate-200 leading-relaxed text-center">
                       Seu site usa suas cores e fotos, abre rápido e funciona no celular e no computador. Organizamos os textos para as pessoas e o Google entenderem o que você vende.
                     </p>
                   </div>
@@ -455,9 +455,9 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   <a
                     href="/portfolio/"
                     onClick={event => followInApp(event, onNavigateToPortfolio)}
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-blue-400/40 text-slate-200 hover:text-white transition-all text-sm sm:text-base font-medium inline-flex items-center justify-center gap-2 cursor-pointer backdrop-blur-sm"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-transparent border border-[#6677a1] hover:border-[#6677a1] text-[#d6e0ff] hover:text-white transition-all text-sm sm:text-base font-medium inline-flex items-center justify-center gap-2 cursor-pointer backdrop-blur-sm"
                   >
-                    <Sparkles className="w-4 h-4 text-blue-400" />
+                    <Sparkles className="w-4 h-4 text-[#ffde59]" />
                     <span>Ver projetos reais</span>
                   </a>
                 </div>
@@ -482,14 +482,14 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   className="flex items-center justify-between mb-3 px-2"
                 >
                   <div
-                    className="glow-border-animated inline-flex items-center gap-1.5 p-1 rounded-xl bg-slate-950/80 border border-blue-500/20 backdrop-blur-md"
+                    className="glow-border-animated inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#10182c]/80 border border-[#303d59] backdrop-blur-md"
                   >
                     <button
                       type="button"
                       onClick={() => setActiveTab('preview')}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                         activeTab === 'preview'
-                          ? 'bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.5)]'
+                          ? 'bg-[#b6c8ff] text-[#10152a]'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -500,7 +500,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                       onClick={() => setActiveTab('code')}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                         activeTab === 'code'
-                          ? 'bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.5)]'
+                          ? 'bg-[#b6c8ff] text-[#10152a]'
                           : 'text-slate-400 hover:text-white'
                       }`}
                     >
@@ -520,20 +520,20 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                 <Interactive3DCard maxTilt={5} animatedBorder={true}>
                   <div
                     ref={mockupCardReveal.ref}
-                    className={`reveal ${mockupCardReveal.visible ? 'is-visible' : ''} scroll-fade-card relative rounded-2xl bg-[#090E23] border border-blue-500/25 p-2 shadow-2xl shadow-black/80 backdrop-blur-xl`}
+                    className={`reveal ${mockupCardReveal.visible ? 'is-visible' : ''} scroll-fade-card relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] p-2 backdrop-blur-xl`}
                   >
                     
                     {/* Moldura da Tela do Laptop */}
-                    <div className="rounded-xl overflow-hidden bg-[#030712] border border-white/10 shadow-inner relative min-h-[300px] sm:min-h-[340px]">
+                    <div className="rounded-xl overflow-hidden bg-[#090e20] border border-[#303d59] relative min-h-[300px] sm:min-h-[340px]">
                       
                       {/* Topbar do Navegador */}
-                      <div className="flex items-center justify-between px-3 py-2 bg-slate-950/80 border-b border-white/[0.08]">
+                      <div className="flex items-center justify-between px-3 py-2 bg-[#090e20]/80 border-b border-[#303d59]">
                         <div className="flex items-center gap-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
                           <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
                         </div>
-                        <div className="scroll-fade-text text-[11px] font-mono text-slate-300 bg-slate-900/80 px-4 py-0.5 rounded-md border border-white/5 flex items-center gap-1.5">
+                        <div className="scroll-fade-text text-[11px] font-mono text-slate-300 bg-[#10182c]/80 px-4 py-0.5 rounded-md border border-[#303d59] flex items-center gap-1.5">
                           <span className="text-emerald-400">🔒</span>
                           <span>https://elosites.ia.br</span>
                         </div>
@@ -542,7 +542,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
 
                       {/* Conteúdo da Tela Alternável */}
                       {activeTab === 'preview' ? (
-                        <div className="relative p-4 sm:p-6 flex flex-col justify-between min-h-[260px] sm:min-h-[300px] bg-gradient-to-br from-[#050814] via-[#090E23] to-[#0D1535] overflow-hidden">
+                        <div className="relative p-4 sm:p-6 flex flex-col justify-between min-h-[260px] sm:min-h-[300px] bg-[#090e20] overflow-hidden">
                           {/* Efeito de onda azul cobalto */}
                           <div className="absolute inset-0 opacity-40 pointer-events-none">
                             <svg
@@ -563,31 +563,31 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                               />
                               <defs>
                                 <linearGradient id="blueWave" x1="0" y1="0" x2="1" y2="1">
-                                  <stop offset="0%" stopColor="#3b82f6" />
-                                  <stop offset="100%" stopColor="#1d4ed8" />
+                                  <stop offset="0%" stopColor="#6366f1" />
+                                  <stop offset="100%" stopColor="#4f46e5" />
                                 </linearGradient>
                                 <linearGradient id="indigoWave" x1="0" y1="0" x2="1" y2="1">
                                   <stop offset="0%" stopColor="#6366f1" />
-                                  <stop offset="100%" stopColor="#7c3aed" />
+                                  <stop offset="100%" stopColor="#acbfff" />
                                 </linearGradient>
                               </defs>
                             </svg>
                           </div>
 
                           {/* Mini Barra de Navegação Interna da Tela */}
-                          <div className="scroll-fade-text relative z-10 flex items-center justify-between pb-3 border-b border-white/10">
+                          <div className="scroll-fade-text relative z-10 flex items-center justify-between pb-3 border-b border-[#303d59]">
                             <div className="flex items-center gap-1.5">
                               <img
                                 src="/favicon-32x32.png"
                                 alt="Ícone ēloSites"
                                 width={20}
                                 height={20}
-                                className="w-5 h-5 rounded-full object-contain shrink-0 shadow-[0_0_8px_#3b82f6]"
+                                className="w-5 h-5 rounded-full object-contain shrink-0"
                               />
                               <span className="font-bold text-xs tracking-tight text-white">ēloSites</span>
                             </div>
                             <div className="flex items-center gap-2.5 text-[10px] text-slate-300 font-medium">
-                              <span className="text-blue-400 font-semibold">Sobre</span>
+                              <span className="text-[#acbfff] font-semibold">Sobre</span>
                               <span>Serviços</span>
                               <span>Projetos</span>
                               <span>Contato</span>
@@ -608,7 +608,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold shadow-md shadow-blue-950/50 cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#b6c8ff] hover:bg-[#d1ddff] text-[#10152a] text-[11px] font-semibold cursor-pointer"
                               >
                                 <span>Solicitar orçamento</span>
                               </a>
@@ -616,23 +616,23 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                           </div>
 
                           {/* Mini Indicador de Pilares na Tela */}
-                          <div className="scroll-fade-text relative z-10 grid grid-cols-4 gap-1.5 pt-2 border-t border-white/10 text-slate-300">
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-white/[0.04] border border-white/[0.08]">
+                          <div className="scroll-fade-text relative z-10 grid grid-cols-4 gap-1.5 pt-2 border-t border-[#303d59] text-slate-300">
+                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
                               <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
                                 Design
                               </span>
                             </div>
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-white/[0.04] border border-white/[0.08]">
+                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
                               <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
                                 Veloz
                               </span>
                             </div>
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-white/[0.04] border border-white/[0.08]">
+                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
                               <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
                                 SEO
                               </span>
                             </div>
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-white/[0.04] border border-white/[0.08]">
+                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
                               <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
                                 Mobile
                               </span>
@@ -640,7 +640,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                           </div>
                         </div>
                       ) : (
-                        <div className="relative p-4 sm:p-5 flex flex-col justify-between min-h-[260px] sm:min-h-[300px] bg-[#020617] font-mono text-[11px] text-slate-300 overflow-hidden">
+                        <div className="relative p-4 sm:p-5 flex flex-col justify-between min-h-[260px] sm:min-h-[300px] bg-[#090e20] font-mono text-[11px] text-slate-300 overflow-hidden">
                           <div className="scroll-fade-text space-y-2" aria-label={HERO_CODE_LINES.map((l) => l.text).join('\n')}>
                             {HERO_CODE_LINES.map((line, idx) => (
                               <div key={idx} className={line.className}>
@@ -664,7 +664,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                                           ? 'inline-block'
                                           : 'none',
                                   }}
-                                  className="w-[6px] h-[13px] ml-[1px] align-middle bg-blue-400 rounded-[1px] shadow-[0_0_8px_rgba(96,165,250,0.85)] animate-typewriter-cursor"
+                                  className="w-[6px] h-[13px] ml-[1px] align-middle bg-[#ffde59] rounded-[1px] animate-typewriter-cursor"
                                 />
                                 <span
                                   ref={(el) => {
@@ -678,7 +678,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                               </div>
                             ))}
                           </div>
-                          <div className="scroll-fade-text pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400">
+                          <div className="scroll-fade-text pt-3 border-t border-[#303d59] flex items-center justify-between text-[10px] text-slate-400">
                             <span className="text-emerald-400">✓ 0 erros de sintaxe</span>
                             <span>TypeScript 5.6 • Vite 6</span>
                           </div>
@@ -687,8 +687,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </div>
 
                     {/* Base do Laptop (Entalhe e teclado escuro com luz sutil) */}
-                    <div className="h-3 w-full bg-slate-900/90 rounded-b-xl border-t border-white/10 flex items-center justify-center">
-                      <div className="w-16 h-1 bg-slate-700/60 rounded-full" />
+                    <div className="h-3 w-full bg-[#10182c]/90 rounded-b-xl border-t border-[#303d59] flex items-center justify-center">
+                      <div className="w-16 h-1 bg-[#303d59] rounded-full" />
                     </div>
                   </div>
                 </Interactive3DCard>
@@ -699,10 +699,10 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   onClick={handleToggleShowcaseExpand}
                   aria-expanded={isShowcaseExpanded}
                   aria-controls="hero-showcase-summary"
-                  className="mt-2.5 w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#8b5cf6] via-[#6366f1] to-[#3b82f6] hover:from-[#9333ea] hover:via-[#4f46e5] hover:to-[#2563eb] border border-white/20 hover:border-white/35 flex items-center justify-between text-xs sm:text-[13px] text-white font-semibold select-none cursor-pointer shadow-[0_0_20px_rgba(129,140,248,0.35)] hover:shadow-[0_0_28px_rgba(168,85,247,0.5)] transition-all active:scale-[0.99] touch-manipulation"
+                  className="mt-2.5 w-full px-4 py-2.5 rounded-xl bg-[#b6c8ff] hover:bg-[#d1ddff] border border-[#b6c8ff] flex items-center justify-between text-xs sm:text-[13px] text-[#10152a] font-semibold select-none cursor-pointer transition-all active:scale-[0.99] touch-manipulation"
                 >
                   <span className="inline-flex items-center gap-2 text-left">
-                    <Sparkles className="w-3.5 h-3.5 text-white shrink-0 drop-shadow-[0_0_6px_rgba(255,255,255,0.7)]" aria-hidden="true" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#10152a] shrink-0" aria-hidden="true" />
                     <span>
                       {isShowcaseExpanded
                         ? 'Ocultar resumo dos benefícios práticos'
@@ -711,7 +711,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   </span>
                   <ArrowDown
                     aria-hidden="true"
-                    className={`w-3.5 h-3.5 text-white shrink-0 transition-transform duration-200 drop-shadow-[0_0_6px_rgba(255,255,255,0.7)] ${
+                    className={`w-3.5 h-3.5 text-[#10152a] shrink-0 transition-transform duration-200 ${
                       isShowcaseExpanded ? 'rotate-180' : 'rotate-0'
                     }`}
                   />
@@ -730,13 +730,13 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   }`}
                 >
                   <div className="overflow-hidden min-h-0 p-1">
-                    <div className="bracket-panel relative rounded-2xl bg-slate-950/95 border border-blue-400/40 hover:border-blue-400/60 p-3.5 sm:p-4 space-y-2.5 text-left shadow-[0_0_24px_rgba(37,99,235,0.18),inset_0_1px_0_0_rgba(147,197,253,0.25)] transition-[border-color,box-shadow] duration-300">
-                      <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between text-center sm:text-left gap-2 sm:gap-1.5 border-b border-blue-500/20 pb-2">
+                    <div className="bracket-panel relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] p-3.5 sm:p-4 space-y-2.5 text-left transition-[border-color] duration-300">
+                      <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between text-center sm:text-left gap-2 sm:gap-1.5 border-b border-[#303d59] pb-2">
                         <span className="text-xs sm:text-[13px] font-semibold text-white flex items-center justify-center sm:justify-start gap-1.5 text-center sm:text-left tracking-tight">
-                          <Sparkles className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                          <Sparkles className="w-3.5 h-3.5 text-[#ffde59] shrink-0" />
                           <span className="text-center sm:text-left font-sans">O que o seu negócio ganha na prática</span>
                         </span>
-                        <span className="text-[10px] sm:text-[11px] font-mono font-medium text-blue-300 bg-blue-950/70 px-2.5 py-0.5 rounded-md border border-blue-500/30 text-center tracking-wide shrink-0">
+                        <span className="text-[10px] sm:text-[11px] font-mono font-medium text-[#ffde59] bg-[#10182c] px-2.5 py-0.5 rounded-md border border-[#303d59] text-center tracking-wide shrink-0">
                           Simples e direto
                         </span>
                       </div>
@@ -746,8 +746,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                       </p>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-0.5">
-                        <div className="p-2.5 rounded-xl bg-slate-900/70 border border-blue-500/20 hover:border-blue-400/40 transition-colors">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-300 mb-1">
+                        <div className="p-2.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] transition-colors">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#d6e0ff] mb-1">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Preparado para o Google</span>
                           </div>
@@ -756,8 +756,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                           </p>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-slate-900/70 border border-blue-500/20 hover:border-blue-400/40 transition-colors">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-300 mb-1">
+                        <div className="p-2.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] transition-colors">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#d6e0ff] mb-1">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Bom no celular</span>
                           </div>
@@ -766,8 +766,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                           </p>
                         </div>
 
-                        <div className="p-2.5 rounded-xl bg-slate-900/70 border border-blue-500/20 hover:border-blue-400/40 transition-colors">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-300 mb-1">
+                        <div className="p-2.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] hover:border-[#6677a1] transition-colors">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#d6e0ff] mb-1">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Direto no WhatsApp</span>
                           </div>
@@ -786,10 +786,10 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
         </div>
 
         {/* BANNER DESLIZANTE DOS NICHOS */}
-        <div className="mt-14 pt-8 border-t border-blue-500/15 scroll-fade-card">
+        <div className="mt-14 pt-8 border-t border-[#303d59] scroll-fade-card">
           <div className="text-center mb-5 flex items-center justify-center">
-            <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-cyan-300 bg-cyan-950/40 border border-cyan-500/30 shadow-sm uppercase select-none cursor-default">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" aria-hidden="true" />
+            <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#ffde59] bg-[#10182c] border border-[#303d59] uppercase select-none cursor-default">
+              <Sparkles className="w-3.5 h-3.5 text-[#ffde59]" aria-hidden="true" />
               <span>Sites sob medida para o seu negócio</span>
               <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
             </span>

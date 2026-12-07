@@ -20,7 +20,7 @@ const faqs: FaqItem[] = [
   {
     id: 'faq-3',
     question: 'Quanto custa o site e como posso pagar?',
-    answer: 'O preço depende das páginas e do conteúdo. Peça um orçamento pelo WhatsApp. No Pix, você pode pagar metade no início e metade na entrega aprovada, ou pagar tudo à vista com 20% de desconto. No cartão, são até 5 vezes sem juros (entrada e mais 4 parcelas). De 6 a 12 vezes, os juros da operadora ficam com o cliente.',
+    answer: 'O preço depende das páginas e do conteúdo. Peça um orçamento pelo WhatsApp. No Pix, você pode pagar metade no início e metade na entrega aprovada, ou pagar tudo à vista no PIX com 20% de desconto (ou 15% à vista no débito). No cartão, são até 5 vezes sem juros (entrada e mais 4 parcelas). De 6 a 12 vezes, os juros da operadora ficam com o cliente.',
   },
   {
     id: 'faq-4',
@@ -40,7 +40,7 @@ const faqs: FaqItem[] = [
   {
     id: 'faq-7',
     question: 'Preciso pagar manutenção todo mês?',
-    answer: 'A manutenção é opcional. O plano mensal custa 20% do valor orçado para o projeto e cobre até 4 pedidos simples por mês, como trocar fotos, textos, telefone ou links e fazer pequenos ajustes visuais. Os pedidos não acumulam. Novas páginas, recursos sob medida e mudanças maiores têm orçamento separado. A renovação do domínio e outros servidores também ficam à parte.',
+    answer: 'A manutenção é opcional. O plano mensal custa 10% do valor orçado para o projeto e cobre até 4 pedidos simples por mês, como trocar fotos, textos, telefone ou links e fazer pequenos ajustes visuais. Os pedidos não acumulam. Novas páginas, recursos sob medida e mudanças maiores têm orçamento separado. A renovação do domínio e outros servidores também ficam à parte. Você pode cancelar quando quiser, sem fidelidade e sem multa.',
   },
   {
     id: 'faq-8',
@@ -72,7 +72,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="section-auto-contain pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14 bg-[#050814] relative border-t border-blue-500/15 overflow-x-clip"
+      className="section-auto-contain pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-32 lg:pb-14 bg-[#090e20] relative border-t border-[#303d59] overflow-x-clip"
     >
       <script type="application/ld+json">{JSON.stringify({
         '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -81,13 +81,13 @@ export const FaqSection: React.FC = () => {
           acceptedAnswer: { '@type': 'Answer', text: id === 'faq-10' ? answer + ' ' + TRAFFIC_PRICE_NOTICE : answer },
         })),
       })}</script>
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#acbfff]/20 to-transparent pointer-events-none" />
       <div className="page-shell page-x max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <BiReveal direction="up">
             <div className="text-center space-y-4 mb-16">
-              <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-500/30 text-blue-300 text-xs sm:text-sm font-semibold uppercase shadow-[0_0_15px_rgba(59,130,246,0.25)]">
-                <HelpCircle className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+              <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10182c] border border-[#303d59] text-[#ffde59] text-xs sm:text-sm font-semibold uppercase">
+                <HelpCircle className="w-3.5 h-3.5 text-[#ffde59]" aria-hidden="true" />
                 <span>PERGUNTAS FREQUENTES</span>
               </div>
               <SplitLines
@@ -114,10 +114,10 @@ export const FaqSection: React.FC = () => {
                   className="h-full"
                 >
                   <div
-                    className={`rounded-2xl overflow-hidden transition-all duration-300 border bracket-panel relative bg-[#090E23] ${
+                    className={`rounded-[1.5rem] overflow-hidden transition-all duration-300 border bracket-panel relative bg-[#10182c] ${
                       isOpen
-                        ? 'border-blue-400/60 shadow-[0_0_24px_rgba(59,130,246,0.25)]'
-                        : 'border-blue-500/15 hover:border-blue-400/40'
+                        ? 'border-[#6677a1]'
+                        : 'border-[#303d59] hover:border-[#6677a1]'
                     }`}
                   >
                     <h3>
@@ -127,7 +127,7 @@ export const FaqSection: React.FC = () => {
                         onClick={() => toggleFaq(index)}
                         aria-expanded={isOpen}
                         aria-controls={panelId}
-                        className="w-full p-4 sm:p-6 lg:p-7 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-inset min-h-12 transition-colors cursor-pointer"
+                        className="w-full p-4 sm:p-6 lg:p-7 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffde59] focus-visible:ring-inset min-h-12 transition-colors cursor-pointer"
                       >
                         <span className="font-display text-base sm:text-lg font-semibold tracking-[0.01em] text-white min-w-0 text-pretty text-left">
                           {faq.question}
@@ -137,8 +137,8 @@ export const FaqSection: React.FC = () => {
                           transition={{ duration: isReduced ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
                           className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                             isOpen
-                              ? 'bg-blue-600 text-white shadow-[0_0_12px_rgba(37,99,235,0.6)]'
-                              : 'bg-slate-800/80 text-blue-300'
+                              ? 'bg-[#b6c8ff] text-[#10152a]'
+                              : 'bg-[#10182c] text-[#ffde59]'
                           }`}
                         >
                           <ChevronDown className="w-4 h-4" aria-hidden="true" />
@@ -184,7 +184,7 @@ export const FaqSection: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={isReduced ? { opacity: 0 } : { opacity: 0, y: -4 }}
                             transition={{ duration: isReduced ? 0 : 0.28, ease: [0.16, 1, 0.3, 1] }}
-                            className="px-5 pb-5 sm:px-6 sm:pb-6 lg:px-7 lg:pb-7 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-white/[0.06] pt-4"
+                            className="px-5 pb-5 sm:px-6 sm:pb-6 lg:px-7 lg:pb-7 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-[#303d59] pt-4"
                           >
                             {faq.answer}
                             {faq.id === 'faq-10' && (
@@ -210,7 +210,7 @@ export const FaqSection: React.FC = () => {
                 href={whatsappUrl(SITE_CONFIG.faqWhatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-400 hover:text-blue-300 underline underline-offset-4 font-semibold"
+                className="text-[#acbfff] hover:text-[#d6e0ff] underline underline-offset-4 font-semibold"
               >
                 Fale diretamente no WhatsApp
               </a>

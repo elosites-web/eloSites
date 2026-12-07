@@ -167,7 +167,7 @@ export function formatBriefingWhatsappMessage(data: ProjectBriefData): string {
     data.email?.trim() ? `*📧 E-mail:* ${data.email.trim()}` : '',
     data.description.trim() ? `*📝 Detalhes e Objetivos:*\n${data.description.trim()}` : '',
     ``,
-    `Gostaria de receber uma proposta comercial personalizada considerando as opções de pagamento (PIX 50/50, 20% à vista no PIX ou cartão de crédito em até 5x sem juros).`,
+    `Gostaria de receber uma proposta comercial personalizada considerando as opções de pagamento (PIX 50/50, 20% à vista no PIX, 15% à vista no débito ou cartão de crédito em até 5x sem juros).`,
   ]
     .filter(Boolean)
     .join('\n');
