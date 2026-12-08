@@ -73,7 +73,7 @@ export const ProcessSection: React.FC = () => {
             return (
               <BiReveal
                 key={step.number}
-                direction={index % 2 === 0 ? 'left' : 'right'}
+                direction={(['left', 'tilt', 'right', 'scale'] as const)[index % 4]}
                 index={index}
                 className="h-full flex flex-col scroll-snap-card card-snap-item"
               >

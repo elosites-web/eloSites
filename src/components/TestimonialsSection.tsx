@@ -877,14 +877,14 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                   />
                   <div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute left-1/2 bottom-2 -translate-x-1/2 w-[82%] max-w-[720px] h-8 rounded-[100%] border transition-all duration-500 ${
+                    className={`pointer-events-none absolute left-1/2 bottom-2 -translate-x-1/2 w-[70%] max-w-[620px] h-6 rounded-[100%] border transition-all duration-500 ${
                       isRotating
-                        ? 'border-[#6677a1]'
-                        : 'border-[#303d59]'
+                        ? 'border-[#6677a1]/70'
+                        : 'border-[#303d59]/50'
                     }`}
                     style={{
                       background:
-                        'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0.04) 58%, transparent 82%)',
+                        'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.07) 0%, rgba(99, 102, 241, 0.02) 58%, transparent 82%)',
                       transform: 'translateX(-50%) rotateX(76deg)',
                     }}
                   />
@@ -1007,7 +1007,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                         <div
                           aria-hidden="true"
                           className={`pointer-events-none absolute inset-x-10 bottom-0 h-[1px] transition-opacity duration-300 ${
-                            isActive ? 'opacity-75' : 'opacity-20'
+                            isActive ? 'opacity-45' : 'opacity-20'
                           }`}
                           style={{
                             background:

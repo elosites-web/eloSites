@@ -12,6 +12,7 @@ import {
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SITE_CONFIG, whatsappUrl } from '../types';
 import { shouldReduceMedia, getMotionTier } from '../mediaPrefs';
+import { MOTION_CONFIG } from '../motionConfig';
 import {
   Monitor,
   Zap,
@@ -288,6 +289,14 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
     isFullMotion ? [0, 42] : isLiteMotion ? [0, 18] : [0, 0]
   );
 
+  // 2. Toque de 3D real: o mockup inclina levemente (rotateX) conforme o
+  // scroll, como se "deitasse" ao sair de cena. Intensidade em motionConfig.
+  const mockupTiltX = useTransform(
+    smoothProgress,
+    [0, 1],
+    isFullMotion ? [MOTION_CONFIG.heroTiltMaxDeg, 0] : [0, 0]
+  );
+
   return (
     <section
       id="inicio"
@@ -470,6 +479,11 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
           <div className="lg:col-span-6 relative mt-6 lg:mt-0">
             <BiReveal direction="right" delay={150}>
               <motion.div
+                style={
+                  isReduced
+                    ? undefined
+                    : { rotateX: mockupTiltX, transformPerspective: 1200 }
+                }
                 className="relative mx-auto max-w-[540px] lg:max-w-none rounded-2xl"
               >
                 

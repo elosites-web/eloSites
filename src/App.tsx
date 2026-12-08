@@ -18,6 +18,10 @@ import { ScreenId, SCREENS } from './types';
 import { shouldReduceMedia, getMotionTier } from './mediaPrefs';
 import { withViewTransition, supportsViewTransitions } from './viewTransition';
 import { Sparkles } from 'lucide-react';
+import Lenis from 'lenis';
+import { MOTION_CONFIG } from './motionConfig';
+import { CodeBackground } from './components/CodeBackground';
+import { BiReveal } from './components/BiReveal';
 import { useWhatsAppEligibility } from './useWhatsAppEligibility';
 import { useWhatsAppSchedule } from './whatsAppTimers';
 import type { PortfolioProjectData } from './portfolioData';
@@ -172,6 +176,34 @@ export default function App() {
     return subscribeLazyModuleResolved(() => {
       setLazyLoadTick((tick) => tick + 1);
     });
+  }, []);
+
+  // Scroll suave com inércia (Lenis) — parte do modelo de motion: o scroll
+  // cinematográfico. Só nos tiers full/lite; em 'none' (reduced motion,
+  // saveData, aparelho fraco) o scroll nativo permanece. Ver MOTION.md.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (shouldReduceMedia() || getMotionTier() === 'none') return;
+    let lenis: Lenis | null = null;
+    let rafId = 0;
+    try {
+      lenis = new Lenis({
+        lerp: MOTION_CONFIG.lenisLerp,
+        smoothWheel: true,
+      });
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+      rafId = requestAnimationFrame(raf);
+    } catch {
+      lenis = null;
+    }
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      lenis?.destroy();
+      lenis = null;
+    };
   }, []);
 
   // Estados dedicados de navegação para Case e Captura de Imagem (Substituição de modais por páginas)
@@ -927,7 +959,7 @@ export default function App() {
             <Hero mode="inicio" onNavigateToPortfolio={() => navigateToScreen('portfolio')} />
           </div>
           <section className="home-offer" aria-labelledby="home-offer-title">
-            <div className="home-offer-intro">
+            <BiReveal direction="left" className="home-offer-intro">
               <h2 id="home-offer-title">O que você recebe?</h2>
               <p>Um site com o seu nome, suas fotos e um link que você pode mandar para qualquer cliente. Ele abre no celular e no computador.</p>
               <ul className="home-offer-list">
@@ -940,13 +972,13 @@ export default function App() {
               </ul>
               <p className="home-offer-note">Tudo isso já vem na entrega, com ou sem manutenção.</p>
               <a href="/portfolio/">Ver sites que já entregamos →</a>
-            </div>
-            <div className="home-offer-example">
+            </BiReveal>
+            <BiReveal direction="right" className="home-offer-example">
               <h3>Do produto à conversa</h3>
               <p>Imagine que você vende sacos de lixo. Na página, o cliente vê os tamanhos, quantas unidades vêm no pacote e o preço. Toca em “Pedir pelo WhatsApp” e combina o pedido com você.</p>
               <p>A ēloSites cria as páginas e os botões. Você cuida do pagamento, do estoque e da entrega. Se também quiser anunciar, a gestão de anúncios é contratada à parte.</p>
               <a href="/servicos/">Escolher o formato do meu site →</a>
-            </div>
+            </BiReveal>
           </section>
         </>
       )}
@@ -1124,6 +1156,9 @@ export default function App() {
           ? `Estudo de Caso: ${activeProject.title}`
           : `Tela ${currentMeta.number}: ${currentMeta.title}`}
       </div>
+
+      {/* Fundo de código com parallax de scroll (camada fixa, leve, sem imagem raster) */}
+      <CodeBackground />
 
       {/* Barra de Progresso de Leitura no Topo */}
       {!isMenuOpen && (

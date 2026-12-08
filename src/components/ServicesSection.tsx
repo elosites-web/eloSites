@@ -104,7 +104,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
               return (
                 <BiReveal
                   key={service.id}
-                  direction={index === 0 ? 'left' : 'right'}
+                  direction={index === 0 ? 'left' : 'tilt'}
                   index={index}
                   className="h-full w-full min-w-0 max-w-full flex flex-col scroll-snap-card card-snap-item"
                 >
@@ -245,7 +245,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
 
               {/* Regra 2: 20% de Desconto à Vista */}
               <BiReveal
-                direction="right"
+                direction="tilt"
                 index={1}
                 className="h-full scroll-snap-card card-snap-item"
               >
@@ -276,7 +276,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
 
               {/* Regra 3: 15% de Desconto à Vista no Débito */}
               <BiReveal
-                direction="left"
+                direction="right"
                 index={2}
                 className="h-full scroll-snap-card card-snap-item"
               >
@@ -302,7 +302,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
 
               {/* Regra 4: Cartão até 5x sem juros */}
               <BiReveal
-                direction="left"
+                direction="scale"
                 index={3}
                 className="h-full scroll-snap-card card-snap-item"
               >
@@ -328,7 +328,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
 
               {/* Regra 5: Cartão de 6x a 12x */}
               <BiReveal
-                direction="right"
+                direction="up"
                 index={4}
                 className="h-full scroll-snap-card card-snap-item"
               >
@@ -355,7 +355,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
 
               {/* Regra 6: Manutenção Opcional */}
               <BiReveal
-                direction="left"
+                direction="tilt"
                 index={5}
                 className="h-full scroll-snap-card card-snap-item"
               >

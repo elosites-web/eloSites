@@ -78,11 +78,9 @@ export const Footer: React.FC<FooterProps> = ({
     <footer
       ref={footerRef}
       data-visible={footerVisible}
-      className="relative bg-[#090e20] border-t border-blue-400/30 text-slate-300 text-sm pb-[3px] overflow-hidden"
+      className="relative bg-[#090e20] border-t border-[#303d59] text-slate-300 text-sm pb-[3px] overflow-hidden"
     >
-      <div className="nav-ambient" aria-hidden="true" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 pb-16 sm:pb-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 pb-12 sm:pb-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Marca e Posicionamento */}
           <div className="md:col-span-5 space-y-4">
@@ -180,7 +178,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Linha Inferior com Copyright, Botão Voltar ao Topo e Políticas */}
-        <div className="mt-12 pt-8 border-t border-[#303d59] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-8 pt-6 border-t border-[#303d59] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>© {currentYear} ēloSites. Todos os direitos reservados.</span>
             <button
@@ -215,7 +213,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Última linha do rodapé: Linha com quebra em telas móveis e sem quebra no desktop */}
-        <div className="mt-8 pt-6 border-t border-[#303d59] flex flex-col items-center justify-center text-center select-none overflow-hidden max-w-full px-2">
+        <div className="mt-6 pt-5 border-t border-[#303d59] flex flex-col items-center justify-center text-center select-none overflow-hidden max-w-full px-2">
           <div className="flex flex-col md:flex-row md:flex-nowrap items-center justify-center gap-1.5 md:gap-2.5 text-[9px] min-[380px]:text-[10px] sm:text-[10.5px] font-semibold tracking-wide sm:tracking-wider uppercase text-slate-300 md:whitespace-nowrap">
             <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 shrink-0">
               <span>CRIADO E DESENVOLVIDO POR</span>

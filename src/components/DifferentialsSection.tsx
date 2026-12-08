@@ -9,7 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { SplitLines } from './SplitLines';
+import { ScrollAssemble } from './ScrollAssemble';
 import { Interactive3DCard } from './Interactive3DCard';
 import { BiReveal } from './BiReveal';
 
@@ -83,7 +83,7 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = () => {
               <Sparkles className="w-3.5 h-3.5 text-[#ffde59]" aria-hidden="true" />
               <span>Diferenciais Estratégicos</span>
             </div>
-            <SplitLines
+            <ScrollAssemble
               as="h2"
               text="O que muda quando o site é feito para o seu negócio"
               className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance leading-tight"
@@ -103,7 +103,7 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = () => {
             return (
               <BiReveal
                 key={item.title}
-                direction={index % 2 === 0 ? 'left' : 'right'}
+                direction={(['left', 'tilt', 'right'] as const)[index % 3]}
                 index={index}
                 className="h-full"
               >
