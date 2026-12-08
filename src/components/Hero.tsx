@@ -12,7 +12,6 @@ import {
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SITE_CONFIG, whatsappUrl } from '../types';
 import { shouldReduceMedia, getMotionTier } from '../mediaPrefs';
-import { MOTION_CONFIG } from '../motionConfig';
 import {
   Monitor,
   Zap,
@@ -276,33 +275,19 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
   const isFullMotion = !isReduced && motionTier === 'full';
   const isLiteMotion = !isReduced && motionTier === 'lite';
 
-  // 1. Orbes e iluminação de fundo (Parallax sutil em velocidade diferente).
-  // No lite (celular) o parallax é reduzido, mas existe — antes era zero.
+  // 1. Luz de fundo (parallax sutil do gradiente radial, sem blur — barato).
+  // As orbes com blur-[130/140px] NÃO deslizam mais com o scroll: mover
+  // camadas desfocadas de 500px repinta o quadro inteiro a cada frame e
+  // pesa no PC fraco do dono (GPU de 2007); paradas, o visual é idêntico
+  // em repouso. Ver MOTION.md (dez/2026, alívio de peso).
   const radialBgY = useTransform(
     smoothProgress,
     [0, 1],
     isFullMotion ? [0, 24] : isLiteMotion ? [0, 12] : [0, 0]
   );
-  const orb1Y = useTransform(
-    smoothProgress,
-    [0, 1],
-    isFullMotion ? [0, 60] : isLiteMotion ? [0, 24] : [0, 0]
-  );
-  const orb2Y = useTransform(
-    smoothProgress,
-    [0, 1],
-    isFullMotion ? [0, 42] : isLiteMotion ? [0, 18] : [0, 0]
-  );
 
-  // 2. Toque de 3D real: o mockup inclina levemente (rotateX) conforme o
-  // scroll, como se "deitasse" ao sair de cena. Intensidade em motionConfig.
-  // No lite (celular) a inclinação é menor (2,5°), mas existe — antes era
-  // zero, então o mockup ficava parado no celular.
-  const mockupTiltX = useTransform(
-    smoothProgress,
-    [0, 1],
-    isFullMotion ? [MOTION_CONFIG.heroTiltMaxDeg, 0] : isLiteMotion ? [2.5, 0] : [0, 0]
-  );
+  // 2. Mockup SEM inclinação: o tilt de scroll (rotateX) foi removido
+  // (2026-12-08) a pedido do dono do site — cards retos em todo o site.
 
   return (
     <section
@@ -315,12 +300,10 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
         style={isReduced ? undefined : { y: radialBgY }}
         className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(99,102,241,0.22),rgba(9,14,32,0))] pointer-events-none"
       />
-      <motion.div
-        style={isReduced ? undefined : { y: orb1Y }}
+      <div
         className="ambient-glow-orb ambient-glow-indigo absolute top-1/4 right-10 w-[500px] h-[400px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none"
       />
-      <motion.div
-        style={isReduced ? undefined : { y: orb2Y }}
+      <div
         className="ambient-glow-orb ambient-glow-indigo absolute bottom-10 left-10 w-[450px] h-[350px] bg-indigo-600/10 blur-[130px] rounded-full pointer-events-none"
       />
 
@@ -489,12 +472,9 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
           {/* COLUNA DIREITA: Mockup Composto Interativo com abas Preview ao Vivo / Código React e Scroll Cinematográfico */}
           <div className="lg:col-span-6 relative mt-6 lg:mt-0">
             <BiReveal direction="right" delay={150}>
-              <motion.div
-                style={
-                  isReduced
-                    ? undefined
-                    : { rotateX: mockupTiltX, transformPerspective: 1200 }
-                }
+              {/* Mockup reto: o tilt de scroll (rotateX) foi removido
+                  (2026-12-08) a pedido do dono do site. */}
+              <div
                 className="relative mx-auto max-w-[540px] lg:max-w-none rounded-2xl"
               >
                 
@@ -804,7 +784,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </div>
                   </div>
                 </motion.div>
-              </motion.div>
+              </div>
             </BiReveal>
           </div>
 

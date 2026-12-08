@@ -439,7 +439,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           </motion.div>
         </div>
 
-        {/* Banner Inferior com Conversão Direta e 3D Tilt */}
+        {/* Banner Inferior com Conversão Direta (sem tilt — removido dez/2026) */}
         <motion.div
           initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
           whileInView={{ opacity: 1, y: 0 }}

@@ -89,9 +89,11 @@ export const BiReveal: React.FC<BiRevealProps> = ({
   }, [isReduced, once]);
 
   // Cálculo da transformação inicial/reversa baseado na direção do scroll.
-  // 'tilt' e 'scale' são as entradas 3D sutis do modelo de motion: o card
-  // chega inclinado (rotateX com perspectiva) ou crescendo — cada card entra
-  // de um jeito diferente, sem exagero. Intensidade em motionConfig.
+  // 'tilt' era a entrada 3D sutil do modelo de motion (rotateX com
+  // perspectiva); a inclinação foi REMOVIDA (2026-12-08) a pedido do dono do
+  // site — 'tilt' agora é só uma entrada vertical, sem inclinar. 'scale' é
+  // a entrada crescendo. Cada card continua entrando de um jeito diferente,
+  // sem exagero.
   let transformHidden = 'none';
 
   if (!isReduced) {
@@ -111,7 +113,8 @@ export const BiReveal: React.FC<BiRevealProps> = ({
           transformHidden = `translate3d(0, -${resolvedDistance}px, 0)`;
           break;
         case 'tilt':
-          transformHidden = `perspective(900px) rotateX(7deg) translate3d(0, 22px, 0)`;
+          // Sem inclinação: entrada vertical simples (era rotateX 7deg).
+          transformHidden = `translate3d(0, 22px, 0)`;
           break;
         case 'scale':
           transformHidden = `translate3d(0, 16px, 0) scale(0.93)`;
@@ -135,7 +138,8 @@ export const BiReveal: React.FC<BiRevealProps> = ({
           transformHidden = `translate3d(0, ${resolvedDistance}px, 0)`;
           break;
         case 'tilt':
-          transformHidden = `perspective(900px) rotateX(-7deg) translate3d(0, -22px, 0)`;
+          // Sem inclinação: entrada vertical simples (era rotateX -7deg).
+          transformHidden = `translate3d(0, -22px, 0)`;
           break;
         case 'scale':
           transformHidden = `translate3d(0, -16px, 0) scale(0.93)`;

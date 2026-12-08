@@ -847,51 +847,41 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               }}
               className="relative w-full py-5 sm:py-8 px-1 sm:px-8 md:px-14 select-none touch-pan-y cursor-grab active:cursor-grabbing overflow-visible transition-all duration-300 ease-out hover:scale-[1.02]"
             >
-              {/* Iluminação direcional e brilho cinético azul/violeta durante a rotação do cilindro */}
+              {/* Iluminação direcional e brilho cinético azul/violeta durante a rotação do cilindro.
+                  Suavizada em dez/2026 (altura e opacidade menores, ancorada mais acima): o brilho
+                  não pode escorrer para a base dos cards e virar mancha/borrão embaixo deles. */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-8 sm:inset-x-20 top-1/2 -translate-y-1/2 h-64 sm:h-72 rounded-full transition-opacity duration-500 ${
-                  isRotating ? 'opacity-95' : 'opacity-45'
+                className={`pointer-events-none absolute inset-x-8 sm:inset-x-20 top-[40%] -translate-y-1/2 h-48 sm:h-56 rounded-full transition-opacity duration-500 ${
+                  isRotating ? 'opacity-70' : 'opacity-30'
                 }`}
                 style={{
                   background:
                     rotationDirection === 'prev'
-                      ? 'radial-gradient(ellipse at 38% 50%, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.18) 42%, rgba(9, 14, 32, 0) 74%)'
-                      : 'radial-gradient(ellipse at 62% 50%, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.18) 42%, rgba(9, 14, 32, 0) 74%)',
+                      ? 'radial-gradient(ellipse at 38% 50%, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0.06) 42%, rgba(9, 14, 32, 0) 74%)'
+                      : 'radial-gradient(ellipse at 62% 50%, rgba(99, 102, 241, 0.12) 0%, rgba(99, 102, 241, 0.06) 42%, rgba(9, 14, 32, 0) 74%)',
                   filter: 'blur(28px)',
                 }}
               />
 
-              {/* Anel orbital superior e inferior para reforçar a leitura espacial do cilindro 3D */}
+              {/* Anel orbital superior para reforçar a leitura espacial do cilindro 3D.
+                  O anel inferior foi REMOVIDO (2026-12-08): a elipse brilhante na base dos cards
+                  era a "mancha" que o dono do site via — uma faixa clara sob os cards. A base
+                  fica limpa; o anel superior continua marcando o topo do cilindro. */}
               {total > 1 && !prefersReduced && (
-                <>
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 w-[78%] max-w-[680px] h-7 rounded-[100%] border transition-all duration-500 ${
-                      isRotating
-                        ? 'border-[#6677a1]'
-                        : 'border-[#303d59]'
-                    }`}
-                    style={{
-                      background:
-                        'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 60%, transparent 80%)',
-                      transform: 'translateX(-50%) rotateX(76deg)',
-                    }}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute left-1/2 bottom-2 -translate-x-1/2 w-[70%] max-w-[620px] h-6 rounded-[100%] border transition-all duration-500 ${
-                      isRotating
-                        ? 'border-[#6677a1]/70'
-                        : 'border-[#303d59]/50'
-                    }`}
-                    style={{
-                      background:
-                        'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.07) 0%, rgba(99, 102, 241, 0.02) 58%, transparent 82%)',
-                      transform: 'translateX(-50%) rotateX(76deg)',
-                    }}
-                  />
-                </>
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 w-[78%] max-w-[680px] h-7 rounded-[100%] border transition-all duration-500 ${
+                    isRotating
+                      ? 'border-[#6677a1]'
+                      : 'border-[#303d59]'
+                  }`}
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 60%, transparent 80%)',
+                    transform: 'translateX(-50%) rotateX(76deg)',
+                  }}
+                />
               )}
 
               {/* Botões laterais de navegação (visíveis em telas médias e grandes, mantendo fácil alcance) */}

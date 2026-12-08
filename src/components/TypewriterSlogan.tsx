@@ -41,14 +41,14 @@ const STEPS: TypingStep[] = (() => {
     const word = WORDS[wIdx].text;
     for (let cLen = 1; cLen <= word.length; cLen++) {
       if (wIdx === 0 && cLen === 1) {
-        cumulativeMs += 16;
+        cumulativeMs += 12;
       } else if (cLen === 1) {
         // Pausa sutil e natural na transição entre palavras (espaço)
-        cumulativeMs += 54;
+        cumulativeMs += 30;
       } else if (word[cLen - 1] === '.') {
-        cumulativeMs += 42;
+        cumulativeMs += 24;
       } else {
-        cumulativeMs += 28;
+        cumulativeMs += 16;
       }
       list.push({
         wordIdx: wIdx,
@@ -61,7 +61,9 @@ const STEPS: TypingStep[] = (() => {
   return list;
 })();
 
-const INITIAL_START_DELAY_MS = 140;
+// A digitação é rápida (~0,8s no total): o dono pediu velocidade — o
+// slogan não pode ficar se arrastando letra por letra na primeira página.
+const INITIAL_START_DELAY_MS = 80;
 
 export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
   mode = 'all',

@@ -1,33 +1,41 @@
 import React, { useRef } from 'react';
 import {
   motion,
-  useScroll,
-  useSpring,
-  useTransform,
+  useInView,
   useReducedMotion,
-  type MotionValue,
 } from 'motion/react';
 import { getMotionTier } from '../mediaPrefs';
 import { MOTION_CONFIG } from '../motionConfig';
 
 interface AssembleWordProps {
-  progress: MotionValue<number>;
-  range: [number, number];
+  /** Título já entrou na tela? */
+  inView: boolean;
+  index: number;
   children: string;
 }
 
 /**
  * Uma palavra da frase: vai de "desmontada" (quase invisível, deslocada e
- * desfocada) a montada, conforme o progresso do scroll passa pela sua faixa.
+ * desfocada) a montada, com um atraso curto em cascata quando o título
+ * entra na tela. Montagem RÁPIDA (ver MOTION_CONFIG.assembleWordDelay /
+ * assembleWordDuration): o título inteiro monta em ~0,5s — o dono pediu
+ * velocidade, não o efeito lento.
  */
-const AssembleWord: React.FC<AssembleWordProps> = ({ progress, range, children }) => {
-  const opacity = useTransform(progress, range, [0.1, 1]);
-  const y = useTransform(progress, range, [16, 0]);
-  const filter = useTransform(progress, range, ['blur(5px)', 'blur(0px)']);
+const AssembleWord: React.FC<AssembleWordProps> = ({ inView, index, children }) => {
   return (
     <motion.span
       aria-hidden="true"
-      style={{ opacity, y, filter }}
+      initial={{ opacity: 0.1, y: 16, filter: 'blur(5px)' }}
+      animate={
+        inView
+          ? { opacity: 1, y: 0, filter: 'blur(0px)' }
+          : { opacity: 0.1, y: 16, filter: 'blur(5px)' }
+      }
+      transition={{
+        delay: index * MOTION_CONFIG.assembleWordDelay,
+        duration: MOTION_CONFIG.assembleWordDuration,
+        ease: 'easeOut',
+      }}
       className="inline-block will-change-transform"
     >
       {children}
@@ -44,18 +52,23 @@ interface ScrollAssembleProps {
 }
 
 /**
- * Título que SE MONTA com o scroll — "frases se montando ao rolar".
+ * Título que SE MONTA ao entrar na tela — "frases se montando ao rolar".
  *
- * Cada palavra surge em cascata (opacidade + subida + desfoque) conforme o
- * usuário rola a página, em vez de aparecer de uma vez. É o efeito de
- * "letras se juntando" que o modelo de motion prevê para um título de
- * destaque por página — usar em no máximo 1 ou 2 títulos, para não virar
- * excesso.
+ * Cada palavra surge em cascata RÁPIDA (opacidade + subida + desfoque)
+ * assim que o título aparece, em vez de depender da posição do scroll.
+ *
+ * Antes, a montagem era ligada ao scroll (useScroll com faixa de 45% da
+ * viewport + mola): em rolagem lenta as palavras ficavam borradas/invisíveis
+ * por segundos, e em seções curtas a última palavra nem chegava a montar.
+ * O dono relatou que o texto "está muuuuito lento" — por isso a montagem
+ * agora dispara por IntersectionObserver e completa em ~0,5s, sem esperar
+ * o usuário rolar mais. É o efeito de "letras se juntando" que o modelo de
+ * motion prevê para um título de destaque por página — usar em no máximo 1
+ * ou 2 títulos, para não virar excesso.
  *
  * - O texto real continua no `aria-label` do heading; os spans são
  *   `aria-hidden`, como no SplitLines.
  * - Em tier `none` ou `prefers-reduced-motion`, renderiza o texto puro.
- * - Faixa de montagem: MOTION_CONFIG.assembleStart / assembleEnd.
  */
 export const ScrollAssemble: React.FC<ScrollAssembleProps> = ({
   text,
@@ -70,16 +83,9 @@ export const ScrollAssemble: React.FC<ScrollAssembleProps> = ({
     getMotionTier() !== 'none' && !systemPrefersReduced
   ).current;
 
-  // A montagem precisa COMPLETAR enquanto o título está em tela: o fim da
-  // faixa usa a borda 'start' (topo do título a 45% da viewport), não 'end'.
-  // Com 'end 0.5' o progresso só chegava a 1 quando o fim do título atingia
-  // o meio da tela — em seções curtas isso nunca acontecia e a última palavra
-  // ficava presa borrada/fantasma. Ver MOTION_CONFIG.assembleStart/End.
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 0.9', 'start 0.45'],
-  });
-  const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
+  // Dispara a montagem quando o título entra na tela (um pouco antes, com
+  // margem), uma única vez. Não depende mais da posição do scroll.
+  const inView = useInView(containerRef, { once: true, margin: '0px 0px -40px 0px' });
 
   const words = React.useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
 
@@ -98,18 +104,14 @@ export const ScrollAssemble: React.FC<ScrollAssembleProps> = ({
       aria-label={text}
       className={className}
     >
-      {words.map((word, i) => {
-        const start = i / words.length;
-        const end = (i + 1) / words.length;
-        return (
-          <React.Fragment key={`${word}-${i}`}>
-            <AssembleWord progress={smooth} range={[start, end]}>
-              {word}
-            </AssembleWord>
-            {i < words.length - 1 ? ' ' : ''}
-          </React.Fragment>
-        );
-      })}
+      {words.map((word, i) => (
+        <React.Fragment key={`${word}-${i}`}>
+          <AssembleWord inView={inView} index={i}>
+            {word}
+          </AssembleWord>
+          {i < words.length - 1 ? ' ' : ''}
+        </React.Fragment>
+      ))}
     </Tag>
   );
 };

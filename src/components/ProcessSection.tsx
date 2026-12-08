@@ -165,18 +165,10 @@ export const ProcessSection: React.FC = () => {
           </div>
         </BiReveal>
 
-        {/* Trilho de progresso do scrub: enche conforme o dedo rola a seção. */}
-        {scrubEnabled && (
-          <div
-            aria-hidden="true"
-            className="relative h-1 rounded-full bg-[#10182c] border border-[#303d59] overflow-hidden mb-10 sm:mb-12 max-w-5xl mx-auto"
-          >
-            <motion.div
-              style={{ scaleX: scrollYProgress }}
-              className="h-full w-full origin-left bg-gradient-to-r from-[#6366f1] via-[#acbfff] to-[#ffde59]"
-            />
-          </div>
-        )}
+        {/* Barrinha de progresso do scrub REMOVIDA (2026-12-08) a pedido do
+            dono do site. O destaque das etapas continua: ele usa o mesmo
+            scrollYProgress direto (brilho de borda + número), sem depender
+            da barra. Ver ProcessStepCard. */}
 
         {/* Grade 4 Etapas: empilhamento no mobile, 2 colunas em tablets/telas médias e 4 colunas em desktops amplos */}
         <div
