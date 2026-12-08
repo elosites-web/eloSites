@@ -5,13 +5,13 @@ import type { Variants } from 'motion/react';
  * Utiliza física de mola (spring: stiffness 105, damping 22), blur progressivo,
  * escala suave e deslocamento vertical com stagger por índice.
  * Respeita estritamente preferências de redução de movimento (prefers-reduced-motion).
- *
  * Parte do modelo de motion da ēloSites (ver MOTION.md na raiz do repo e
- * motionConfig.ts): as entradas variadas (BiReveal: left/right/up/down/tilt/
- * scale), a montagem por scroll (ScrollAssemble) e o fundo de código
- * (CodeBackground) compõem o mesmo sistema. Para reaproveitar em outro site
- * (outro nicho), copie motionConfig.ts + BiReveal + ScrollAssemble +
- * CodeBackground e ajuste cores/textos e os números de motionConfig.
+ * motionConfig.ts): as entradas variadas (BiReveal: left/right/up/down/
+ * tilt-SEM-inclinação/scale), a montagem rápida dos títulos (ScrollAssemble)
+ * e o fundo de código (CodeBackground) compõem o mesmo sistema. Para
+ * reaproveitar em outro site (outro nicho), copie motionConfig.ts + BiReveal
+ * + ScrollAssemble + CodeBackground e ajuste cores/textos e os números de
+ * motionConfig.
  */
 export const getDynamicCardVariants = (prefersReduced: boolean = false): Variants => ({
   hidden: {

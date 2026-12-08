@@ -13,10 +13,9 @@ import {
   BookingSkeleton,
   SimpleSectionSkeleton,
 } from './components/SectionSkeletons';
-import { preloadDeferredChrome } from './preloadScreens';
+import { preloadDeferredChrome, preloadScreen } from './preloadScreens';
 import { ScreenId, SCREENS } from './types';
 import { shouldReduceMedia, getMotionTier } from './mediaPrefs';
-import { withViewTransition, supportsViewTransitions } from './viewTransition';
 import { Sparkles } from 'lucide-react';
 import Lenis from 'lenis';
 import { MOTION_CONFIG } from './motionConfig';
@@ -70,38 +69,12 @@ function lazyTracked<P>(
   );
 }
 
-function isScreenSyncReady(screenId: ScreenId): boolean {
-  switch (screenId) {
-    case 'inicio':
-      return true;
-    case 'servicos':
-    case 'solucoes-web':
-      return resolvedLazyModules.has('ServicesSection');
-    case 'portfolio':
-      return resolvedLazyModules.has('PortfolioSection');
-    case 'avaliacoes':
-      return resolvedLazyModules.has('TestimonialsSection');
-    case 'processo':
-      return (
-        resolvedLazyModules.has('ProcessSection') &&
-        resolvedLazyModules.has('DifferentialsSection')
-      );
-    case 'orcamento':
-      return resolvedLazyModules.has('ProjectBriefBookingSection');
-    case 'parceria-trafego':
-    case 'trafego-pago':
-      return resolvedLazyModules.has('PaidTrafficPartnershipSection');
-    case 'faq':
-      return (
-        resolvedLazyModules.has('FaqSection') &&
-        resolvedLazyModules.has('ContactCtaSection') &&
-        resolvedLazyModules.has('FounderCard') &&
-        resolvedLazyModules.has('TechnicalSpecialtiesBanner')
-      );
-    default:
-      return false;
-  }
-}
+/* isScreenSyncReady removido (2026-12-08): existia só para decidir se a
+   troca de tela usava View Transitions (crossfade). O crossfade foi
+   removido — a página anterior ficava sobreposta e semi-transparente sobre
+   a nova por um instante, e o dono chamava isso de "prévia antes do
+   carregamento". A troca agora é sempre o fade do AnimatePresence
+   (mode="wait": a saída completa antes da entrada, sem sobreposição). */
 
 // Code-splitting via React.lazy para acelerar a carga inicial da tela Início
 const FounderCard = lazyTracked('FounderCard', () =>
@@ -208,6 +181,42 @@ export default function App() {
       lenis?.destroy();
       lenis = null;
     };
+  }, []);
+
+  // Pré-carrega os chunks das telas em idle, após o primeiro paint, para
+  // que navegar não mostre o esqueleto ("prévia") antes da página: com o
+  // chunk já em cache, a troca de tela é imediata. O preload só acontecia
+  // no hover/foco do menu — no toque não há hover e no clique rápido o
+  // chunk ainda não estava lá, então o Suspense exibia o esqueleto. O
+  // preloadScreen já bloqueia em saveData/conexão lenta
+  // (isPrefetchBlocked), então nada é baixado nesses casos. Ver
+  // preloadScreens.ts. (dez/2026)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const preloadAllScreens = () => {
+      const ids: ScreenId[] = [
+        'servicos',
+        'portfolio',
+        'avaliacoes',
+        'processo',
+        'orcamento',
+        'parceria-trafego',
+        'faq',
+      ];
+      ids.forEach((id) => preloadScreen(id));
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const idleId = w.requestIdleCallback(preloadAllScreens, { timeout: 4000 });
+      return () => {
+        w.cancelIdleCallback?.(idleId);
+      };
+    }
+    const timer = window.setTimeout(preloadAllScreens, 2500);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Estados dedicados de navegação para Case e Captura de Imagem (Substituição de modais por páginas)
@@ -479,9 +488,11 @@ export default function App() {
   const systemPrefersReduced = useReducedMotion();
   const prefersReduced = Boolean(systemPrefersReduced || shouldReduceMedia());
 
-  // View Transitions (crossfade) quando suportado e o tier de movimento permite.
-  // Caso contrário mantemos a transição suave atual (fallback).
-  const useViewTransitions = supportsViewTransitions() && getMotionTier() !== 'none';
+  // Troca de tela sempre com o fade do AnimatePresence (mode="wait"): a
+  // saída completa antes da entrada, sem sobreposição. O crossfade das View
+  // Transitions foi removido (2026-12-08): ele mantinha a página anterior
+  // semi-transparente por cima da nova, e o dono chamava isso de "prévia
+  // antes do carregamento".
 
   // Modo de alto contraste para acessibilidade
   const [isHighContrast] = useState<boolean>(() => {
@@ -890,11 +901,8 @@ export default function App() {
         setCurrentScreen(screenId);
       };
 
-      if (isScreenSyncReady(screenId)) {
-        withViewTransition(applyScreenUpdate);
-      } else {
-        applyScreenUpdate();
-      }
+      // Troca direta: sem View Transitions (crossfade removido — ver acima).
+      applyScreenUpdate();
 
       if (location.pathname + location.search + location.hash !== targetUrl) {
         window.history.pushState(null, '', targetUrl);
@@ -1241,14 +1249,6 @@ export default function App() {
                 />
               </Suspense>
             </SectionErrorBoundary>
-          </div>
-        ) : useViewTransitions ? (
-          <div
-            key={currentScreen}
-            style={{ contain: 'layout style' }}
-            className="w-full [contain:layout_style]"
-          >
-            {renderActiveScreen()}
           </div>
         ) : (
           <AnimatePresence mode="wait" initial={false}>
