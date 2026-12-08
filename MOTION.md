@@ -23,10 +23,15 @@ excesso, pisca-pisca ou exagero).
 | Entradas variadas dos cards (cada um de um jeito) | `src/components/BiReveal.tsx` (`direction`: left/right/up/down/**tilt**/**scale**) | CSS transitions + IntersectionObserver; inverte ao rolar para cima |
 | Frase que se monta ao rolar | `src/components/ScrollAssemble.tsx` | Palavras surgem em cascata (opacidade + subida + desfoque) ligadas ao progresso do scroll |
 | Tilt 3D real dos cards (ponteiro) | `src/components/Interactive3DCard.tsx` (`maxTilt`) | Card inclina de verdade (rotateX/rotateY com mola) seguindo o mouse; só tier `full`. Mockup do Hero ±5°, cards ±1–1,2° |
+| Tilt 3D por scroll (celular) | `src/components/Interactive3DCard.tsx` (scroll-linked) | **Revisão dez/2026:** no toque não há mouse, então o card inclina conforme atravessa a viewport (entra inclinado, reto no centro, inclina ao sair); só tier `lite`, teto `scrollTiltMaxDeg` (2°) |
 | Atração magnética dos botões | `src/components/MagneticButton.tsx` (`strength`, px) | Botão puxado levemente em direção ao cursor (mola) e volta ao soltar; só tier `full`. Hero "Ver projetos reais" (5px), CTAs de Serviços (3px) |
+| Feedback de toque nos botões | `src/components/MagneticButton.tsx` (`whileTap`) | **Revisão dez/2026:** no celular o botão afunda levemente (scale 0,97) ao ser pressionado — o equivalente tátil do magnético; fora do tier `none` |
+| Transição entre telas | `src/App.tsx` (`fadeVariants`) | **Revisão dez/2026:** fade + deslize vertical sutil (entra subindo 12px, sai descendo 8px); antes era só opacidade. Com reduced motion, só opacidade |
+| Motion nas páginas de case/imagem | `src/components/CaseDetailPage.tsx`, `src/components/ProjectImageView.tsx` | **Revisão dez/2026:** eram as únicas telas sem nenhum motion. Case: `SplitLines` no H1, `BiReveal` em todas as seções, `Interactive3DCard` nas capturas. Imagem: entrada com fade+scale, `SplitLines` no H1, `BiReveal` nas barras |
+| Fundo sem fotos de banco de imagens | `public/media/ambientes.css` | **Revisão dez/2026:** a camada `::before` de cada tela usava fotos de banco de imagens (teclado, esboço, projetos etc.). Removidas: agora só gradiente + padrão de circuitos (SVG). As 17 fotos foram deletadas do repo |
 | Scroll-scrub do Processo | `src/components/ProcessSection.tsx` (`scrollYProgress`, sem mola) | Trilho de progresso enche com o scroll e cada etapa acende na sua vez; parar congela, voltar reverte. Só tiers full/lite |
 | Títulos que se montam | `ScrollAssemble` no H2 de Diferenciais e no "O que você recebe?" (inicio) | 1 por tela, no máximo 2 por página |
-| Tilt 3D do mockup do Hero | `src/components/Hero.tsx` (`mockupTiltX`) | `rotateX` ligado ao `smoothProgress` do Hero |
+| Tilt 3D do mockup do Hero | `src/components/Hero.tsx` (`mockupTiltX`) | `rotateX` ligado ao `smoothProgress` do Hero; no lite (celular) inclina 2,5° — **revisão dez/2026:** antes era zero no celular. Parallax do fundo radial também ganhou versão reduzida no lite (12px) |
 | Cilindro 3D de depoimentos | `src/components/TestimonialsSection.tsx` | Rotação 3D com `preserve-3d` (já existia; base suavizada) |
 | Borda animada orbitando o botão | `src/index.css` (`.btn-orbit`, `@keyframes border-orbit`) | Conic-gradient (já existia) |
 
@@ -40,6 +45,7 @@ Tudo vive em **`src/motionConfig.ts`** (`MOTION_CONFIG`) — um só lugar:
 - `heroTiltMaxDeg` — inclinação 3D máxima do mockup do Hero.
 - `assembleStart` / `assembleEnd` — faixa da montagem da frase por scroll.
 - `cardTiltSpring` — mola do tilt 3D dos cards.
+- `scrollTiltMaxDeg` — teto (graus) do tilt por scroll no celular.
 - `magneticSpring` — mola da atração magnética dos botões.
 - `scrubStepWindow` — fração do progresso do scrub que acende cada etapa do Processo.
 
@@ -83,10 +89,12 @@ Guia de referência: `~/workspace/elosites-motion/Guia-UI-UX-Motion-Web-Imersiva
 
 ## Performance
 
-- Zero imagem raster no fundo (SVG + CSS). O `public/` tem 8,6 MB, quase
+- Zero imagem raster no fundo (SVG + CSS). O `public/` tem ~8,3 MB, quase
   todo de capturas de portfólio (conteúdo legítimo, com variantes
-  webp/avif responsivas) — `public/eu.png` (715 KB) não é referenciado por
-  nenhum arquivo e pode ser removido do repositório.
+  webp/avif responsivas). `public/eu.png` (715 KB) já foi removido do
+  repositório (commit a940505f); as 17 fotos de banco de imagens de
+  `public/media/ambientes/` (~260 KB) foram removidas nesta revisão — o
+  fundo de cada tela agora é só gradiente + circuitos (SVG).
 - `three` continua em `package.json`, mas o `FluidRippleBackground` (WebGL)
   não é importado por nenhuma tela: não entra no bundle.
 - Efeitos de scroll usam `useSpring` + `transform`/`opacity` (compositor),

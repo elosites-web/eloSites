@@ -17,6 +17,9 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 import { PortfolioProjectData } from '../portfolioData';
 import { whatsappUrl } from '../types';
 import { getPortfolioImageSource } from '../portfolioResponsiveImages';
+import { BiReveal } from './BiReveal';
+import { SplitLines } from './SplitLines';
+import { Interactive3DCard } from './Interactive3DCard';
 
 export interface CaseDetailPageProps {
   project: PortfolioProjectData;
@@ -60,6 +63,7 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
 
       <div className="max-w-5xl mx-auto space-y-8 sm:space-y-10 relative z-10">
         {/* Barra superior acessível de navegação (próxima ao topo) */}
+        <BiReveal direction="up">
         <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 rounded-[1.5rem] bg-[#10182c] border border-[#303d59]">
           <a
             href="/portfolio/"
@@ -84,8 +88,10 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
             </span>
           </div>
         </div>
+        </BiReveal>
 
         {/* Cabeçalho do Estudo de Caso */}
+        <BiReveal direction="up" delay={80}>
         <header className="p-6 sm:p-8 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="section-kicker text-xs font-mono uppercase bg-[#10182c] text-[#ffde59] border border-[#303d59] px-3.5 py-1.5 rounded-full font-bold">
@@ -105,9 +111,11 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
             </div>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight leading-tight">
-            {project.title}
-          </h1>
+          <SplitLines
+            as="h1"
+            text={project.title}
+            className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight leading-tight"
+          />
 
           <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-medium max-w-3xl">
             Estudo de caso detalhado do projeto desenvolvido pela ēloSites, com foco em presença no Google, velocidade no celular e facilidade de contato pelo WhatsApp.
@@ -136,8 +144,10 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
             </a>
           </div>
         </header>
+        </BiReveal>
 
         {/* Capturas de Tela em Destaque (Desktop e Mobile) com Clique para Tela Cheia */}
+        <BiReveal direction="up">
         <section aria-labelledby="capturas-heading" className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 id="capturas-heading" className="text-xl sm:text-2xl font-bold font-display text-white">
@@ -150,7 +160,7 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Captura Desktop */}
-            <div className="lg:col-span-8 p-4 sm:p-5 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] space-y-3">
+            <Interactive3DCard className="lg:col-span-8 p-4 sm:p-5 bg-[#10182c] border border-[#303d59] space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Monitor className="w-4 h-4 text-[#ffde59]" />
@@ -218,10 +228,10 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
                   </div>
                 </div>
               </div>
-            </div>
+            </Interactive3DCard>
 
             {/* Captura Mobile */}
-            <div className="lg:col-span-4 p-4 sm:p-5 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] space-y-3">
+            <Interactive3DCard className="lg:col-span-4 p-4 sm:p-5 bg-[#10182c] border border-[#303d59] space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Smartphone className="w-4 h-4 text-[#acbfff]" />
@@ -278,13 +288,15 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
                   </div>
                 </div>
               </div>
-            </div>
+            </Interactive3DCard>
           </div>
         </section>
+        </BiReveal>
 
         {/* 3 Blocos Principais: Desafio, Solução e Resultados */}
         <div className="space-y-6">
           {/* Seção 1: O DESAFIO DO NEGÓCIO */}
+          <BiReveal direction="left">
           <section className="p-6 sm:p-7 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] space-y-3.5">
             <div className="flex items-center gap-2.5 text-amber-400">
               <Target className="w-5 h-5 shrink-0" />
@@ -296,8 +308,10 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
               {project.challenge}
             </p>
           </section>
+          </BiReveal>
 
           {/* Seção 2: SOLUÇÃO DESENVOLVIDA PELA ēloSites */}
+          <BiReveal direction="tilt">
           <section className="p-6 sm:p-7 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] space-y-5">
             <div className="flex items-center gap-2.5 text-blue-400">
               <Lightbulb className="w-5 h-5 shrink-0" />
@@ -346,8 +360,10 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
               </div>
             )}
           </section>
+          </BiReveal>
 
           {/* Seção 3: RESULTADOS E BENEFÍCIOS */}
+          <BiReveal direction="scale">
           <section className="p-6 sm:p-7 rounded-[1.5rem] bg-[#10182c] border border-emerald-500/30 space-y-4">
             <div className="flex items-center gap-2.5 text-emerald-400">
               <TrendingUp className="w-5 h-5 shrink-0" />
@@ -363,9 +379,11 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
               <span>{project.highlightNote || 'Estruturado para apresentar serviços com autoridade e levar clientes qualificados direto para o WhatsApp.'}</span>
             </div>
           </section>
+          </BiReveal>
         </div>
 
         {/* Banner Inferior com Conversão e Botão Voltar */}
+        <BiReveal direction="up">
         <div className="p-6 sm:p-8 rounded-[1.5rem] bg-[#10182c] border border-[#303d59] flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center sm:text-left">
             <h3 className="text-xl sm:text-2xl font-bold text-white font-display">
@@ -397,6 +415,7 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
             </a>
           </div>
         </div>
+        </BiReveal>
       </div>
     </article>
   );

@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
+import { motion, useMotionValue, useScroll, useSpring, useTransform, useReducedMotion } from 'motion/react';
 import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
 import { MOTION_CONFIG } from '../motionConfig';
 
@@ -34,16 +34,34 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
   const glareEnabled = glare && !prefersReduced && tier !== 'none';
 
   // Tilt 3D real (guia: "tilt inclina o card em resposta à posição do
-  // ponteiro"). Antes o maxTilt era aceito mas nunca aplicado — agora o
-  // card inclina de verdade (rotateX/rotateY com mola), só com mouse e só
-  // no tier 'full'. Em 'lite'/'none' ou no toque, o card fica estático.
-  // maxTilt é a inclinação máxima em graus em cada eixo (ex.: 5 no mockup
-  // do Hero, 1.0–1.2 nos cards). Mola em motionConfig.cardTiltSpring.
+  // ponteiro"). O maxTilt era aceito mas nunca aplicado — agora o card
+  // inclina de verdade (rotateX/rotateY com mola), só com mouse e só no
+  // tier 'full'. No toque, o tilt vem do scroll (ver abaixo); em 'none',
+  // o card fica estático. Mola em motionConfig.cardTiltSpring.
   const tiltEnabled = !prefersReduced && tier === 'full' && maxTilt > 0;
   const rotateXmv = useMotionValue(0);
   const rotateYmv = useMotionValue(0);
-  const rotateX = useSpring(rotateXmv, MOTION_CONFIG.cardTiltSpring);
-  const rotateY = useSpring(rotateYmv, MOTION_CONFIG.cardTiltSpring);
+  const mouseRotateX = useSpring(rotateXmv, MOTION_CONFIG.cardTiltSpring);
+  const mouseRotateY = useSpring(rotateYmv, MOTION_CONFIG.cardTiltSpring);
+
+  // Tilt por scroll (celular): no toque não há mouse, então o tilt 3D do
+  // guia não aparecia em nada no celular. Agora, no tier 'lite', o card
+  // inclina conforme atravessa a viewport — entra inclinado para frente,
+  // fica reto no centro e inclina para trás ao sair — o mesmo tilt, dirigido
+  // pelo dedo em vez do cursor. Teto em motionConfig.scrollTiltMaxDeg.
+  // No 'full' continua o tilt de mouse; em 'none', nada.
+  const scrollTiltEnabled = !prefersReduced && tier === 'lite';
+  const { scrollYProgress: cardScrollProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  });
+  const scrollTiltTarget = Math.min(maxTilt, MOTION_CONFIG.scrollTiltMaxDeg);
+  const scrollRotateXRaw = useTransform(
+    cardScrollProgress,
+    [0, 0.5, 1],
+    [scrollTiltTarget, 0, -scrollTiltTarget]
+  );
+  const scrollRotateX = useSpring(scrollRotateXRaw, MOTION_CONFIG.cardTiltSpring);
 
   useEffect(() => {
     return () => {
@@ -115,8 +133,8 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
       style={{
         touchAction: 'pan-y',
         overscrollBehaviorY: 'auto',
-        rotateX,
-        rotateY,
+        rotateX: scrollTiltEnabled ? scrollRotateX : mouseRotateX,
+        rotateY: mouseRotateY,
         transformPerspective: 900,
         ...style,
       }}

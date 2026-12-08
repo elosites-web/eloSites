@@ -50,6 +50,10 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   const x = useSpring(xMv, MOTION_CONFIG.magneticSpring);
   const y = useSpring(yMv, MOTION_CONFIG.magneticSpring);
 
+  // Feedback de toque (celular): no toque não há cursor para puxar o botão,
+  // então o botão afunda levemente ao ser pressionado — o equivalente tátil
+  // do magnético. Só fora do tier 'none'; em 'none', sem movimento.
+
   useEffect(() => {
     return () => {
       if (rafRef.current !== null) {
@@ -128,6 +132,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerLeave}
+      whileTap={isReduced || getMotionTier() === 'none' ? undefined : { scale: 0.97 }}
       className={`inline-block ${wrapperClassName}`}
       style={{ x, y }}
     >

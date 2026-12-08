@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SplitLines } from './SplitLines';
+import { BiReveal } from './BiReveal';
 import { useToast } from './Toast';
 import {
   ProjectBriefData,
@@ -413,6 +414,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
       <div className="page-shell page-x relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
+          <BiReveal direction="up">
           <div className="text-center space-y-4 mb-12 sm:mb-16">
             <div className="commercial-kicker section-kicker inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold uppercase">
               <span>Orçamento e conversa</span>
@@ -428,6 +430,7 @@ export const ProjectBriefBookingSection: React.FC<ProjectBriefBookingSectionProp
               Conte o que você vende e o que quer mostrar no site. Enviamos uma proposta para o seu negócio. Se preferir, marque uma conversa online de 30 minutos, sem compromisso.
             </p>
           </div>
+          </BiReveal>
 
           {/* Segmented Control / Tabs (Emil Kowalski Sliding Pill Pattern) */}
           <div className="max-w-md mx-auto mb-10 p-1.5 rounded-[1.5rem] bg-[#090e20] border border-[#303d59] grid grid-cols-2 gap-1.5 relative">

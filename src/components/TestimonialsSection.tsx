@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SplitLines } from './SplitLines';
+import { BiReveal } from './BiReveal';
 import { SITE_CONFIG, whatsappUrl } from '../types';
 import { shouldReduceMedia, isInAppBrowser, getMotionTier } from '../mediaPrefs';
 import { getDynamicCardVariants } from '../motionVariants';
@@ -766,6 +767,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         </motion.div>
 
         {/* Filtro por Formato de Serviço */}
+        <BiReveal direction="up">
         <div className="flex flex-wrap items-center justify-center gap-2 mb-6 px-2">
           {TESTIMONIAL_TAGS.map((tag) => {
             const isTagActive = selectedTag === tag.id;
@@ -799,6 +801,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             );
           })}
         </div>
+        </BiReveal>
 
         {/* =========================================================================
             PALCO DO CARROSSEL CILÍNDRICO 3D (CSS 3D + PRESERVE-3D)

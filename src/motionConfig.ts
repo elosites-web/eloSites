@@ -41,6 +41,10 @@ export const MOTION_CONFIG = {
   assembleEnd: 0.5,
   /** Mola do tilt 3D dos cards (Interactive3DCard): inclinação com o ponteiro. */
   cardTiltSpring: { stiffness: 170, damping: 20, mass: 0.4 },
+  /** Inclinação máxima (graus) do tilt POR SCROLL no celular (Interactive3DCard):
+      no toque não há mouse, então o card inclina conforme atravessa a viewport.
+      É o teto do efeito — cards com maxTilt menor usam o próprio maxTilt. */
+  scrollTiltMaxDeg: 2,
   /** Mola da atração magnética dos botões (MagneticButton). */
   magneticSpring: { stiffness: 240, damping: 17, mass: 0.25 },
   /** Janela de ativação de cada etapa no scrub do Processo (fração do progresso 0–1). */

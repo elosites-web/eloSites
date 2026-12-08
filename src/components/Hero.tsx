@@ -273,11 +273,12 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
   const isFullMotion = !isReduced && motionTier === 'full';
   const isLiteMotion = !isReduced && motionTier === 'lite';
 
-  // 1. Orbes e iluminação de fundo (Parallax sutil em velocidade diferente)
+  // 1. Orbes e iluminação de fundo (Parallax sutil em velocidade diferente).
+  // No lite (celular) o parallax é reduzido, mas existe — antes era zero.
   const radialBgY = useTransform(
     smoothProgress,
     [0, 1],
-    isFullMotion ? [0, 24] : [0, 0]
+    isFullMotion ? [0, 24] : isLiteMotion ? [0, 12] : [0, 0]
   );
   const orb1Y = useTransform(
     smoothProgress,
@@ -292,10 +293,12 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
 
   // 2. Toque de 3D real: o mockup inclina levemente (rotateX) conforme o
   // scroll, como se "deitasse" ao sair de cena. Intensidade em motionConfig.
+  // No lite (celular) a inclinação é menor (2,5°), mas existe — antes era
+  // zero, então o mockup ficava parado no celular.
   const mockupTiltX = useTransform(
     smoothProgress,
     [0, 1],
-    isFullMotion ? [MOTION_CONFIG.heroTiltMaxDeg, 0] : [0, 0]
+    isFullMotion ? [MOTION_CONFIG.heroTiltMaxDeg, 0] : isLiteMotion ? [2.5, 0] : [0, 0]
   );
 
   return (

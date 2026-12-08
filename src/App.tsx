@@ -928,20 +928,26 @@ export default function App() {
 
   const currentMeta = SCREENS[currentIndex] || SCREENS[0];
 
-  // Transição discreta de opacidade pura entre telas (sem deslocamento lateral)
+  // Transição entre telas: fade + deslize vertical sutil (a tela entra
+  // subindo levemente e sai descendo). O deslize também roda no celular
+  // (tier lite), onde antes a troca era só opacidade. Com reduced motion,
+  // fica só opacidade, sem deslocamento.
   const fadeVariants: Variants = {
     initial: {
       opacity: 0,
+      y: prefersReduced ? 0 : 12,
     },
     animate: {
       opacity: 1,
+      y: 0,
       transition: {
-        duration: prefersReduced ? 0.08 : 0.2,
+        duration: prefersReduced ? 0.08 : 0.25,
         ease: 'easeOut',
       },
     },
     exit: {
       opacity: 0,
+      y: prefersReduced ? 0 : -8,
       transition: {
         duration: prefersReduced ? 0.06 : 0.15,
         ease: 'easeIn',
