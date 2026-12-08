@@ -22,6 +22,10 @@ excesso, pisca-pisca ou exagero).
 | Fundo de código (padrão `</>`, `{ }`, `=>`) + brilhos que mudam com o scroll | `src/components/CodeBackground.tsx` + CSS em `src/index.css` (`.code-bg-*`) | Camada fixa SVG + `useScroll`/`useSpring`; parallax do padrão e opacidade dos brilhos |
 | Entradas variadas dos cards (cada um de um jeito) | `src/components/BiReveal.tsx` (`direction`: left/right/up/down/**tilt**/**scale**) | CSS transitions + IntersectionObserver; inverte ao rolar para cima |
 | Frase que se monta ao rolar | `src/components/ScrollAssemble.tsx` | Palavras surgem em cascata (opacidade + subida + desfoque) ligadas ao progresso do scroll |
+| Tilt 3D real dos cards (ponteiro) | `src/components/Interactive3DCard.tsx` (`maxTilt`) | Card inclina de verdade (rotateX/rotateY com mola) seguindo o mouse; só tier `full`. Mockup do Hero ±5°, cards ±1–1,2° |
+| Atração magnética dos botões | `src/components/MagneticButton.tsx` (`strength`, px) | Botão puxado levemente em direção ao cursor (mola) e volta ao soltar; só tier `full`. Hero "Ver projetos reais" (5px), CTAs de Serviços (3px) |
+| Scroll-scrub do Processo | `src/components/ProcessSection.tsx` (`scrollYProgress`, sem mola) | Trilho de progresso enche com o scroll e cada etapa acende na sua vez; parar congela, voltar reverte. Só tiers full/lite |
+| Títulos que se montam | `ScrollAssemble` no H2 de Diferenciais e no "O que você recebe?" (inicio) | 1 por tela, no máximo 2 por página |
 | Tilt 3D do mockup do Hero | `src/components/Hero.tsx` (`mockupTiltX`) | `rotateX` ligado ao `smoothProgress` do Hero |
 | Cilindro 3D de depoimentos | `src/components/TestimonialsSection.tsx` | Rotação 3D com `preserve-3d` (já existia; base suavizada) |
 | Borda animada orbitando o botão | `src/index.css` (`.btn-orbit`, `@keyframes border-orbit`) | Conic-gradient (já existia) |
@@ -35,6 +39,25 @@ Tudo vive em **`src/motionConfig.ts`** (`MOTION_CONFIG`) — um só lugar:
 - `lenisLerp` — suavidade do scroll (menor = mais suave/lento).
 - `heroTiltMaxDeg` — inclinação 3D máxima do mockup do Hero.
 - `assembleStart` / `assembleEnd` — faixa da montagem da frase por scroll.
+- `cardTiltSpring` — mola do tilt 3D dos cards.
+- `magneticSpring` — mola da atração magnética dos botões.
+- `scrubStepWindow` — fração do progresso do scrub que acende cada etapa do Processo.
+
+## Técnicas do guia aplicadas (e descartadas)
+
+Guia de referência: `~/workspace/elosites-motion/Guia-UI-UX-Motion-Web-Imersiva.pdf` (17 págs).
+
+| Técnica do guia | Status | Onde / por quê |
+|---|---|---|
+| Tilt (card inclina com o ponteiro) | ✅ Aplicado | `Interactive3DCard` — o `maxTilt` era código morto; agora inclina de verdade |
+| Spotlight (brilho que segue o ponteiro) | ✅ Já existia | Glare do `Interactive3DCard` + glow do `MagneticButton` — sem mudança |
+| Magnetic button (desloca em direção ao cursor) | ✅ Aplicado | `MagneticButton` — o `strength` era código morto; agora puxa de verdade (não usar junto com `.btn-orbit`: o `overflow-hidden` corta o anel) |
+| Split text / mask reveal (linhas sobem de dentro de máscara) | ✅ Já existia | `SplitLines` nos títulos de Serviços, Processo, Portfólio e Depoimentos |
+| Scroll-scrub / scroll-linked (o dedo controla a cena) | ✅ Aplicado | Seção Processo: trilho + etapas que acendem em sequência, sem mola |
+| Scrollytelling / pinning | ⚠️ Parcial | O scrub do Processo é scrollytelling sem pinning (pinning fixaria a seção e mudaria o layout/CLS — descartado por enquanto) |
+| 3D em tempo real (Three.js / R3F) | ❌ Descartado | Cena WebGL custaria centenas de KB e risco de LCP/INP no celular; o "3D real" vem de transformações 3D CSS (perspectiva, tilt, cilindro), sem custo de bundle |
+| Rive / Lottie / PixiJS (ilustração interativa, partículas) | ❌ Descartado | Nenhuma ilustração do site precisa de máquina de estados ou campo de partículas; seria peso sem função |
+| Remotion (composição de vídeo) | ❌ Não é para site | É para vídeo (reels), não para scroll — o guia mesmo separa os dois |
 
 ## Regras de bom gosto (não quebrar)
 
@@ -48,7 +71,9 @@ Tudo vive em **`src/motionConfig.ts`** (`MOTION_CONFIG`) — um só lugar:
 ## Reaproveitar em outro site (outro nicho)
 
 1. Copie: `src/motionConfig.ts`, `src/components/BiReveal.tsx`,
-   `src/components/ScrollAssemble.tsx`, `src/components/CodeBackground.tsx`
+   `src/components/ScrollAssemble.tsx`, `src/components/CodeBackground.tsx`,
+   `src/components/Interactive3DCard.tsx`, `src/components/MagneticButton.tsx`,
+   `src/components/SplitLines.tsx`
    e o bloco `.code-bg-*` + CSS do Lenis de `src/index.css`.
 2. Instale `motion` e `lenis` e monte o `CodeBackground` + o efeito Lenis no
    `App` (copiar de `src/App.tsx`).

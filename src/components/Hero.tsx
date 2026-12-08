@@ -39,6 +39,7 @@ import {
   Activity,
 } from 'lucide-react';
 import { Interactive3DCard } from './Interactive3DCard';
+import { MagneticButton } from './MagneticButton';
 import { InfiniteMarquee } from './InfiniteMarquee';
 import { BiReveal } from './BiReveal';
 import { useReveal } from './Reveal';
@@ -461,14 +462,18 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </a>
 
-                  <a
+                  {/* Botão magnético (guia): puxado levemente em direção ao cursor. Sem anel de órbita aqui, então o overflow do MagneticButton não corta nada. */}
+                  <MagneticButton
                     href="/portfolio/"
-                    onClick={event => followInApp(event, onNavigateToPortfolio)}
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-transparent border border-[#6677a1] hover:border-[#6677a1] text-[#d6e0ff] hover:text-white transition-all text-sm sm:text-base font-medium inline-flex items-center justify-center gap-2 cursor-pointer backdrop-blur-sm"
+                    onClick={event => followInApp(event as React.MouseEvent<HTMLAnchorElement>, onNavigateToPortfolio)}
+                    strength={5}
+                    glowColor="rgba(182, 200, 255, 0.35)"
+                    wrapperClassName="w-full sm:w-auto"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-transparent border border-[#6677a1] hover:border-[#6677a1] text-[#d6e0ff] hover:text-white transition-all text-sm sm:text-base backdrop-blur-sm"
                   >
                     <Sparkles className="w-4 h-4 text-[#ffde59]" />
                     <span>Ver projetos reais</span>
-                  </a>
+                  </MagneticButton>
                 </div>
               </BiReveal>
             </motion.div>

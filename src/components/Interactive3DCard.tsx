@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
 import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
+import { MOTION_CONFIG } from '../motionConfig';
 
 interface Interactive3DCardProps {
   children: React.ReactNode;
@@ -16,7 +17,7 @@ interface Interactive3DCardProps {
 export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
   children,
   className = '',
-  maxTilt: _maxTilt = 1.5,
+  maxTilt = 1.5,
   glare = true,
   animatedBorder = false,
   style = {},
@@ -32,6 +33,18 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
   const tier = getMotionTier();
   const glareEnabled = glare && !prefersReduced && tier !== 'none';
 
+  // Tilt 3D real (guia: "tilt inclina o card em resposta à posição do
+  // ponteiro"). Antes o maxTilt era aceito mas nunca aplicado — agora o
+  // card inclina de verdade (rotateX/rotateY com mola), só com mouse e só
+  // no tier 'full'. Em 'lite'/'none' ou no toque, o card fica estático.
+  // maxTilt é a inclinação máxima em graus em cada eixo (ex.: 5 no mockup
+  // do Hero, 1.0–1.2 nos cards). Mola em motionConfig.cardTiltSpring.
+  const tiltEnabled = !prefersReduced && tier === 'full' && maxTilt > 0;
+  const rotateXmv = useMotionValue(0);
+  const rotateYmv = useMotionValue(0);
+  const rotateX = useSpring(rotateXmv, MOTION_CONFIG.cardTiltSpring);
+  const rotateY = useSpring(rotateYmv, MOTION_CONFIG.cardTiltSpring);
+
   useEffect(() => {
     return () => {
       if (rafIdRef.current !== null) {
@@ -42,7 +55,7 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!glareEnabled || (e.pointerType && e.pointerType !== 'mouse')) return;
+    if ((e.pointerType && e.pointerType !== 'mouse') || (!glareEnabled && !tiltEnabled)) return;
 
     pointerPosRef.current.x = e.clientX;
     pointerPosRef.current.y = e.clientY;
@@ -52,19 +65,30 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
     rafIdRef.current = requestAnimationFrame(() => {
       rafIdRef.current = null;
       const el = cardRef.current;
-      const glareEl = glareRef.current;
-      if (!el || !glareEl) return;
+      if (!el) return;
 
       const rect = el.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
 
       const x = pointerPosRef.current.x - rect.left;
       const y = pointerPosRef.current.y - rect.top;
-      const gx = Math.max(0, Math.min(100, Math.round((x / rect.width) * 100)));
-      const gy = Math.max(0, Math.min(100, Math.round((y / rect.height) * 100)));
 
-      glareEl.style.background = `radial-gradient(circle 280px at ${gx}% ${gy}%, rgba(59, 130, 246, 0.12), transparent 70%)`;
-      glareEl.style.opacity = '1';
+      if (glareEnabled) {
+        const glareEl = glareRef.current;
+        if (glareEl) {
+          const gx = Math.max(0, Math.min(100, Math.round((x / rect.width) * 100)));
+          const gy = Math.max(0, Math.min(100, Math.round((y / rect.height) * 100)));
+          glareEl.style.background = `radial-gradient(circle 280px at ${gx}% ${gy}%, rgba(59, 130, 246, 0.12), transparent 70%)`;
+          glareEl.style.opacity = '1';
+        }
+      }
+
+      if (tiltEnabled) {
+        const relX = x / rect.width - 0.5;
+        const relY = y / rect.height - 0.5;
+        rotateYmv.set(relX * 2 * maxTilt);
+        rotateXmv.set(-relY * 2 * maxTilt);
+      }
     });
   };
 
@@ -76,10 +100,12 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
     if (glareRef.current) {
       glareRef.current.style.opacity = '0';
     }
+    rotateXmv.set(0);
+    rotateYmv.set(0);
   };
 
   return (
-    <div
+    <motion.div
       ref={cardRef}
       onClick={onClick}
       onPointerMove={handlePointerMove}
@@ -89,6 +115,9 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
       style={{
         touchAction: 'pan-y',
         overscrollBehaviorY: 'auto',
+        rotateX,
+        rotateY,
+        transformPerspective: 900,
         ...style,
       }}
     >
@@ -103,7 +132,6 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
           style={{ opacity: 0 }}
         />
       )}
-    </div>
+    </motion.div>
   );
 };
-

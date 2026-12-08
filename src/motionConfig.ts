@@ -14,6 +14,13 @@
  *   parallax e montagem por scroll; Lenis para scroll suave com inércia.
  *   GSAP foi avaliado e descartado: o Motion cobre os efeitos deste site
  *   com menos ~35 KB de bundle e API declarativa em React.
+ * - Lote do guia (dez/2026, Guia-UI-UX-Motion-Web-Imersiva.pdf): tilt 3D real
+ *   nos cards (Interactive3DCard), atração magnética nos botões
+ *   (MagneticButton), scroll-scrub na seção Processo (a posição do dedo
+ *   controla a cena) e montagem por scroll nos títulos (ScrollAssemble).
+ *   Three.js foi descartado: cena WebGL custaria centenas de KB e risco de
+ *   LCP/INP no celular; o "3D real" vem de transformações 3D CSS
+ *   (perspectiva, tilt, cilindro), sem custo de bundle.
  * - Documentação completa do modelo: MOTION.md na raiz do repositório.
  */
 export const MOTION_CONFIG = {
@@ -32,4 +39,10 @@ export const MOTION_CONFIG = {
   /** Faixa do scroll em que as palavras do ScrollAssemble se montam (fração da viewport). */
   assembleStart: 0.88,
   assembleEnd: 0.5,
+  /** Mola do tilt 3D dos cards (Interactive3DCard): inclinação com o ponteiro. */
+  cardTiltSpring: { stiffness: 170, damping: 20, mass: 0.4 },
+  /** Mola da atração magnética dos botões (MagneticButton). */
+  magneticSpring: { stiffness: 240, damping: 17, mass: 0.25 },
+  /** Janela de ativação de cada etapa no scrub do Processo (fração do progresso 0–1). */
+  scrubStepWindow: 0.08,
 } as const;

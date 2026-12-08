@@ -22,6 +22,7 @@ import Lenis from 'lenis';
 import { MOTION_CONFIG } from './motionConfig';
 import { CodeBackground } from './components/CodeBackground';
 import { BiReveal } from './components/BiReveal';
+import { ScrollAssemble } from './components/ScrollAssemble';
 import { useWhatsAppEligibility } from './useWhatsAppEligibility';
 import { useWhatsAppSchedule } from './whatsAppTimers';
 import type { PortfolioProjectData } from './portfolioData';
@@ -960,7 +961,12 @@ export default function App() {
           </div>
           <section className="home-offer" aria-labelledby="home-offer-title">
             <BiReveal direction="left" className="home-offer-intro">
-              <h2 id="home-offer-title">O que você recebe?</h2>
+              <ScrollAssemble
+                as="h2"
+                id="home-offer-title"
+                text="O que você recebe?"
+                className=""
+              />
               <p>Um site com o seu nome, suas fotos e um link que você pode mandar para qualquer cliente. Ele abre no celular e no computador.</p>
               <ul className="home-offer-list">
                 <li><strong>Site pronto e publicado:</strong> com a hospedagem configurada, no ar para receber clientes.</li>
