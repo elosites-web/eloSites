@@ -71,6 +71,10 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
   const isReduced = Boolean(
     systemPrefersReduced || shouldReduceMedia() || getMotionTier() === 'none'
   );
+  // O slogan só é digitado letra por letra no tier 'full' (desktop capaz).
+  // Em 'lite' (celular e PC fraco) a frase aparece completa de imediato: o
+  // título precisa estar legível no primeiro paint, sem começar quase invisível.
+  const showInstant = isReduced || getMotionTier() !== 'full';
 
   const wordTextRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cursorRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -79,7 +83,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
     const lastWordIndex = WORDS.length - 1;
 
     // Se o usuário prefere movimento reduzido, exibe a frase completa imediatamente sem animação
-    if (isReduced) {
+    if (showInstant) {
       for (let i = 0; i < WORDS.length; i++) {
         const textEl = wordTextRefs.current[i];
         if (textEl) textEl.textContent = WORDS[i].text;
@@ -173,7 +177,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [isReduced, mode]);
+  }, [showInstant, mode]);
 
   return (
     <h1
@@ -183,7 +187,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
       <span className="sr-only">{FULL_SLOGAN}</span>
       <span aria-hidden="true" className="inline">
         {WORDS.map((wordObj, idx) => {
-          const isInitialCursor = isReduced ? idx === WORDS.length - 1 : idx === 0;
+          const isInitialCursor = showInstant ? idx === WORDS.length - 1 : idx === 0;
           return (
             <React.Fragment key={wordObj.text}>
               <span className="relative inline-block whitespace-nowrap align-baseline">
@@ -203,7 +207,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
                         : 'text-white'
                     }
                   >
-                    {isReduced ? wordObj.text : ''}
+                    {showInstant ? wordObj.text : ''}
                   </span>
                   <span
                     ref={(el) => {
@@ -211,7 +215,7 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
                     }}
                     style={{ display: isInitialCursor ? 'inline-block' : 'none' }}
                     className={`w-[3px] sm:w-[3.5px] lg:w-[4px] h-[0.76em] ml-0.5 sm:ml-1 align-baseline rounded-full bg-[#ffde59] ${
-                      isReduced
+                      showInstant
                         ? 'animate-pulse opacity-70'
                         : 'animate-typewriter-cursor opacity-100'
                     }`}

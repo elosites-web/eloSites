@@ -351,8 +351,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                   </div>
                 </Interactive3DCard>
               </BiReveal>
-            </div>
-
               {/* Regra 6: Manutenção Opcional */}
               <BiReveal
                 direction="tilt"
@@ -378,6 +376,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                   </div>
                 </Interactive3DCard>
               </BiReveal>
+
+            </div>
 
             {/* Bloco de Orçamento Personalizado sob Medida */}
             <BiReveal direction="up" delay={150} className="mt-8 w-full">

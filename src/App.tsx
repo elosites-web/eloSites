@@ -180,11 +180,14 @@ export default function App() {
   }, []);
 
   // Scroll suave com inércia (Lenis) — parte do modelo de motion: o scroll
-  // cinematográfico. Só nos tiers full/lite; em 'none' (reduced motion,
-  // saveData, aparelho fraco) o scroll nativo permanece. Ver MOTION.md.
+  // cinematográfico. SÓ no tier 'full' (desktop capaz com ponteiro fino).
+  // Em 'lite' (celular e PC fraco) o scroll nativo permanece: o Lenis com
+  // inércia + os efeitos de scroll pesam demais em hardware fraco e deixam a
+  // navegação lenta/travada. Em 'none' (reduced motion, saveData, aparelho
+  // fraco) também não há Lenis. Ver MOTION.md.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (shouldReduceMedia() || getMotionTier() === 'none') return;
+    if (shouldReduceMedia() || getMotionTier() !== 'full') return;
     let lenis: Lenis | null = null;
     let rafId = 0;
     try {

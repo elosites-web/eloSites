@@ -153,7 +153,10 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
 
     const lastLineIndex = HERO_CODE_LINES.length - 1;
 
-    if (isReduced) {
+    // Código completo de imediato quando o movimento é reduzido OU o tier não
+    // é 'full': em 'lite' (celular e PC fraco) não há digitação de código — são
+    // menos loops de animação no primeiro carregamento e o mockup já nasce legível.
+    if (isReduced || motionTier !== 'full') {
       for (let i = 0; i < HERO_CODE_LINES.length; i++) {
         const textEl = codeLineTextRefs.current[i];
         const ghostEl = codeLineGhostRefs.current[i];
@@ -252,7 +255,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
         window.cancelAnimationFrame(rafId);
       }
     };
-  }, [activeTab, isReduced]);
+  }, [activeTab, isReduced, motionTier]);
 
   // Referência do container do Hero institucional para animações controladas por scroll
   const heroInicioRef = useRef<HTMLElement>(null);

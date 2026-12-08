@@ -36,9 +36,13 @@ export const MOTION_CONFIG = {
   lenisLerp: 0.09,
   /** Inclinação 3D máxima (graus) do mockup do Hero ao rolar. */
   heroTiltMaxDeg: 4,
-  /** Faixa do scroll em que as palavras do ScrollAssemble se montam (fração da viewport). */
-  assembleStart: 0.88,
-  assembleEnd: 0.5,
+  /** Faixa do scroll em que as palavras do ScrollAssemble se montam (fração da viewport).
+      O fim usa a borda 'start': a montagem completa quando o TOPO do título chega a 45%
+      da viewport — ou seja, enquanto o título ainda está bem visível. Com 'end' o progresso
+      só completava quando o FIM do título atingia o meio da tela, o que em seções curtas
+      nunca acontecia e deixava a última palavra presa borrada. Ver ScrollAssemble.tsx. */
+  assembleStart: 0.9,
+  assembleEnd: 0.45,
   /** Mola do tilt 3D dos cards (Interactive3DCard): inclinação com o ponteiro. */
   cardTiltSpring: { stiffness: 170, damping: 20, mass: 0.4 },
   /** Inclinação máxima (graus) do tilt POR SCROLL no celular (Interactive3DCard):

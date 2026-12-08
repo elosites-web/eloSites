@@ -18,10 +18,12 @@ excesso, pisca-pisca ou exagero).
 
 | Efeito | Arquivo | Como funciona |
 |---|---|---|
-| Scroll suave com inércia | `src/App.tsx` (efeito Lenis) | `new Lenis({ lerp })` com RAF; só tiers full/lite |
-| Fundo de código (padrão `</>`, `{ }`, `=>`) + brilhos que mudam com o scroll | `src/components/CodeBackground.tsx` + CSS em `src/index.css` (`.code-bg-*`) | Camada fixa SVG + `useScroll`/`useSpring`; parallax do padrão e opacidade dos brilhos |
+| Scroll suave com inércia | `src/App.tsx` (efeito Lenis) | `new Lenis({ lerp })` com RAF; **só tier `full`** — revisão dez/2026: antes full/lite; em PC fraco e celular o scroll com inércia pesava e travava a navegação, então o `lite` voltou ao scroll nativo |
+| Fundo de código (padrão `</>`, `{ }`, `=>`) + brilhos que mudam com o scroll | `src/components/CodeBackground.tsx` + CSS em `src/index.css` (`.code-bg-*`) | Camada fixa SVG + `useScroll`/`useSpring`; parallax do padrão e opacidade dos brilhos. **Revisão dez/2026:** no tier `lite` o fundo é estático (`CodeBackgroundStatic`, sem listener de scroll nem mola) — mesmo visual, zero trabalho por frame |
 | Entradas variadas dos cards (cada um de um jeito) | `src/components/BiReveal.tsx` (`direction`: left/right/up/down/**tilt**/**scale**) | CSS transitions + IntersectionObserver; inverte ao rolar para cima |
-| Frase que se monta ao rolar | `src/components/ScrollAssemble.tsx` | Palavras surgem em cascata (opacidade + subida + desfoque) ligadas ao progresso do scroll |
+| Frase que se monta ao rolar | `src/components/ScrollAssemble.tsx` | Palavras surgem em cascata (opacidade + subida + desfoque) ligadas ao progresso do scroll. **Revisão dez/2026:** o offset era `['start 0.88', 'end 0.5']` e o progresso só chegava a 1 quando o FIM do título atingia o meio da tela — em seções curtas isso nunca acontecia e a última palavra ficava presa borrada. Agora `['start 0.9', 'start 0.45']`: completa quando o TOPO do título chega a 45% da viewport, com o título bem visível |
+| Slogan do Hero digitado letra por letra | `src/components/TypewriterSlogan.tsx` | Digita "Um site que traz clientes para o seu WhatsApp." em ~1,5s. **Revisão dez/2026:** só no tier `full` — em `lite` (celular e PC fraco) a frase aparece completa de imediato, legível no primeiro paint, sem começar quase invisível |
+| Código digitado no mockup do Hero | `src/components/Hero.tsx` (`HERO_CODE_LINES`) | Digita as linhas de código do mockup. **Revisão dez/2026:** só no tier `full` — em `lite` as linhas já nascem completas, sem loops de animação no primeiro carregamento |
 | Tilt 3D real dos cards (ponteiro) | `src/components/Interactive3DCard.tsx` (`maxTilt`) | Card inclina de verdade (rotateX/rotateY com mola) seguindo o mouse; só tier `full`. Mockup do Hero ±5°, cards ±1–1,2° |
 | Tilt 3D por scroll (celular) | `src/components/Interactive3DCard.tsx` (scroll-linked) | **Revisão dez/2026:** no toque não há mouse, então o card inclina conforme atravessa a viewport (entra inclinado, reto no centro, inclina ao sair); só tier `lite`, teto `scrollTiltMaxDeg` (2°) |
 | Atração magnética dos botões | `src/components/MagneticButton.tsx` (`strength`, px) | Botão puxado levemente em direção ao cursor (mola) e volta ao soltar; só tier `full`. Hero "Ver projetos reais" (5px), CTAs de Serviços (3px) |
@@ -34,6 +36,19 @@ excesso, pisca-pisca ou exagero).
 | Tilt 3D do mockup do Hero | `src/components/Hero.tsx` (`mockupTiltX`) | `rotateX` ligado ao `smoothProgress` do Hero; no lite (celular) inclina 2,5° — **revisão dez/2026:** antes era zero no celular. Parallax do fundo radial também ganhou versão reduzida no lite (12px) |
 | Cilindro 3D de depoimentos | `src/components/TestimonialsSection.tsx` | Rotação 3D com `preserve-3d` (já existia; base suavizada) |
 | Borda animada orbitando o botão | `src/index.css` (`.btn-orbit`, `@keyframes border-orbit`) | Conic-gradient (já existia) |
+
+## Revisão dez/2026 — alívio de peso (4 problemas confirmados por inspeção visual)
+
+O site carregava rápido em rede boa, mas parecia pesado no PC antigo do Everton (GPU de 2007, sem aceleração) por causa das animações simultâneas no primeiro carregamento. O que mudou:
+
+- **Lenis só no tier `full`:** o scroll com inércia pesava em PC fraco e celular — o `lite` voltou ao scroll nativo (`src/App.tsx`).
+- **Slogan do Hero e código do mockup só digitam no `full`:** em `lite` ambos já nascem completos e legíveis no primeiro paint (`TypewriterSlogan.tsx`, `Hero.tsx`).
+- **Fundo de código estático no `lite`:** sem listener de scroll nem mola (`CodeBackgroundStatic` em `CodeBackground.tsx`).
+- **ScrollAssemble com offset corrigido:** a montagem agora completa com o título bem visível (`['start 0.9', 'start 0.45']`) — antes a última palavra ficava presa borrada.
+- **Seção "O que você recebe?" remontada:** lista agora flui como parágrafo único (rótulo + descrição na mesma linha de base, `.home-offer-list li` em `block` com `✓` absoluto), colunas alinhadas no topo (`align-items: start`) e padding vertical reduzido (`clamp(2rem, 4vw, 3.25rem)`).
+- **FOUC:** `index.html` ganhou `<meta name="color-scheme" content="dark">` e CSS crítico inline (fundo escuro + regras do `.static-page`) para o fallback estático nascer estilizado mesmo antes do CSS principal (~176 KB) baixar. O `<link rel="stylesheet">` do Vite já era bloqueante; o problema era o tempo até o CSS chegar em rede lenta.
+
+Nada disso muda a identidade (imersão, não circo): no desktop capaz todos os efeitos continuam iguais.
 
 ## Como ajustar a intensidade
 

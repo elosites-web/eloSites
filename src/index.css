@@ -2531,9 +2531,9 @@ html {
 .price-notice a { margin-left: .3rem; text-decoration: underline; text-underline-offset: .15em; }
 
 .home-offer {
-  max-width: 77rem; margin-inline: auto; padding: clamp(3rem, 6vw, 5.5rem) max(1rem, 3vw);
+  max-width: 77rem; margin-inline: auto; padding: clamp(2rem, 4vw, 3.25rem) max(1rem, 3vw);
   display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: center; gap: clamp(1.75rem, 5vw, 4rem); color: #edf2f9;
+  align-items: start; gap: clamp(1.75rem, 5vw, 4rem); color: #edf2f9;
 }
 .home-offer h2, .home-offer h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; }
 .home-offer h2 { font-size: clamp(2rem, 4vw, 3rem); }
@@ -2543,8 +2543,8 @@ html {
 .home-offer a:hover { text-decoration: underline; }
 .home-offer-example { padding: clamp(1.3rem, 3vw, 2.2rem); background: #10182c; border: 1px solid #303d59; border-radius: 1.35rem; }
 .home-offer-list { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .65rem; }
-.home-offer-list li { display: flex; gap: .6rem; align-items: flex-start; color: #dbe4f3; font-size: .95rem; line-height: 1.55; }
-.home-offer-list li::before { content: "✓"; color: #34d399; font-weight: 700; flex: none; line-height: 1.55; }
+.home-offer-list li { position: relative; display: block; padding-left: 1.5rem; color: #dbe4f3; font-size: .95rem; line-height: 1.55; }
+.home-offer-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #34d399; font-weight: 700; line-height: 1.55; }
 .home-offer-list li strong { color: #ffffff; font-weight: 650; }
 .home-offer-note { margin-top: 1rem; font-size: .85rem; color: #8fa1bd; }
 @media (max-width: 720px) { .home-offer { grid-template-columns: 1fr; } }

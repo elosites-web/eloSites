@@ -70,9 +70,14 @@ export const ScrollAssemble: React.FC<ScrollAssembleProps> = ({
     getMotionTier() !== 'none' && !systemPrefersReduced
   ).current;
 
+  // A montagem precisa COMPLETAR enquanto o título está em tela: o fim da
+  // faixa usa a borda 'start' (topo do título a 45% da viewport), não 'end'.
+  // Com 'end 0.5' o progresso só chegava a 1 quando o fim do título atingia
+  // o meio da tela — em seções curtas isso nunca acontecia e a última palavra
+  // ficava presa borrada/fantasma. Ver MOTION_CONFIG.assembleStart/End.
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start 0.88', 'end 0.5'],
+    offset: ['start 0.9', 'start 0.45'],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
 

@@ -3,6 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- color-scheme escuro: mesmo sem o CSS carregado, o navegador usa
+         fundo escuro e texto claro (nunca o flash branco de página sem estilo). -->
+    <meta name="color-scheme" content="dark" />
+
+    <!-- CSS crítico inline: o fallback estático (.static-page, injetado no build
+         para SEO) precisa nascer estilizado mesmo antes do CSS principal
+         (~176 KB) terminar de baixar, senão a página aparece sem formatação
+         por uma fração de segundo. São as mesmas regras de .static-page do
+         index.css, repetidas aqui de propósito. -->
+    <style>
+      html{background:#050814;color-scheme:dark}
+      body{background:#050814;color:#f1f5f9;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0}
+      .static-page{max-width:64rem;margin:auto;padding:clamp(1.25rem,5vw,4rem);line-height:1.65}
+      .static-page nav,.static-page footer{display:flex;flex-wrap:wrap;gap:1.25rem}
+      .static-page main{margin-block:3rem}
+      .static-page h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:0}
+      .static-page h2{margin-top:1.5rem;font-size:1.4rem}
+      .static-page p{margin-block:1rem}
+      .static-page a{color:#acbfff;text-decoration:underline}
+      .static-page img{max-width:100%;height:auto}
+    </style>
     
     <!-- page-meta -->
     <!-- Checklist SEO Item 2 & Robots -->
