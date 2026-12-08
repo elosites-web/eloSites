@@ -50,7 +50,7 @@ export const DigitalCardSection: React.FC = () => {
                 Fundador da ēloSites
               </p>
               <p className="mt-2 text-sm text-slate-300 font-medium leading-relaxed max-w-xs mx-auto">
-                Presença digital estratégica para pequenos negócios e profissionais liberais.
+                Sites para pequenos negócios e profissionais liberais.
               </p>
             </div>
 

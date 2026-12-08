@@ -50,7 +50,7 @@ const faqs: FaqItem[] = [
   {
     id: 'faq-9',
     question: 'O que posso vender com uma página? O cliente paga pelo site?',
-    answer: 'Você pode mostrar um produto ou serviço, informar tamanhos e preços e receber pedidos pelo WhatsApp. A ēloSites cria a parte que a pessoa vê e usa (front-end). O pagamento, o estoque e os pedidos combinados na conversa ficam com o seu negócio.',
+    answer: 'Você pode mostrar um produto ou serviço, informar tamanhos e preços e receber pedidos pelo WhatsApp. A ēloSites cria a parte que a pessoa vê e usa. O pagamento, o estoque e os pedidos combinados na conversa ficam com o seu negócio.',
   },
   {
     id: 'faq-10',

@@ -26,27 +26,27 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = () => {
     isWhatsApp?: boolean;
   }[] = [
     {
-      title: 'Navegação leve e carregamento ágil',
+      title: 'Abre rápido no celular e no computador',
       description:
-        'Desenvolvimento leve e pensado para abrir com agilidade no celular e no computador, sem modelos pesados que dificultam a leitura do visitante.',
+        'Site leve, que abre rápido. O cliente não espera — e não desiste no meio do caminho.',
       icon: Zap,
     },
     {
       title: 'Trabalho direto com o fundador',
       description:
-        'Você conversa diretamente com quem desenha e programa o site. Sem intermediários, sem ruído na comunicação e com atendimento transparente.',
+        'Você fala direto com quem faz o seu site. Sem intermediário, sem enrolação e sem erro de comunicação.',
       icon: User,
     },
     {
-      title: 'Infraestrutura entregue sob seu controle',
+      title: 'O site é seu, de verdade',
       description:
-        'Cuidamos da publicação e das configurações técnicas do projeto. Quando o domínio faz parte do orçamento, registramos em seu CPF ou CNPJ e configuramos os DNS. Na entrega, você recebe os arquivos, o repositório e os acessos da estrutura.',
+        'Cuidamos da publicação e de toda a parte técnica. Quando o domínio faz parte do orçamento, registramos no seu CPF ou CNPJ e ligamos o endereço ao site. Na entrega, você recebe os arquivos, o código e todos os acessos — nada fica preso com a gente.',
       icon: Server,
     },
     {
-      title: 'Estrutura focada em gerar contatos',
+      title: 'Feito para gerar contato',
       description:
-        'Cada parte do site tem um objetivo prático: apresentar seus serviços com clareza e transformar visitantes em conversas reais no WhatsApp.',
+        'Cada parte do site tem um objetivo: mostrar o que você vende com clareza e transformar visita em conversa no WhatsApp.',
       icon: TrendingUp,
     },
     {
@@ -58,7 +58,7 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = () => {
     {
       title: 'WhatsApp em primeiro lugar',
       description:
-        'O site é pensado para facilitar o contato: botões bem posicionados e mensagens pré-formatadas para o cliente iniciar a conversa em um clique.',
+        'O site é feito para facilitar o contato: botão do WhatsApp bem visível e mensagem já pronta para o cliente chamar em um clique.',
       icon: WhatsAppIcon,
       isWhatsApp: true,
     },

@@ -15,23 +15,23 @@ export const ProcessSection: React.FC = () => {
     },
     {
       number: '02',
-      title: 'Conteúdos e identidade',
+      title: 'Textos, fotos e marca',
       description:
         'Reunimos seus textos, fotos e logotipo. Organizamos tudo com clareza para o visitante entender sua empresa sem esforço.',
       icon: Layers,
     },
     {
       number: '03',
-      title: 'Desenvolvimento e revisão',
+      title: 'Fazemos o site e revisamos',
       description:
-        'Programamos o site com apoio de inteligência artificial para ganhar agilidade, com revisão humana cuidadosa em cada detalhe.',
+        'Montamos o seu site com ajuda de inteligência artificial para ficar pronto mais rápido, e revisamos cada detalhe com cuidado.',
       icon: Code2,
     },
     {
       number: '04',
       title: 'Site no ar e publicado',
       description:
-        'Colocamos o site no ar e entregamos os arquivos, o histórico do código e os acessos. Se o endereço do site estiver no orçamento, registramos em seu CPF ou CNPJ e fazemos a ligação com a hospedagem (DNS).',
+        'Colocamos o site no ar e entregamos os arquivos, o histórico do código e os acessos. Se o endereço do site estiver no orçamento, registramos em seu CPF ou CNPJ e ligamos o endereço ao site.',
       icon: Globe2,
     },
   ];

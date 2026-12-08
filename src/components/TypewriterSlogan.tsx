@@ -19,13 +19,15 @@ interface TypingStep {
 }
 
 const WORDS: WordMeta[] = [
-  { text: 'Tecnologia', isHighlight: false },
+  { text: 'Um', isHighlight: false },
+  { text: 'site', isHighlight: false },
   { text: 'que', isHighlight: false },
-  { text: 'transforma', isHighlight: false },
-  { text: 'ideias', isHighlight: true },
-  { text: 'em', isHighlight: true },
-  { text: 'sites', isHighlight: true },
-  { text: 'profissionais.', isHighlight: true },
+  { text: 'traz', isHighlight: true },
+  { text: 'clientes', isHighlight: true },
+  { text: 'para', isHighlight: false },
+  { text: 'o', isHighlight: false },
+  { text: 'seu', isHighlight: false },
+  { text: 'WhatsApp.', isHighlight: true },
 ];
 
 const FULL_SLOGAN = WORDS.map((w) => w.text).join(' ');

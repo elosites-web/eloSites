@@ -930,6 +930,15 @@ export default function App() {
             <div className="home-offer-intro">
               <h2 id="home-offer-title">O que você recebe?</h2>
               <p>Um site com o seu nome, suas fotos e um link que você pode mandar para qualquer cliente. Ele abre no celular e no computador.</p>
+              <ul className="home-offer-list">
+                <li><strong>Site pronto e publicado:</strong> com a hospedagem configurada, no ar para receber clientes.</li>
+                <li><strong>Domínio no seu CPF ou CNPJ:</strong> registrado e com o DNS configurado, quando faz parte do orçamento.</li>
+                <li><strong>Arquivos do site e o repositório:</strong> com todo o histórico do código.</li>
+                <li><strong>Todos os acessos da infraestrutura:</strong> hospedagem, domínio e painel.</li>
+                <li><strong>Manual de instruções básicas:</strong> para publicar e cuidar do site no dia a dia.</li>
+                <li><strong>Textos organizados para o Google:</strong> para as pessoas e o Google entenderem o que você vende.</li>
+              </ul>
+              <p className="home-offer-note">Tudo isso já vem na entrega, com ou sem manutenção.</p>
               <a href="/portfolio/">Ver sites que já entregamos →</a>
             </div>
             <div className="home-offer-example">

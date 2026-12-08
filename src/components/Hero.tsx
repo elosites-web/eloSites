@@ -352,7 +352,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   tabIndex={0}
                   aria-expanded={isPillarsExpanded}
                   aria-controls="hero-pillars-explanation"
-                  aria-label="Design sob medida Identidade própria Carregamento rápido Sem lentidão Estrutura Preparada para o Google Layout responsivo Para diferentes telas — Pilares do seu site: clique para ler a explicação simples"
+                  aria-label="Com a sua cara Do jeito do seu negócio Abre rápido Sem lentidão Aparece no Google Preparado para as buscas Em qualquer tela Celular e computador — Pilares do seu site: clique para ler a explicação simples"
                   className="hero-pillars-grid animate-in fade-in zoom-in-95 duration-500 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pt-2 w-full max-w-xl items-stretch cursor-pointer select-none"
                 >
                   {/* Pilar 1 */}
@@ -362,10 +362,10 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
                       <span className="hero-pillar-title text-[11.5px] sm:text-xs font-semibold text-white text-center leading-tight text-balance w-full">
-                        Design sob medida
+                        Com a sua cara
                       </span>
                       <span className="hero-pillar-subtitle text-[10.5px] sm:text-[11px] text-slate-300 font-medium text-center leading-snug text-balance w-full">
-                        Identidade própria
+                        Do jeito do seu negócio
                       </span>
                     </div>
                   </div>
@@ -377,7 +377,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
                       <span className="hero-pillar-title text-[11.5px] sm:text-xs font-semibold text-white text-center leading-tight text-balance w-full">
-                        Carregamento rápido
+                        Abre rápido
                       </span>
                       <span className="hero-pillar-subtitle text-[10.5px] sm:text-[11px] text-slate-300 font-medium text-center leading-snug text-balance w-full">
                         Sem lentidão
@@ -392,10 +392,10 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
                       <span className="hero-pillar-title text-[11.5px] sm:text-xs font-semibold text-white text-center leading-tight text-balance w-full">
-                        Estrutura
+                        Aparece no Google
                       </span>
                       <span className="hero-pillar-subtitle text-[10.5px] sm:text-[11px] text-slate-300 font-medium text-center leading-snug text-balance w-full">
-                        Preparada para o Google
+                        Preparado para as buscas
                       </span>
                     </div>
                   </div>
@@ -407,10 +407,10 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full gap-0.5">
                       <span className="hero-pillar-title text-[11.5px] sm:text-xs font-semibold text-white text-center leading-tight text-balance w-full">
-                        Layout responsivo
+                        Em qualquer tela
                       </span>
                       <span className="hero-pillar-subtitle text-[10.5px] sm:text-[11px] text-slate-300 font-medium text-center leading-snug text-balance w-full">
-                        Para diferentes telas
+                        Celular e computador
                       </span>
                     </div>
                   </div>
@@ -446,7 +446,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     href={heroWhatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="cta-commercial w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2.5 group text-sm sm:text-base"
+                    className="cta-commercial btn-orbit w-full sm:w-auto px-7 py-3.5 rounded-xl font-semibold inline-flex items-center justify-center gap-2.5 group text-sm sm:text-base"
                   >
                     <span>Solicitar orçamento</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

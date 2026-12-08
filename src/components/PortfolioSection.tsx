@@ -368,7 +368,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance leading-tight"
             />
             <p className="text-base sm:text-lg text-slate-300/95 leading-relaxed">
-              Veja na prática como nossos sites se adaptam ao celular e ao computador. Cada projeto é estruturado para facilitar a leitura das suas informações, transmitir credibilidade e direcionar o visitante para o contato pelo WhatsApp.
+              Veja como os sites ficam no celular e no computador. Cada projeto mostra o que o negócio vende, passa confiança e leva o visitante direto para o WhatsApp.
             </p>
 
             {/* Filtros de Categoria */}

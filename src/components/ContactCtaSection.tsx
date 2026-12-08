@@ -51,7 +51,7 @@ export const ContactCtaSection: React.FC<ContactCtaSectionProps> = ({ onNavigate
                   href={mainWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center text-center gap-3 px-6 sm:px-8 py-4 rounded-xl text-base sm:text-lg font-bold text-white bg-emerald-700 hover:bg-emerald-800 border border-emerald-400/30 group transition-all"
+                  className="btn-orbit w-full sm:w-auto inline-flex items-center justify-center text-center gap-3 px-6 sm:px-8 py-4 rounded-xl text-base sm:text-lg font-bold text-white bg-emerald-700 hover:bg-emerald-800 border border-emerald-400/30 group transition-all"
                 >
                   <WhatsAppIcon className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
                   <span className="text-center">Falar no WhatsApp</span>

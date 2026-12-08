@@ -912,6 +912,51 @@ a[id*="whatsapp"] {
   }
 }
 
+/* Borda animada circulante (órbita) para CTAs principais — mesmo efeito do botão do header do Hub Guinchos.
+   Um "cometa" dourado/branco gira ao redor do botão; a cor do botão não muda e o clique não é interceptado. */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.btn-orbit {
+  position: relative;
+}
+.btn-orbit::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    rgba(255, 222, 89, 0.45) 0deg,
+    rgba(255, 222, 89, 0.45) 205deg,
+    #fff3bf 245deg,
+    #ffffff 275deg,
+    #fff3bf 305deg,
+    rgba(255, 222, 89, 0.45) 345deg,
+    rgba(255, 222, 89, 0.45) 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 5px rgba(255, 205, 80, 0.85));
+  animation: border-orbit 3s linear infinite;
+  pointer-events: none;
+}
+@keyframes border-orbit {
+  to {
+    --angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-orbit::before {
+    animation: none;
+  }
+}
+
 .commercial-kicker {
   color: var(--cor-destaque-comercial);
   background-color: #10182c;
@@ -2412,6 +2457,11 @@ html {
 .home-offer a { display: inline-flex; align-items: center; min-height: 44px; color: #acbfff; font-weight: 650; }
 .home-offer a:hover { text-decoration: underline; }
 .home-offer-example { padding: clamp(1.3rem, 3vw, 2.2rem); background: #10182c; border: 1px solid #303d59; border-radius: 1.35rem; }
+.home-offer-list { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .65rem; }
+.home-offer-list li { display: flex; gap: .6rem; align-items: flex-start; color: #dbe4f3; font-size: .95rem; line-height: 1.55; }
+.home-offer-list li::before { content: "✓"; color: #34d399; font-weight: 700; flex: none; line-height: 1.55; }
+.home-offer-list li strong { color: #ffffff; font-weight: 650; }
+.home-offer-note { margin-top: 1rem; font-size: .85rem; color: #8fa1bd; }
 @media (max-width: 720px) { .home-offer { grid-template-columns: 1fr; } }
 
 .static-page {

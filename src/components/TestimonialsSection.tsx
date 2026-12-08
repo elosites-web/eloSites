@@ -753,7 +753,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           />
 
           <p className="text-xs sm:text-sm md:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Relatos de quem confiou na ēloSites para construir sua presença digital com código profissional, carregamento ágil e foco em contato pelo WhatsApp.
+            Relatos de quem confiou na ēloSites para colocar o site no ar e receber pedidos pelo WhatsApp.
           </p>
 
           {/* Destaque de métricas de confiabilidade */}
@@ -1239,7 +1239,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               href={whatsappUrl(SITE_CONFIG.portfolioWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-primary inline-flex items-center justify-center text-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] cursor-pointer"
+              className="cta-primary btn-orbit inline-flex items-center justify-center text-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-[color,background-color,border-color,box-shadow,opacity,transform,translate,scale,rotate,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,--tw-gradient-stops] cursor-pointer"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#10152a]" />
               <span className="text-center">Conversar no WhatsApp</span>

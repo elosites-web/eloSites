@@ -431,7 +431,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
         <div className="mt-12 sm:mt-16 max-w-3xl mx-auto rounded-[1.5rem] border border-[#303d59] bg-[#10182c]/50 p-5 sm:p-6 space-y-2 text-xs sm:text-sm text-slate-400 leading-relaxed text-center">
           <p>
             <ShieldCheck className="w-4 h-4 text-[#ffde59] inline-block mr-1.5" />
-            A entrega inclui a publicação do site no serviço de hospedagem definido para o projeto. Quando o domínio faz parte do orçamento, realizamos o registro em seu CPF ou CNPJ, configuramos os servidores DNS e, ao final, entregamos os arquivos, o repositório e os acessos da infraestrutura para você.
+            A entrega inclui publicar o site na hospedagem combinada para o projeto. Quando o domínio faz parte do orçamento, registramos no seu CPF ou CNPJ e ligamos o endereço ao site. No final, você recebe os arquivos, o código e todos os acessos.
           </p>
         </div>
       </div>

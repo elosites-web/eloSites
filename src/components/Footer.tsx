@@ -104,10 +104,10 @@ export const Footer: React.FC<FooterProps> = ({
                 href={footerWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-w-0 inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] border border-emerald-300/60 text-slate-950 active:scale-[0.97] transition-transform duration-150 text-[11px] sm:text-xs font-bold tracking-wide cursor-pointer"
+                className="flex-1 min-w-0 inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 border border-emerald-300 text-white active:scale-[0.97] transition-transform duration-150 text-[11px] sm:text-xs font-bold tracking-wide cursor-pointer"
               >
-                <WhatsAppIcon className="w-4 h-4 text-slate-950 shrink-0" />
-                <span className="text-slate-950 text-center truncate sm:whitespace-normal">Falar no WhatsApp</span>
+                <WhatsAppIcon className="w-4 h-4 text-white shrink-0" />
+                <span className="text-white text-center truncate sm:whitespace-normal">Falar no WhatsApp</span>
               </a>
 
               {SITE_CONFIG.email && (
