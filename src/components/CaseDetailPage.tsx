@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { PortfolioProjectData } from '../portfolioData';
+import { LazyPortfolioVideo } from './LazyPortfolioVideo';
 import { whatsappUrl } from '../types';
 import { getPortfolioImageSource } from '../portfolioResponsiveImages';
 import { BiReveal } from './BiReveal';
@@ -82,8 +83,8 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
             <span className="font-semibold text-white truncate max-w-[200px] sm:max-w-xs">
               {project.title}
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-emerald-300 font-semibold bg-emerald-950/70 border border-emerald-400/40 px-2.5 py-0.5 rounded-full ml-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className={`hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full ml-1 ${project.status === 'Publicado & Ativo' ? 'text-emerald-300 bg-emerald-950/70 border border-emerald-400/40' : 'text-amber-300 bg-amber-950/70 border border-amber-400/40'}`} >
+              <span className={`w-1.5 h-1.5 rounded-full ${project.status === 'Publicado & Ativo' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
               {project.status}
             </span>
           </div>
@@ -137,10 +138,10 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
               href={whatsappUrl(projectWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 border border-emerald-300 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 border border-emerald-300/50 transition-all cursor-pointer"
             >
-              <WhatsAppIcon className="w-4 h-4 text-slate-950" />
-              <span className="font-extrabold text-slate-950">Quero um Site Parecido</span>
+              <WhatsAppIcon className="w-4 h-4 text-white" />
+              <span className="font-bold text-white">Quero um Site Parecido</span>
             </a>
           </div>
         </header>
@@ -195,6 +196,17 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
 
                 <div className="aspect-[16/10] overflow-hidden bg-[#090e20] relative">
                   {(() => {
+                    // Vídeo de scroll quando o case tem desktopVideo; imagem caso contrário.
+                    if (project.desktopVideo) {
+                      return (
+                        <LazyPortfolioVideo
+                          src={project.desktopVideo}
+                          poster={project.videoPoster || project.desktopImage}
+                          alt={`Vídeo de demonstração Desktop de ${project.title}`}
+                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                      );
+                    }
                     const srcInfo = getPortfolioImageSource(project.desktopImage);
                     if (srcInfo) {
                       return (
@@ -255,6 +267,17 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
                 <div className="w-12 h-1 bg-[#303d59] mx-auto rounded-full mb-1.5" />
                 <div className="rounded-[16px] overflow-hidden aspect-[9/16] bg-black border border-[#303d59] relative">
                   {(() => {
+                    // Vídeo de scroll quando o case tem mobileVideo; imagem caso contrário.
+                    if (project.mobileVideo) {
+                      return (
+                        <LazyPortfolioVideo
+                          src={project.mobileVideo}
+                          poster={project.mobileImage}
+                          alt={`Vídeo de demonstração Mobile de ${project.title}`}
+                          className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      );
+                    }
                     const srcInfo = getPortfolioImageSource(project.mobileImage);
                     if (srcInfo) {
                       return (
@@ -408,10 +431,10 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
               href={whatsappUrl(projectWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 border border-emerald-300 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-emerald-700 hover:bg-emerald-800 border border-emerald-300/50 transition-all cursor-pointer"
             >
-              <WhatsAppIcon className="w-4 h-4 text-slate-950" />
-              <span className="font-extrabold text-slate-950">Solicitar Orçamento</span>
+              <WhatsAppIcon className="w-4 h-4 text-white" />
+              <span className="font-bold text-white">Solicitar Orçamento</span>
             </a>
           </div>
         </div>

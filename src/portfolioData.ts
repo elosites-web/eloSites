@@ -14,6 +14,17 @@ export interface PortfolioProjectData {
   features: string[];
   resultsNote: string;
   highlightNote?: string;
+  /**
+   * Vídeo de scroll do site (mp4 H.264 em public/videos/). Opcional:
+   * cases sem vídeo continuam usando desktopImage/mobileImage.
+   * Os arquivos são carregados com lazy-load (ver LazyPortfolioVideo) e
+   * nunca bloqueiam o carregamento da página.
+   */
+  desktopVideo?: string;
+  mobileVideo?: string;
+  tabletVideo?: string;
+  /** Poster do vídeo (jpg em public/videos/): capa do vídeo e fallback da imagem do case. */
+  videoPoster?: string;
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
@@ -32,6 +43,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
     href: 'https://jvsalvaiapersonal.netlify.app',
     desktopImage: '/portifolio-jvsalvaia-desktop.webp',
     mobileImage: '/portifolio-jvsalvaia-mobile.webp',
+    desktopVideo: '/videos/jv-salvaia-desktop.mp4',
+    mobileVideo: '/videos/jv-salvaia-mobile.mp4',
+    tabletVideo: '/videos/jv-salvaia-tablet.mp4',
+    videoPoster: '/videos/jv-salvaia-desktop-poster.jpg',
     features: [
       'Botões de WhatsApp com mensagem pronta para cada plano de treino',
       'Site com layout responsivo para celular e computador',
@@ -55,6 +70,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
     href: 'https://www.toledoseg.com.br',
     desktopImage: '/portifolio-toledoseguranca-desktop.webp',
     mobileImage: '/portifolio-toledoseguranca-mobile.webp',
+    desktopVideo: '/videos/toledo-seguranca-desktop.mp4',
+    mobileVideo: '/videos/toledo-seguranca-mobile.mp4',
+    tabletVideo: '/videos/toledo-seguranca-tablet.mp4',
+    videoPoster: '/videos/toledo-seguranca-desktop-poster.jpg',
     features: [
       'Apresentação completa da empresa e dos serviços para transmitir seriedade e confiança',
       'Seções organizadas para condomínios, eventos particulares e empresas',
@@ -78,6 +97,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
     href: 'https://www.garagemmailasque.com.br',
     desktopImage: '/garagem-mailasque-desktop.webp',
     mobileImage: '/garagem-mailasque-mobile.jpg',
+    desktopVideo: '/videos/garagem-mailasque-desktop.mp4',
+    mobileVideo: '/videos/garagem-mailasque-mobile.mp4',
+    tabletVideo: '/videos/garagem-mailasque-tablet.mp4',
+    videoPoster: '/videos/garagem-mailasque-desktop-poster.jpg',
     features: [
       'Mensagem pronta no WhatsApp para agilizar o orçamento e envio de fotos do veículo',
       'Apresentação clara dos serviços automotivos de funilaria, pintura e polimento',
@@ -101,6 +124,10 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
     href: 'https://jogodefimdeano.netlify.app',
     desktopImage: '/portifolio-jogodefimdeano-desktop.webp',
     mobileImage: '/portifolio-jogodefimdeano-mobile.webp',
+    desktopVideo: '/videos/duelo-fim-de-ano-desktop.mp4',
+    mobileVideo: '/videos/duelo-fim-de-ano-mobile.mp4',
+    tabletVideo: '/videos/duelo-fim-de-ano-tablet.mp4',
+    videoPoster: '/videos/duelo-fim-de-ano-desktop-poster.jpg',
     features: [
       'Campo tático visual com a escalação completa dos dois times',
       'Votação dos melhores jogadores funcionando direto no navegador, sem precisar de cadastro',
@@ -108,6 +135,62 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
     ],
     resultsNote: 'Engajamento dos torcedores e participantes com uma experiência dinâmica, moderna e sem necessidade de login.',
     highlightNote: 'Estruturado para envolver a comunidade esportiva com carregamento ágil no celular.',
+  },
+  {
+    id: 'historias-da-fe',
+    badge: 'Site Institucional para Canal no YouTube',
+    status: 'Publicado & Ativo',
+    title: 'As Histórias da Fé',
+    category: 'institutional',
+    challenge:
+      'Canal no YouTube que conta histórias da Bíblia em vídeo, com fé e simplicidade, para toda a família — uma história nova toda semana. Precisava de um site para reunir os episódios, as histórias escritas do blog e a doação voluntária via Pix em um só lugar.',
+    solution:
+      'Criamos um site institucional com os episódios em vídeo — Davi e Golias já no ar no YouTube e Daniel na cova dos leões como próxima história —, o blog "Histórias Escritas" para ler cada história no próprio ritmo, página de doação via Pix e cadastro de e-mail para avisar quando sair uma história nova.',
+    tags: ['Histórias da Bíblia em Vídeo', 'Blog', 'Doação via Pix', 'YouTube'],
+    urlLabel: 'ashistoriasdafe.com.br',
+    href: 'https://ashistoriasdafe.com.br',
+    desktopImage: '/videos/historias-da-fe-desktop-poster.jpg',
+    mobileImage: '/videos/historias-da-fe-mobile-poster.jpg',
+    desktopVideo: '/videos/historias-da-fe-desktop.mp4',
+    mobileVideo: '/videos/historias-da-fe-mobile.mp4',
+    tabletVideo: '/videos/historias-da-fe-tablet.mp4',
+    videoPoster: '/videos/historias-da-fe-desktop-poster.jpg',
+    features: [
+      'Episódios em vídeo com referência bíblica explícita em cada história',
+      'Blog "Histórias Escritas" para ler a história no próprio ritmo',
+      'Doação voluntária via Pix para manter a produção das histórias',
+      'Cadastro de e-mail para avisar quando sair uma história nova',
+    ],
+    resultsNote: 'Um só lugar para assistir aos vídeos no YouTube, ler as histórias escritas e apoiar o canal com doações voluntárias.',
+    highlightNote: 'Site pensado para a família assistir junta: linguagem simples, fé e referência bíblica em cada história.',
+  },
+  {
+    id: 'jl-jardinagem',
+    badge: 'Site Institucional para Jardinagem e Paisagismo',
+    status: 'Em breve — site em produção',
+    title: 'JL Jardinagem e Paisagismo',
+    category: 'institutional',
+    challenge:
+      'Empresa de jardinagem e paisagismo em Jundiaí e região. Precisava de um site profissional para apresentar os serviços de jardinagem, paisagismo, podas e plantio e manutenção de jardins, e receber pedidos de orçamento direto no WhatsApp.',
+    solution:
+      'Site institucional em produção para a empresa de Julio Cesar Marques da Silva (CNPJ 20.192.088/0001-06), com apresentação dos serviços, área de atuação em Jundiaí e região e contato direto pelo WhatsApp (11) 95106-2408, além do Instagram @juliojardinagemepaisagismo com fotos dos trabalhos realizados.',
+    tags: ['Jardinagem', 'Paisagismo', 'Podas e Plantio', 'Manutenção de Jardins'],
+    urlLabel: 'instagram.com/juliojardinagemepaisagismo',
+    href: 'https://www.instagram.com/juliojardinagemepaisagismo',
+    desktopImage: '/videos/jl-jardinagem-desktop-poster.jpg',
+    mobileImage: '/videos/jl-jardinagem-mobile-poster.jpg',
+    desktopVideo: '/videos/jl-jardinagem-desktop.mp4',
+    mobileVideo: '/videos/jl-jardinagem-mobile.mp4',
+    tabletVideo: '/videos/jl-jardinagem-tablet.mp4',
+    videoPoster: '/videos/jl-jardinagem-desktop-poster.jpg',
+    features: [
+      'Apresentação dos serviços de jardinagem, paisagismo e manutenção de jardins',
+      'Atendimento em Jundiaí e região',
+      'Contato direto no WhatsApp para pedir orçamento',
+      'Link para o Instagram com fotos dos trabalhos realizados',
+    ],
+    resultsNote: 'Site em produção: esta página será atualizada com o endereço do site e o vídeo de demonstração assim que o domínio for registrado e o site publicado.',
+    highlightNote: 'Site em produção — o endereço oficial e a demonstração em vídeo entram aqui assim que o site for publicado.',
   },
 ];
 

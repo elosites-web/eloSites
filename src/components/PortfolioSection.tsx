@@ -14,6 +14,7 @@ import {
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SITE_CONFIG, whatsappUrl } from '../types';
 import { LazyPortfolioImage } from './LazyPortfolioImage';
+import { LazyPortfolioVideo } from './LazyPortfolioVideo';
 import { SplitLines } from './SplitLines';
 import { Reveal } from './Reveal';
 import { BiReveal } from './BiReveal';
@@ -29,6 +30,51 @@ export type { PortfolioProjectData };
 export { PORTFOLIO_PROJECTS };
 
 type ViewMode = 'composite' | 'desktop' | 'mobile';
+
+/**
+ * Mídia do mockup do case: vídeo de scroll (mp4, lazy-load) quando o projeto
+ * tem desktopVideo/mobileVideo; imagem (LazyPortfolioImage) caso contrário.
+ * O poster do vídeo mobile é a própria imagem mobile do case.
+ */
+const ProjectMockupMedia: React.FC<{
+  project: PortfolioProjectData;
+  type: 'desktop' | 'mobile';
+  alt: string;
+  className: string;
+  sizes: string;
+  priority?: boolean;
+}> = ({ project, type, alt, className, sizes, priority = false }) => {
+  const videoSrc = type === 'desktop' ? project.desktopVideo : project.mobileVideo;
+  const poster =
+    type === 'desktop' ? project.videoPoster || project.desktopImage : project.mobileImage;
+  const imageSrc = type === 'desktop' ? project.desktopImage : project.mobileImage;
+
+  if (videoSrc) {
+    return (
+      <LazyPortfolioVideo
+        src={videoSrc}
+        poster={poster}
+        alt={alt}
+        className={className}
+        wrapperClassName="relative w-full h-full overflow-hidden"
+        rootMargin="500px 0px 500px 0px"
+        priority={priority}
+      />
+    );
+  }
+
+  return (
+    <LazyPortfolioImage
+      src={imageSrc}
+      alt={alt}
+      wrapperClassName="relative w-full h-full overflow-hidden"
+      className={className}
+      rootMargin="500px 0px 500px 0px"
+      sizes={sizes}
+      priority={priority}
+    />
+  );
+};
 
 interface ProjectCardProps {
   project: PortfolioProjectData;
@@ -64,8 +110,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <span className="section-kicker text-[11px] font-mono uppercase bg-[#10182c] text-[#ffde59] border border-[#303d59] px-3 py-1 rounded-full font-bold">
               {project.badge}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300 font-semibold bg-emerald-950/60 border border-emerald-400/40 px-2.5 py-0.5 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full ${project.status === 'Publicado & Ativo' ? 'text-emerald-300 bg-emerald-950/60 border border-emerald-400/40' : 'text-amber-300 bg-amber-950/60 border border-amber-400/40'}`} >
+              <span className={`w-1.5 h-1.5 rounded-full ${project.status === 'Publicado & Ativo' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
               {project.status}
             </span>
           </div>
@@ -167,12 +213,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     onClick={() => onOpenImage(project.id, 'desktop')}
                     title="Clique para abrir captura Desktop completa"
                   >
-                    <LazyPortfolioImage
-                      src={project.desktopImage}
+                    <ProjectMockupMedia
+                      project={project}
+                      type="desktop"
                       alt={`Versão Desktop do site ${project.title}`}
-                      wrapperClassName="relative w-full h-full overflow-hidden"
                       className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
-                      rootMargin="500px 0px 500px 0px"
                       sizes="(max-width: 767px) calc(100vw - 7rem), (max-width: 1280px) calc(50vw - 7rem), 480px"
                       priority={priority}
                     />
@@ -188,12 +233,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 >
                   {/* Phone screen */}
                   <div className="rounded-[14px] overflow-hidden aspect-[9/18] bg-black border border-[#303d59] w-full">
-                    <LazyPortfolioImage
-                      src={project.mobileImage}
+                    <ProjectMockupMedia
+                      project={project}
+                      type="mobile"
                       alt={`Versão Mobile do site ${project.title}`}
-                      wrapperClassName="relative w-full h-full overflow-hidden"
                       className="w-full h-full object-cover object-top"
-                      rootMargin="500px 0px 500px 0px"
                       sizes="(max-width: 639px) min(34vw, 132px), 144px"
                     />
                   </div>
@@ -225,12 +269,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     onClick={() => onOpenImage(project.id, 'desktop')}
                     title="Clique para abrir captura Desktop completa"
                   >
-                    <LazyPortfolioImage
-                      src={project.desktopImage}
+                    <ProjectMockupMedia
+                      project={project}
+                      type="desktop"
                       alt={`Captura Desktop completa de ${project.title}`}
-                      wrapperClassName="relative w-full h-full overflow-hidden"
                       className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
-                      rootMargin="500px 0px 500px 0px"
                       sizes="(max-width: 767px) calc(100vw - 7rem), (max-width: 1280px) calc(50vw - 7rem), 480px"
                       priority={priority}
                     />
@@ -250,12 +293,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   {/* Speaker pill */}
                   <div className="w-12 h-1.5 bg-[#303d59] mx-auto rounded-full mb-1.5" />
                   <div className="rounded-[20px] overflow-hidden aspect-[9/18] bg-black border border-[#303d59] w-full">
-                    <LazyPortfolioImage
-                      src={project.mobileImage}
+                    <ProjectMockupMedia
+                      project={project}
+                      type="mobile"
                       alt={`Captura Mobile completa de ${project.title}`}
-                      wrapperClassName="relative w-full h-full overflow-hidden"
                       className="w-full h-full object-cover object-top"
-                      rootMargin="500px 0px 500px 0px"
                       sizes="(max-width: 640px) 210px, 240px"
                     />
                   </div>

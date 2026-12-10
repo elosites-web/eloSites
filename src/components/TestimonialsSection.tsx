@@ -974,17 +974,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                             : 'bg-[#090e20]/95 border border-[#303d59] hover:border-[#6677a1] cursor-pointer'
                         }`}
                       >
-                        {/* Iluminação especular superior e reflexo direcional azul/violeta no painel ativo */}
-                        <div
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute inset-x-0 top-0 h-24 transition-opacity duration-300 ${
-                            isActive ? 'opacity-100' : 'opacity-40'
-                          }`}
-                          style={{
-                            background:
-                              'linear-gradient(180deg, rgba(99, 102, 241, 0.16) 0%, rgba(99, 102, 241, 0.06) 48%, rgba(9, 14, 32, 0) 100%)',
-                          }}
-                        />
+                        {/* (Removido 2026-12-09: a iluminação especular superior — gradiente
+                            índigo de 96px no topo do card — era a "mancha" azulada que o dono
+                            do site via na parte superior dos cards. O fundo do card fica
+                            uniforme; o filete neon de 1px no topo continua como acabamento.) */}
 
                         {/* Filete neon superior e inferior para acabamento de painel cilíndrico */}
                         <div

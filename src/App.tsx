@@ -17,7 +17,6 @@ import { preloadDeferredChrome, preloadScreen } from './preloadScreens';
 import { ScreenId, SCREENS } from './types';
 import { shouldReduceMedia, getMotionTier } from './mediaPrefs';
 import { Sparkles } from 'lucide-react';
-import Lenis from 'lenis';
 import { MOTION_CONFIG } from './motionConfig';
 import { CodeBackground } from './components/CodeBackground';
 import { BiReveal } from './components/BiReveal';
@@ -158,25 +157,40 @@ export default function App() {
   // inércia + os efeitos de scroll pesam demais em hardware fraco e deixam a
   // navegação lenta/travada. Em 'none' (reduced motion, saveData, aparelho
   // fraco) também não há Lenis. Ver MOTION.md.
+  //
+  // O Lenis é importado dinamicamente SÓ quando o tier é 'full': antes ele
+  // vinha no chunk inicial (index-*.js) de TODOS os tiers, inclusive do
+  // celular, onde nunca é instanciado — peso morto no primeiro paint.
+  // Medido em 2026-12-10 (perf batch B).
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (shouldReduceMedia() || getMotionTier() !== 'full') return;
-    let lenis: Lenis | null = null;
+    let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
     let rafId = 0;
-    try {
-      lenis = new Lenis({
-        lerp: MOTION_CONFIG.lenisLerp,
-        smoothWheel: true,
+    let cancelled = false;
+    void import('lenis')
+      .then((mod) => {
+        if (cancelled) return;
+        const Lenis = mod.default;
+        try {
+          lenis = new Lenis({
+            lerp: MOTION_CONFIG.lenisLerp,
+            smoothWheel: true,
+          });
+          const raf = (time: number) => {
+            lenis?.raf(time);
+            rafId = requestAnimationFrame(raf);
+          };
+          rafId = requestAnimationFrame(raf);
+        } catch {
+          lenis = null;
+        }
+      })
+      .catch(() => {
+        lenis = null;
       });
-      const raf = (time: number) => {
-        lenis?.raf(time);
-        rafId = requestAnimationFrame(raf);
-      };
-      rafId = requestAnimationFrame(raf);
-    } catch {
-      lenis = null;
-    }
     return () => {
+      cancelled = true;
       if (rafId) cancelAnimationFrame(rafId);
       lenis?.destroy();
       lenis = null;
@@ -1251,7 +1265,14 @@ export default function App() {
             </SectionErrorBoundary>
           </div>
         ) : (
-          <AnimatePresence mode="wait" initial={false}>
+          // Troca de tela em crossfade (mode="popLayout"): a tela que sai é
+          // retirada do fluxo (position:absolute) e a nova entra por cima,
+          // sem intervalo em branco. Com mode="wait" (anterior) a tela
+          // antiga desmontava, a página ficava vazia por ~150ms e só então
+          // a nova montava com os BiReveals em opacity 0 — era o "pisca"
+          // na troca de seção, medido em 2026-12-10 (main vazio aos +50ms
+          // no desktop e no mobile). Ver perf batch B.
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={currentScreen}
               variants={fadeVariants}

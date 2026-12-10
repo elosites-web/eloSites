@@ -49,6 +49,14 @@
     <meta name="theme-color" content="#050814" />
 
     <link rel="preload" as="font" type="font/woff2" href="/fonts/plusjakartasans-normal.woff2" crossorigin />
+    <!-- Preload das outras duas fontes usadas acima da dobra: Space Grotesk
+         (títulos, incl. o H1) e JetBrains Mono (padrão de código do fundo e
+         mockup do Hero). Antes só a Plus Jakarta Sans tinha preload — as
+         outras duas eram buscadas tardiamente via CSS (~0,8s no desktop,
+         ~1,1s no mobile 4G), e os títulos trocavam de fonte depois do
+         primeiro paint (flash de fonte). Medido em 2026-12-10. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/spacegrotesk-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrainsmono-normal.woff2" crossorigin />
 
     <!-- Checklist SEO Item 6: Dados Estruturados Schema.org (Organization) -->
     <script type="application/ld+json">

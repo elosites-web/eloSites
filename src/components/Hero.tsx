@@ -318,7 +318,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
               className="flex flex-col items-center lg:items-start space-y-6 sm:space-y-7 w-full"
             >
               {/* Brand Wordmark & Tagline Kicker */}
-              <BiReveal direction="left" delay={50}>
+              <BiReveal direction="left" delay={0}>
                 <div className="commercial-kicker floating-badge inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75" />
@@ -331,7 +331,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
               </BiReveal>
 
               {/* Headline Oficial com efeito Typewriter dinâmico */}
-              <BiReveal direction="left" delay={120}>
+              <BiReveal direction="left" delay={50}>
                 <TypewriterSlogan mode={mode} />
                 <p className="hero-intro-copy">
                   Mostre o que você vende e receba pedidos pelo WhatsApp. Criamos sua página com fotos, preços ou serviços, pronta para você divulgar em todo o Brasil.
@@ -343,7 +343,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
             <motion.div
               className="w-full flex flex-col items-center lg:items-start"
             >
-              <BiReveal direction="up" delay={200} className="w-full max-w-xl">
+              <BiReveal direction="up" delay={100} className="w-full max-w-xl">
                 <div
                   onClick={handleTogglePillarsExpand}
                   onKeyDown={handlePillarsKeyDown}
@@ -439,7 +439,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
             <motion.div
               className="w-full flex flex-col items-center lg:items-start"
             >
-              <BiReveal direction="up" delay={300}>
+              <BiReveal direction="up" delay={150}>
                 <div className="pt-2 flex flex-col sm:flex-row items-center gap-4 w-full justify-center lg:justify-start">
                   <a
                     href={heroWhatsappUrl}
