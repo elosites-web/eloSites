@@ -45,59 +45,81 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
 
     video.muted = true;
     setHasPresentedFrames(false);
-    let attached = true;
-    let timeout: number | undefined;
-    let frameCallback: number | undefined;
+    let cancelPlayback: (() => void) | undefined;
 
-    const stopWaiting = () => {
-      window.clearTimeout(timeout);
-      if (frameCallback !== undefined) video.cancelVideoFrameCallback(frameCallback);
-    };
+    const startPlayback = () => {
+      let timeout: number | undefined;
+      let frameCallback: number | undefined;
 
-    const reveal = () => {
-      stopWaiting();
-      setHasPresentedFrames(true);
-    };
-
-    const waitForFrames = () => {
-      if (typeof video.requestVideoFrameCallback !== 'function') {
-        timeout = window.setTimeout(reveal, REVEAL_WITHOUT_FRAME_CALLBACK_MS);
-        return;
-      }
-
-      timeout = window.setTimeout(reveal, MAX_REVEAL_WAIT_MS);
-      let frames = 0;
-      const countFrame = () => {
-        frameCallback = undefined;
-        frames += 1;
-        if (frames >= FRAMES_BEFORE_REVEAL) {
-          reveal();
-        } else {
-          frameCallback = video.requestVideoFrameCallback(countFrame);
-        }
+      const stopWaiting = () => {
+        window.clearTimeout(timeout);
+        if (frameCallback !== undefined) video.cancelVideoFrameCallback(frameCallback);
       };
-      frameCallback = video.requestVideoFrameCallback(countFrame);
+
+      const reveal = () => {
+        stopWaiting();
+        setHasPresentedFrames(true);
+      };
+
+      const waitForFrames = () => {
+        if (typeof video.requestVideoFrameCallback !== 'function') {
+          timeout = window.setTimeout(reveal, REVEAL_WITHOUT_FRAME_CALLBACK_MS);
+          return;
+        }
+
+        timeout = window.setTimeout(reveal, MAX_REVEAL_WAIT_MS);
+        let frames = 0;
+        const countFrame = () => {
+          frameCallback = undefined;
+          frames += 1;
+          if (frames >= FRAMES_BEFORE_REVEAL) {
+            reveal();
+          } else {
+            frameCallback = video.requestVideoFrameCallback(countFrame);
+          }
+        };
+        frameCallback = video.requestVideoFrameCallback(countFrame);
+      };
+
+      const cancel = () => {
+        video.removeEventListener('playing', waitForFrames);
+        stopWaiting();
+      };
+
+      cancelPlayback = cancel;
+      setHasPresentedFrames(false);
+      if (video.currentTime > 0) video.currentTime = 0;
+      video.addEventListener('playing', waitForFrames, { once: true });
+      video.play().catch(() => {
+        if (cancelPlayback === cancel) cancel();
+      });
     };
 
-    video.addEventListener('playing', waitForFrames, { once: true });
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting || entry.intersectionRatio < PLAY_THRESHOLD) return;
+    const pausePlayback = () => {
+      cancelPlayback?.();
+      cancelPlayback = undefined;
+      video.pause();
+    };
 
-        observer.disconnect();
-        video.play().catch(() => {
-          if (attached) setHasError(true);
-        });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            pausePlayback();
+            setHasPresentedFrames(false);
+          } else if (entry.intersectionRatio >= PLAY_THRESHOLD && !cancelPlayback) {
+            startPlayback();
+          }
+        }
       },
-      { rootMargin: '0px', threshold: PLAY_THRESHOLD }
+      { rootMargin: '0px', threshold: [0, PLAY_THRESHOLD] }
     );
 
     observer.observe(element);
     return () => {
-      attached = false;
       observer.disconnect();
-      video.removeEventListener('playing', waitForFrames);
-      stopWaiting();
+      observer.takeRecords();
+      pausePlayback();
     };
   }, []);
 
