@@ -12,7 +12,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { SITE_CONFIG, whatsappUrl } from '../types';
+import { PAYMENT_CONDITIONS, PAYMENT_OPTIONS_TEXT, SITE_CONFIG, whatsappUrl } from '../types';
 import { LazyPortfolioImage } from './LazyPortfolioImage';
 import { LazyPortfolioVideo } from './LazyPortfolioVideo';
 import { SplitLines } from './SplitLines';
@@ -496,7 +496,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                   Quer um site com esse mesmo nível de acabamento?
                 </h3>
                 <p className="text-sm sm:text-[15px] text-slate-100 font-medium leading-relaxed">
-                  Cada projeto recebe uma proposta sob medida para as necessidades do seu negócio. Pagamento facilitado: 50% no início e 50% na aprovação final (PIX), 20% de desconto para pagamento à vista no PIX, 15% à vista no débito, ou cartão de crédito em até 5x sem juros (e de 6x a 12x com taxas da operadora). Manutenção opcional de 10% do valor do projeto por mês, sem fidelidade e sem multa para cancelar.
+                  Cada projeto recebe uma proposta sob medida para as necessidades do seu negócio. {PAYMENT_OPTIONS_TEXT} {PAYMENT_CONDITIONS.maintenanceText}
                 </p>
               </div>
 

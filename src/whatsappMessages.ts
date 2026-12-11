@@ -7,7 +7,7 @@
  * prevenindo qualquer corrupção de caracteres ou erro de interrogação (U+FFFD).
  */
 
-import { ScreenId, ProjectBriefData, MeetingBookingData } from './types';
+import { PAYMENT_OPTIONS_TEXT, ScreenId, ProjectBriefData, MeetingBookingData } from './types';
 
 export const WHATSAPP_PHONE_NUMBER = '5511995722584';
 export const WHATSAPP_PHONE_DISPLAY = '+55 (11) 99572-2584';
@@ -167,7 +167,7 @@ export function formatBriefingWhatsappMessage(data: ProjectBriefData): string {
     data.email?.trim() ? `*📧 E-mail:* ${data.email.trim()}` : '',
     data.description.trim() ? `*📝 Detalhes e Objetivos:*\n${data.description.trim()}` : '',
     ``,
-    `Gostaria de receber uma proposta comercial personalizada considerando as opções de pagamento (PIX 50/50, 20% à vista no PIX, 15% à vista no débito ou cartão de crédito em até 5x sem juros).`,
+    `Gostaria de receber uma proposta comercial personalizada com as opções de pagamento do site. ${PAYMENT_OPTIONS_TEXT}`,
   ]
     .filter(Boolean)
     .join('\n');

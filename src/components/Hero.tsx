@@ -41,7 +41,6 @@ import { MagneticButton } from './MagneticButton';
 import { InfiniteMarquee } from './InfiniteMarquee';
 import { BiReveal } from './BiReveal';
 import { useReveal } from './Reveal';
-import { TypewriterSlogan } from './TypewriterSlogan';
 
 interface HeroCodeLine {
   text: string;
@@ -92,7 +91,6 @@ const HERO_CODE_STEPS: HeroCodeTypingStep[] = (() => {
 })();
 
 interface HeroInicioSectionProps {
-  mode: 'inicio' | 'all';
   onNavigateToPortfolio?: () => void;
   heroWhatsappUrl: string;
   isReduced: boolean;
@@ -100,7 +98,6 @@ interface HeroInicioSectionProps {
 }
 
 const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
-  mode,
   onNavigateToPortfolio,
   heroWhatsappUrl,
   isReduced,
@@ -329,13 +326,14 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                 </div>
               </BiReveal>
 
-              {/* Headline Oficial com efeito Typewriter dinâmico */}
-              <BiReveal direction="left" delay={50}>
-                <TypewriterSlogan mode={mode} />
+              <div>
+                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold tracking-[-0.035em] text-white leading-[1.1] text-balance min-h-[88px] sm:min-h-[110px] lg:min-h-[120px] xl:min-h-[132px]">
+                  Um site que <span className="text-[#acbfff]">traz clientes</span> para o seu <span className="text-[#acbfff]">WhatsApp.</span>
+                </h1>
                 <p className="hero-intro-copy">
                   Mostre o que você vende e receba pedidos pelo WhatsApp. Criamos sua página com fotos, preços ou serviços, pronta para você divulgar em todo o Brasil.
                 </p>
-              </BiReveal>
+              </div>
             </motion.div>
 
             {/* 4 Pilares da ēloSites com deslocamento coordenado */}
@@ -829,13 +827,11 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
 };
 
 interface HeroProps {
-  mode?: 'inicio' | 'all';
   onNavigateToPortfolio?: () => void;
   isMenuOpen?: boolean;
 }
 
 export const Hero: React.FC<HeroProps> = ({
-  mode = 'inicio',
   onNavigateToPortfolio,
   isMenuOpen = false,
 }) => {
@@ -847,7 +843,6 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <div className="w-full bg-transparent">
       <HeroInicioSection
-        mode={mode}
         onNavigateToPortfolio={onNavigateToPortfolio}
         heroWhatsappUrl={heroWhatsappUrl}
         isReduced={isReduced}

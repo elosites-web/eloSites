@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ChevronDown, HelpCircle, Sparkles } from 'lucide-react';
-import { FaqItem, TRAFFIC_PRICE_NOTICE, SITE_CONFIG, whatsappUrl } from '../types';
+import { PAYMENT_CONDITIONS, PAYMENT_OPTIONS_TEXT, FaqItem, TRAFFIC_PRICE_NOTICE, SITE_CONFIG, whatsappUrl } from '../types';
 import { shouldReduceMedia } from '../mediaPrefs';
 import { SplitLines } from './SplitLines';
 import { BiReveal } from './BiReveal';
@@ -20,7 +20,7 @@ const faqs: FaqItem[] = [
   {
     id: 'faq-3',
     question: 'Quanto custa o site e como posso pagar?',
-    answer: 'O preço depende das páginas e do conteúdo. Peça um orçamento pelo WhatsApp. No Pix, você pode pagar metade no início e metade na entrega aprovada, ou pagar tudo à vista no PIX com 20% de desconto (ou 15% à vista no débito). No cartão, são até 5 vezes sem juros (entrada e mais 4 parcelas). De 6 a 12 vezes, os juros da operadora ficam com o cliente.',
+    answer: `O preço depende das páginas e do conteúdo. Peça um orçamento pelo WhatsApp. ${PAYMENT_OPTIONS_TEXT}`,
   },
   {
     id: 'faq-4',
@@ -40,7 +40,7 @@ const faqs: FaqItem[] = [
   {
     id: 'faq-7',
     question: 'Preciso pagar manutenção todo mês?',
-    answer: 'A manutenção é opcional. O plano mensal custa 10% do valor orçado para o projeto e cobre até 4 pedidos simples por mês, como trocar fotos, textos, telefone ou links e fazer pequenos ajustes visuais. Os pedidos não acumulam. Novas páginas, recursos sob medida e mudanças maiores têm orçamento separado. A renovação do domínio e outros servidores também ficam à parte. Você pode cancelar quando quiser, sem fidelidade e sem multa.',
+    answer: `${PAYMENT_CONDITIONS.maintenanceText} O plano cobre até 4 pedidos simples por mês, como trocar fotos, textos, telefone ou links e fazer pequenos ajustes visuais. Os pedidos não acumulam. Novas páginas, recursos sob medida e mudanças maiores têm orçamento separado. A renovação do domínio e outros servidores também ficam à parte.`,
   },
   {
     id: 'faq-8',
