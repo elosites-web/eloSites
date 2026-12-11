@@ -1,7 +1,6 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React from 'react';
 import { useScrollDirection } from '../useScrollDirection';
-import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
-import { useReducedMotion } from 'motion/react';
+import { useReveal } from './Reveal';
 
 export type RevealDirection = 'left' | 'right' | 'up' | 'down' | 'tilt' | 'scale' | 'auto';
 
@@ -32,12 +31,9 @@ export const BiReveal: React.FC<BiRevealProps> = ({
   style,
   once = true,
 }) => {
-  const elementRef = useRef<HTMLElement | null>(null);
-  const [isInView, setIsInView] = useState(false);
+  const { ref: elementRef, visible: isInView, enabled } = useReveal({ once });
   const { direction: scrollDir } = useScrollDirection();
-
-  const systemPrefersReduced = useReducedMotion();
-  const isReduced = Boolean(systemPrefersReduced || shouldReduceMedia() || getMotionTier() === 'none');
+  const isReduced = !enabled;
 
   // Determina a direção efetiva (se auto, alterna baseado no index)
   const effectiveDirection: RevealDirection =
@@ -52,41 +48,6 @@ export const BiReveal: React.FC<BiRevealProps> = ({
       : direction;
 
   const resolvedDistance = distance ?? (effectiveDirection === 'up' || effectiveDirection === 'down' ? 24 : 36);
-
-  useEffect(() => {
-    if (isReduced) {
-      setIsInView(true);
-      return;
-    }
-
-    const el = elementRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setIsInView(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setIsInView(true);
-            if (once) {
-              observer.disconnect();
-            }
-          } else if (!once) {
-            setIsInView(false);
-          }
-        }
-      },
-      {
-        threshold: 0.01,
-        rootMargin: '0px 0px 80px 0px',
-      }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [isReduced, once]);
 
   // Cálculo da transformação inicial/reversa baseado na direção do scroll.
   // 'tilt' era a entrada 3D sutil do modelo de motion (rotateX com

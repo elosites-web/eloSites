@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
+import { useHydrating, useMotionTier, useReducedMedia } from '../mediaPrefs';
 import { useScrollDirection } from '../useScrollDirection';
-import { useReducedMotion } from 'motion/react';
 
 export { BiReveal } from './BiReveal';
 
@@ -14,11 +13,12 @@ interface UseRevealOptions {
 export function useReveal<T extends HTMLElement = HTMLDivElement>(options: UseRevealOptions = {}) {
   const { once = true, threshold = 0.01, rootMargin = '0px 0px 80px 0px' } = options;
   const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
-  const enabled = useRef(getMotionTier() !== 'none');
+  const hydrating = useHydrating();
+  const [visible, setVisible] = useState(hydrating);
+  const enabled = useMotionTier() !== 'none';
 
   useEffect(() => {
-    if (!enabled.current) {
+    if (!enabled) {
       setVisible(true);
       return;
     }
@@ -40,9 +40,9 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(options: UseRe
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [once, threshold, rootMargin]);
+  }, [enabled, once, threshold, rootMargin]);
 
-  return { ref, visible, enabled: enabled.current };
+  return { ref, visible, enabled };
 }
 
 interface RevealProps {
@@ -74,8 +74,8 @@ export const Reveal: React.FC<RevealProps> = ({
   const Tag = (as ?? 'div') as React.ElementType;
   const { ref, visible, enabled } = useReveal<HTMLElement>({ once });
   const { direction: scrollDir } = useScrollDirection();
-  const systemPrefersReduced = useReducedMotion();
-  const isReduced = Boolean(systemPrefersReduced || shouldReduceMedia() || !enabled);
+  const reducedMedia = useReducedMedia();
+  const isReduced = reducedMedia || !enabled;
 
   const effectiveDirection =
     direction === 'auto'

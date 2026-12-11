@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   motion,
   AnimatePresence,
-  useReducedMotion,
   useScroll,
   useTransform,
   useSpring,
@@ -11,7 +10,7 @@ import {
 } from 'motion/react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SITE_CONFIG, whatsappUrl } from '../types';
-import { shouldReduceMedia, getMotionTier } from '../mediaPrefs';
+import { useMotionTier } from '../mediaPrefs';
 import {
   Monitor,
   Zap,
@@ -480,7 +479,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                 
                 {/* Indicador de Status do Mockup com Abas */}
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -842,9 +841,8 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const heroWhatsappUrl = whatsappUrl(SITE_CONFIG.heroWhatsappMessage);
 
-  const systemPrefersReduced = useReducedMotion();
-  const motionTier = getMotionTier();
-  const isReduced = Boolean(systemPrefersReduced || shouldReduceMedia() || motionTier === 'none');
+  const motionTier = useMotionTier();
+  const isReduced = motionTier === 'none';
 
   return (
     <div className="w-full bg-transparent">

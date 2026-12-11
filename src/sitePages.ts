@@ -14,7 +14,7 @@ export function projectUrl(id: string) {
   return `/portfolio/${id}/`;
 }
 
-export function routeAtLocation({ pathname, hash }: Location) {
+export function routeAtLocation({ pathname, hash }: Pick<Location, 'pathname' | 'hash'>) {
   const path = pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '');
   const fragment = hash.replace(/^#\/?/, '');
   const project = /^\/portfolio\/([a-z0-9-]+)$/.exec(path);

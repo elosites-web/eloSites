@@ -4,7 +4,7 @@ import { useLayoutEffect, useState } from 'react';
 export function useWhatsAppEligibility() {
   const [hero, heroRef] = useState<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(true);
-  const [tabActive, setTabActive] = useState(() => !document.hidden);
+  const [tabActive, setTabActive] = useState(true);
 
   useLayoutEffect(() => {
     const update = () => setTabActive(!document.hidden);

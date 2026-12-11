@@ -1,68 +1,59 @@
+import { execFileSync } from 'node:child_process';
 import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import type { Plugin } from 'vite';
-import { PORTFOLIO_PROJECTS, type PortfolioProjectData } from '../src/portfolioData';
-import { SERVICES } from '../src/serviceData';
-import { pageMeta, projectUrl } from '../src/sitePages';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
+import { createServer, type Plugin, type ViteDevServer } from 'vite';
+import type { AppRoot } from '../src/AppRoot';
+import type { prepareInitialPage } from '../src/App';
+import { pageMeta } from '../src/sitePages';
 import { generateSitemapXml, indexedPaths } from '../src/sitemap';
-import { SITE_CONFIG, whatsappUrl } from '../src/types';
 
-function PageContent({ section, project }: { section: string; project?: PortfolioProjectData }) {
-  return <div className="static-page">
-    <nav aria-label="Navegação principal"><a href="/">ēloSites</a><a href="/servicos/">Serviços</a><a href="/portfolio/">Portfólio</a></nav>
-    <main>
-      {project ? <>
-        <h1>{project.title}</h1><p>{project.badge}</p>
-        <img src={`/portfolio-previas/${project.id}.jpg`} width="1200" height="630" alt={`Site de ${project.title}`} />
-        <h2>Desafio</h2><p>{project.challenge}</p><h2>Solução</h2><p>{project.solution}</p>
-        <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
-        <p>{project.resultsNote}</p><a href={project.href}>Visitar o site de {project.title}</a>
-      </> : section === 'portfolio' ? <>
-        <h1>Portfólio de projetos reais</h1>
-        {PORTFOLIO_PROJECTS.map(p => <article key={p.id}><h2><a href={projectUrl(p.id)}>{p.title}</a></h2><p>{p.badge}</p></article>)}
-      </> : section === 'servicos' ? <>
-        <h1>Serviços de desenvolvimento web</h1>
-        {SERVICES.map(s => <section key={s.id}><h2>{s.title}</h2><p>{s.description}</p>
-          <ul>{s.highlights.map(h => <li key={h}>{h}</li>)}</ul>
-          <a href={whatsappUrl(s.ctaMessage)}>{s.ctaLabel}</a></section>)}
-      </> : <>
-        <h1>Criação de sites em Jundiaí para todo o Brasil</h1>
-        <p>Um site com o seu nome, suas fotos e um link que você pode mandar para qualquer cliente. Ele abre no celular e no computador.</p>
-        <a href="/servicos/">Escolher o formato do meu site</a><p><a href="/portfolio/">Ver projetos reais</a></p>
-      </>}
-    </main>
-    <footer><a href={whatsappUrl(SITE_CONFIG.heroWhatsappMessage)}>Pedir orçamento pelo WhatsApp</a><a href="/cartao/">Cartão de Everton Lopes</a></footer>
-  </div>;
+async function createPageRenderer(server: ViteDevServer, year: number) {
+  const { AppRoot: Root } = await server.ssrLoadModule('/src/AppRoot.tsx') as { AppRoot: typeof AppRoot };
+  const { prepareInitialPage: prepare } = await server.ssrLoadModule('/src/App.tsx') as {
+    prepareInitialPage: typeof prepareInitialPage;
+  };
+
+  return async (template: string, path: string) => {
+    const page = await prepare(path, year);
+    const { title, canonical, tags } = pageMeta(page.screen, page.project);
+    const head = renderToStaticMarkup(<>
+      <title>{title}</title><link rel="canonical" href={canonical} />
+      {Object.entries(tags).map(([key, content]) => key.startsWith('og:') ?
+        <meta key={key} property={key} content={content} /> : <meta key={key} name={key} content={content} />)}
+    </>);
+    const content = renderToString(<Root page={page} />);
+    if (content.includes('<!--$!-->')) {
+      throw new Error(`A pré-renderização de ${path} deixou um limite Suspense incompleto.`);
+    }
+    return template.replace('<!-- page-meta -->', () => head)
+      .replace(/<div id="root"><!-- page-content --><\/div>/, () =>
+        `<div id="root" data-path="${path}" data-year="${year}">${content}</div>`);
+  };
 }
 
-function renderPage(template: string, path: string) {
-  const project = PORTFOLIO_PROJECTS.find(p => projectUrl(p.id) === path);
-  const section = path.startsWith('/portfolio/') ? 'portfolio' : path === '/servicos/' ? 'servicos' : 'inicio';
-  const { title, canonical, tags } = pageMeta(section, project);
-  const head = renderToStaticMarkup(<>
-    <title>{title}</title><link rel="canonical" href={canonical} />
-    {Object.entries(tags).map(([key, content]) => key.startsWith('og:') ?
-      <meta key={key} property={key} content={content} /> : <meta key={key} name={key} content={content} />)}
-  </>);
-  return template.replace('<!-- page-meta -->', () => head)
-    .replace('<!-- page-content -->', () => renderToStaticMarkup(<PageContent section={section} project={project} />));
+function normalizePath(pathname: string) {
+  return pathname.replace(/(?:\/index\.html|\/)?$/, '/');
 }
 
 export function staticPages(): Plugin {
+  let root: string;
   return {
     name: 'elosites-static-pages',
     enforce: 'post',
-    transformIndexHtml(html, ctx) {
+    configResolved(config) {
+      root = config.root;
+    },
+    async transformIndexHtml(html, ctx) {
       if (ctx.server && html.includes('<!-- page-meta -->')) {
-        const path = new URL(ctx.originalUrl || ctx.path, 'http://localhost').pathname;
-        return renderPage(html, path.replace(/(?:\/index\.html|\/)?$/, '/'));
+        const path = normalizePath(new URL(ctx.originalUrl || ctx.path, 'http://localhost').pathname);
+        const render = await createPageRenderer(ctx.server, new Date().getUTCFullYear());
+        return render(html, indexedPaths.includes(path) ? path : '/');
       }
     },
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
         const url = new URL(req.url || '/', 'http://localhost');
-        const path = url.pathname.replace(/(?:\/index\.html|\/)?$/, '/');
-        if (indexedPaths.includes(path)) req.url = '/index.html' + url.search;
+        if (indexedPaths.includes(normalizePath(url.pathname))) req.url = '/index.html' + url.search;
         next();
       });
       server.middlewares.use('/sitemap.xml', (_req, res) => {
@@ -70,16 +61,36 @@ export function staticPages(): Plugin {
         res.end(generateSitemapXml());
       });
     },
-    generateBundle(_, bundle) {
+    async generateBundle(_, bundle) {
       const index = bundle['index.html'];
       if (!index || index.type !== 'asset') this.error('O HTML de entrada está ausente.');
-      const template = String(index.source);
-      for (const path of indexedPaths) {
-        const source = renderPage(template, path);
-        if (path === '/') index.source = source;
-        else this.emitFile({ type: 'asset', fileName: path.slice(1) + 'index.html', source });
+      const builtAt = new Date();
+      const commitSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+
+      // Vite transforms the same TSX modules used by the browser, without
+      // starting an HTTP listener or running the static pages plugin again.
+      const server = await createServer({
+        configFile: false,
+        root,
+        server: { middlewareMode: true, watch: null, ws: false },
+      });
+      try {
+        const render = await createPageRenderer(server, builtAt.getUTCFullYear());
+        const template = String(index.source);
+        for (const path of indexedPaths) {
+          const source = await render(template, path);
+          if (path === '/') index.source = source;
+          else this.emitFile({ type: 'asset', fileName: path.slice(1) + 'index.html', source });
+        }
+      } finally {
+        await server.close();
       }
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: generateSitemapXml() });
+      this.emitFile({
+        type: 'asset',
+        fileName: 'build-info.json',
+        source: JSON.stringify({ commitSha, builtAt: builtAt.toISOString() }, null, 2) + '\n',
+      });
     },
   };
 }

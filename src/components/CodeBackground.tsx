@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'motion/react';
-import { getMotionTier } from '../mediaPrefs';
+import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useMotionTier } from '../mediaPrefs';
 import { MOTION_CONFIG } from '../motionConfig';
 
 /**
@@ -101,10 +101,9 @@ const CodeBackgroundStatic: React.FC = () => (
 );
 
 export const CodeBackground: React.FC = () => {
-  const systemPrefersReduced = useReducedMotion();
-  const tier = React.useRef(getMotionTier()).current;
+  const tier = useMotionTier();
 
-  if (systemPrefersReduced || tier === 'none') return null;
+  if (tier === 'none') return null;
   if (tier === 'lite') return <CodeBackgroundStatic />;
   return <CodeBackgroundAnimated />;
 };

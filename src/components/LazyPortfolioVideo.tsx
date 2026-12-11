@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { shouldReduceMedia } from '../mediaPrefs';
+import { useHydrating, useReducedMedia } from '../mediaPrefs';
 
 export interface LazyPortfolioVideoProps {
   /** Caminho do vídeo mp4 (ex.: /videos/historias-da-fe-desktop.mp4). */
@@ -42,7 +42,8 @@ export const LazyPortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
   const [hasError, setHasError] = useState<boolean>(false);
   const [posterFailed, setPosterFailed] = useState<boolean>(false);
 
-  const reduceMedia = shouldReduceMedia();
+  const reduceMedia = useReducedMedia();
+  const hydrating = useHydrating();
 
   useEffect(() => {
     if (priority) {
@@ -87,14 +88,14 @@ export const LazyPortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
 
   // Garante que o vídeo comece a carregar quando o <source> entra no DOM.
   useEffect(() => {
-    if (isInView && !reduceMedia && !hasError && videoRef.current) {
+    if (!hydrating && isInView && !reduceMedia && !hasError && videoRef.current) {
       try {
         videoRef.current.load();
       } catch {
         // Ignora: o poster continua visível
       }
     }
-  }, [isInView, reduceMedia, hasError]);
+  }, [hydrating, isInView, reduceMedia, hasError]);
 
   // Redução de movimento / economia de dados ou falha: só o poster, sem vídeo.
   if (reduceMedia || hasError) {
@@ -140,7 +141,7 @@ export const LazyPortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
         aria-label={alt}
         onError={() => setHasError(true)}
       >
-        {isInView && <source src={src} type="video/mp4" onError={() => setHasError(true)} />}
+        {!hydrating && isInView && <source src={src} type="video/mp4" onError={() => setHasError(true)} />}
       </video>
     </div>
   );

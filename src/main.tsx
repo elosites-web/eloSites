@@ -1,34 +1,18 @@
 /// <reference types="vite/client" />
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
-import { ToastProvider } from './components/Toast';
-import { ScrollDirectionProvider } from './useScrollDirection';
+import { hydrateRoot } from 'react-dom/client';
+import { prepareInitialPage } from './App';
+import { AppRoot } from './AppRoot';
 import { getMotionTier, isInAppBrowser, saveDataEnabled } from './mediaPrefs';
-import { ThemeProvider } from './themeContext';
-import '../public/fonts/site.css';
-import '../public/media/ambientes.css';
-import './index.css';
 
-// Expõe o tier de movimento ao CSS sem sniffing de navegador espalhado pelo código.
-if (typeof document !== 'undefined') {
-  const root = document.documentElement;
-  root.dataset.saveData = String(saveDataEnabled());
-  root.dataset.motionTier = getMotionTier();
-  root.dataset.inApp = isInAppBrowser() ? 'true' : 'false';
-}
+const html = document.documentElement;
+html.dataset.saveData = String(saveDataEnabled());
+html.dataset.motionTier = getMotionTier();
+html.dataset.inApp = String(isInAppBrowser());
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ThemeProvider>
-      <ScrollDirectionProvider>
-        <ToastProvider>
-          <App />
-        </ToastProvider>
-      </ScrollDirectionProvider>
-    </ThemeProvider>
-  </StrictMode>,
-);
+const root = document.getElementById('root')!;
+void prepareInitialPage(root.dataset.path!, Number(root.dataset.year)).then(page => {
+  hydrateRoot(root, <AppRoot page={page} />);
+});
 
 // Registro do Service Worker apenas em ambiente de produção para suporte offline.
 // Em ambiente de desenvolvimento, desregistra qualquer SW ativo e limpa caches para evitar

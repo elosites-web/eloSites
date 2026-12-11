@@ -8,6 +8,7 @@ import { Mail, ArrowUp } from 'lucide-react';
 import type { ScreenId } from '../types';
 
 interface FooterProps {
+  initialYear: number;
   onOpenPrivacy: () => void;
   onOpenTerms: () => void;
   onPrefetchLegal?: () => void;
@@ -17,6 +18,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({
+  initialYear,
   onOpenPrivacy,
   onOpenTerms,
   onPrefetchLegal,
@@ -24,7 +26,8 @@ export const Footer: React.FC<FooterProps> = ({
   currentScreen,
   isWhatsAppBubbleOpen = false,
 }) => {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = React.useState(initialYear);
+  React.useEffect(() => setCurrentYear(new Date().getFullYear()), []);
 
   // Monitora visibilidade do balão de WhatsApp para expandir o respiro inferior e não cobrir nenhum texto
   const [bubbleOpen, setBubbleOpen] = React.useState<boolean>(isWhatsAppBubbleOpen);

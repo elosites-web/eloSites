@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
-import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
+import { motion, useMotionValue, useSpring } from 'motion/react';
+import { useMotionTier, useReducedMedia } from '../mediaPrefs';
 import { MOTION_CONFIG } from '../motionConfig';
 
 interface MagneticButtonProps {
@@ -35,16 +35,16 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
   const rafRef = useRef<number | null>(null);
   const pointerPosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  const systemPrefersReduced = useReducedMotion();
-  const isReduced = Boolean(systemPrefersReduced || shouldReduceMedia());
-  const canGlow = !isReduced && getMotionTier() !== 'none';
+  const isReduced = useReducedMedia();
+  const tier = useMotionTier();
+  const canGlow = !isReduced && tier !== 'none';
 
   // Atração magnética real (guia: "magnetic button desloca levemente o botão
   // na direção do cursor"). Antes o `strength` era aceito mas nunca deslocava
   // nada — agora o botão é puxado até `strength` px em direção ao ponteiro,
   // com mola, e volta ao soltar. Só com mouse e só no tier 'full'; no toque
   // ou em 'lite'/'none', o botão fica parado (o brilho continua onde houver).
-  const magneticEnabled = canGlow && getMotionTier() === 'full' && strength > 0;
+  const magneticEnabled = canGlow && tier === 'full' && strength > 0;
   const xMv = useMotionValue(0);
   const yMv = useMotionValue(0);
   const x = useSpring(xMv, MOTION_CONFIG.magneticSpring);
@@ -132,7 +132,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onPointerCancel={handlePointerLeave}
-      whileTap={isReduced || getMotionTier() === 'none' ? undefined : { scale: 0.97 }}
+      whileTap={isReduced || tier === 'none' ? undefined : { scale: 0.97 }}
       className={`inline-block ${wrapperClassName}`}
       style={{ x, y }}
     >

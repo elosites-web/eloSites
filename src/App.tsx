@@ -35,7 +35,7 @@ const FloatingWhatsApp = lazy(() =>
 function useFinePointer() {
   const [matches, setMatches] = useState(false);
   useEffect(() => {
-    const query = window.matchMedia?.('(hover: hover) and (pointer: fine)');
+    const query = window.matchMedia?.('(pointer: fine)');
     if (!query) return;
     const update = () => setMatches(query.matches);
     update();
@@ -68,12 +68,21 @@ function lazyTracked<P>(
   );
 }
 
-/* isScreenSyncReady removido (2026-12-08): existia só para decidir se a
-   troca de tela usava View Transitions (crossfade). O crossfade foi
-   removido — a página anterior ficava sobreposta e semi-transparente sobre
-   a nova por um instante, e o dono chamava isso de "prévia antes do
-   carregamento". A troca agora é sempre o fade do AnimatePresence
-   (mode="wait": a saída completa antes da entrada, sem sobreposição). */
+// Load the initial route before rendering so renderToString can complete its
+// Suspense boundaries and the browser can hydrate them without a fallback.
+function preloadable<P extends object>(key: string, loader: () => Promise<{ default: React.ComponentType<P> }>) {
+  let loaded: React.ComponentType<P> | undefined;
+  const Lazy = lazyTracked(key, loader);
+  function Section(props: P) {
+    const Component = loaded ?? Lazy;
+    return <Component {...props} />;
+  }
+  return Object.assign(Section, {
+    async preload() {
+      loaded ??= (await loader()).default;
+    },
+  });
+}
 
 // Code-splitting via React.lazy para acelerar a carga inicial da tela Início
 const FounderCard = lazyTracked('FounderCard', () =>
@@ -84,13 +93,13 @@ const TechnicalSpecialtiesBanner = lazyTracked('TechnicalSpecialtiesBanner', () 
     default: mod.TechnicalSpecialtiesBanner,
   }))
 );
-const PortfolioSection = lazyTracked('PortfolioSection', () =>
+const PortfolioSection = preloadable('PortfolioSection', () =>
   import('./components/PortfolioSection').then((mod) => ({ default: mod.PortfolioSection }))
 );
 const TestimonialsSection = lazyTracked('TestimonialsSection', () =>
   import('./components/TestimonialsSection').then((mod) => ({ default: mod.TestimonialsSection }))
 );
-const ServicesSection = lazyTracked('ServicesSection', () =>
+const ServicesSection = preloadable('ServicesSection', () =>
   import('./components/ServicesSection').then((mod) => ({ default: mod.ServicesSection }))
 );
 const DifferentialsSection = lazyTracked('DifferentialsSection', () =>
@@ -123,19 +132,38 @@ const LegalModals = lazyTracked('LegalModals', () =>
 const SitemapModal = lazyTracked('SitemapModal', () =>
   import('./components/SitemapModal').then((mod) => ({ default: mod.SitemapModal }))
 );
-const CaseDetailPage = lazyTracked('CaseDetailPage', () =>
+const CaseDetailPage = preloadable('CaseDetailPage', () =>
   import('./components/CaseDetailPage').then((mod) => ({ default: mod.CaseDetailPage }))
 );
 const ProjectImageView = lazyTracked('ProjectImageView', () =>
   import('./components/ProjectImageView').then((mod) => ({ default: mod.ProjectImageView }))
 );
 
-export default function App() {
-  const [currentScreen, setCurrentScreen] = useState<ScreenId>(() => {
-    const route = routeAtLocation(location);
-    if (route.startsWith('case/')) return 'portfolio';
-    return SCREENS.find(s => s.id === route)?.id ?? 'inicio';
-  });
+export interface InitialPage {
+  screen: ScreenId;
+  project: PortfolioProjectData | null;
+  year: number;
+}
+
+export async function prepareInitialPage(pathname: string, year: number): Promise<InitialPage> {
+  const route = routeAtLocation({ pathname, hash: '' });
+  const projectId = route.startsWith('case/') ? route.slice(5) : null;
+  if (projectId) {
+    const { getProjectById } = await import('./portfolioData');
+    const project = getProjectById(projectId);
+    if (project) {
+      await CaseDetailPage.preload();
+      return { screen: 'portfolio', project, year };
+    }
+  }
+  const screen = SCREENS.find(item => item.id === route)?.id ?? 'inicio';
+  if (screen === 'servicos') await ServicesSection.preload();
+  if (screen === 'portfolio') await PortfolioSection.preload();
+  return { screen, project: null, year };
+}
+
+export default function App({ initialPage }: { initialPage: InitialPage }) {
+  const [currentScreen, setCurrentScreen] = useState<ScreenId>(initialPage.screen);
   const [direction, setDirection] = useState<number>(1);
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
   const [hasMountedLegal, setHasMountedLegal] = useState<boolean>(false);
@@ -237,10 +265,8 @@ export default function App() {
   const hasFinePointer = useFinePointer();
   const { heroRef, eligible } = useWhatsAppEligibility();
   const whatsApp = useWhatsAppSchedule(eligible, isWhatsAppBubbleOpen);
-  const [activeProject, setActiveProject] = useState<PortfolioProjectData | null>(null);
-  const [catalogStatus, setCatalogStatus] = useState<'idle' | 'loading' | 'error'>(() =>
-    routeAtLocation(location).startsWith('case/') ? 'loading' : 'idle'
-  );
+  const [activeProject, setActiveProject] = useState<PortfolioProjectData | null>(initialPage.project);
+  const [catalogStatus, setCatalogStatus] = useState<'idle' | 'loading' | 'error'>('idle');
   const routeVersion = useRef(0);
   const [activeImageView, setActiveImageView] = useState<{
     projectId: string;
@@ -251,7 +277,7 @@ export default function App() {
 
   // Armazenamento em memória das posições de scroll exclusivamente para o fluxo Portfólio <-> Case <-> Imagem
   const scrollPositionsRef = useRef<Record<string, number>>({});
-  const currentRouteKeyRef = useRef<string>('inicio');
+  const currentRouteKeyRef = useRef<string>(initialPage.project ? `case/${initialPage.project.id}` : initialPage.screen);
   const isRestoringScrollRef = useRef<boolean>(false);
   const activeScrollJobCancelRef = useRef<(() => void) | null>(null);
 
@@ -509,13 +535,12 @@ export default function App() {
   // antes do carregamento".
 
   // Modo de alto contraste para acessibilidade
-  const [isHighContrast] = useState<boolean>(() => {
+  const [isHighContrast, setIsHighContrast] = useState(false);
+  useEffect(() => {
     try {
-      return localStorage.getItem('elosites_contrast') === 'high';
-    } catch {
-      return false;
-    }
-  });
+      setIsHighContrast(localStorage.getItem('elosites_contrast') === 'high');
+    } catch {}
+  }, []);
 
   // Registro de limpeza automática caso o usuário abra modais jurídicos sob demanda
 
@@ -866,8 +891,11 @@ export default function App() {
 
   // Registro unificado de listeners popstate e hashchange com sincronização na montagem
   useEffect(() => {
-    // Sincronização inicial direta
-    syncRouteFromHash('init');
+    // Fragments are available only after hydration. A canonical case is
+    // already rendered with its project and must not re-enter the loading state.
+    if (!initialPage.project || routeAtLocation(window.location) !== `case/${initialPage.project.id}`) {
+      void syncRouteFromHash('init');
+    }
 
     const handlePopState = () => {
       syncRouteFromHash('popstate');
@@ -885,7 +913,7 @@ export default function App() {
       window.removeEventListener('popstate', handlePopState);
       window.removeEventListener('hashchange', handleHashChange);
     };
-  }, [syncRouteFromHash]);
+  }, [initialPage.project, syncRouteFromHash]);
 
   // Ao trocar de tela institucional pelo menu superior, rodapé ou CTAs, abre sempre no topo (scrollY = 0)
   const navigateToScreen = useCallback(
@@ -1303,6 +1331,7 @@ export default function App() {
         inert={isMenuOpen}
       >
         <Footer
+          initialYear={initialPage.year}
           onOpenPrivacy={() => {
             setHasMountedLegal(true);
             setLegalModal('privacy');

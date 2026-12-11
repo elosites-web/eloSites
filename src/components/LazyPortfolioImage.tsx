@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useHydrating } from '../mediaPrefs';
 import { getPortfolioImageSource } from '../portfolioResponsiveImages';
 
 export interface LazyPortfolioImageProps {
@@ -32,7 +33,8 @@ export const LazyPortfolioImage: React.FC<LazyPortfolioImageProps> = ({
   height,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [isInView, setIsInView] = useState<boolean>(priority);
+  const preRendered = useRef(useHydrating()).current;
+  const [isInView, setIsInView] = useState(priority || preRendered);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [hasError, setHasError] = useState<boolean>(false);
 
@@ -41,7 +43,7 @@ export const LazyPortfolioImage: React.FC<LazyPortfolioImageProps> = ({
   const effectiveSizes = !priority && slot ? `auto, ${slot}` : slot;
 
   useEffect(() => {
-    if (priority) {
+    if (priority || preRendered) {
       setIsInView(true);
       return;
     }
@@ -73,7 +75,7 @@ export const LazyPortfolioImage: React.FC<LazyPortfolioImageProps> = ({
     return () => {
       observer.disconnect();
     };
-  }, [rootMargin, priority, src]);
+  }, [rootMargin, priority, preRendered, src]);
 
   // Se o src mudar (ex.: alternando entre projetos), reseta o estado de carregamento
   useEffect(() => {
@@ -88,7 +90,7 @@ export const LazyPortfolioImage: React.FC<LazyPortfolioImageProps> = ({
       onClick={onClick}
     >
       {/* Placeholder sutil enquanto a imagem ainda não entrou na margem de 500px ou não terminou de decodificar */}
-      {!isLoaded && !hasError && (
+      {!preRendered && !isLoaded && !hasError && (
         <div
           className="absolute inset-0 bg-[#070b18] flex items-center justify-center animate-pulse z-0 pointer-events-none"
           aria-hidden="true"
@@ -135,7 +137,7 @@ export const LazyPortfolioImage: React.FC<LazyPortfolioImageProps> = ({
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
             className={`${className} transition-opacity duration-300 ${
-              isLoaded ? 'opacity-100' : 'opacity-0'
+              preRendered || isLoaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
         </picture>

@@ -7,7 +7,8 @@ from playwright.sync_api import expect
 from site_browser import BrowserSite
 
 
-PROJECTS = ("jv-salvaia", "toledo-seguranca", "garagem-mailasque", "duelo-fim-de-ano")
+PROJECTS_WITH_SOCIAL_PREVIEWS = ("jv-salvaia", "toledo-seguranca", "garagem-mailasque", "duelo-fim-de-ano")
+PROJECTS = PROJECTS_WITH_SOCIAL_PREVIEWS + ("historias-da-fe", "jl-jardinagem")
 ORIGIN = "https://elosites.ia.br"
 
 
@@ -34,12 +35,15 @@ class PortfolioPages(BrowserSite):
                     for p in PROJECTS:
                         expect(page.locator(f'main a[href="/portfolio/{p}/"]')).to_be_visible()
                 elif path.startswith("/portfolio/"):
-                    expect(page.get_by_role("heading", name="Desafio")).to_be_visible()
-                    expect(page.get_by_role("heading", name="Solução")).to_be_visible()
+                    expect(page.get_by_role("heading", name="O Desafio do Negócio")).to_be_visible()
+                    expect(page.get_by_role("heading", name="Solução Desenvolvida pela ēloSites")).to_be_visible()
                     image = page.locator('meta[property="og:image"]').get_attribute("content")
-                    response = page.request.get(self.base + urlsplit(image).path)
-                    self.assertEqual(response.status, 200)
-                    self.assertEqual(response.headers["content-type"], "image/jpeg")
+                    project = path.split("/")[-2]
+                    self.assertEqual(image, ORIGIN + f"/portfolio-previas/{project}.jpg")
+                    if project in PROJECTS_WITH_SOCIAL_PREVIEWS:
+                        response = page.request.get(self.base + urlsplit(image).path)
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(response.headers["content-type"], "image/jpeg")
                     images.add(image)
         self.assertEqual(len(titles), len(paths))
         self.assertEqual(len(images), len(PROJECTS))
