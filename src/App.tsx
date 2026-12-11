@@ -1169,12 +1169,6 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
 
   return (
     <div className={`min-h-screen-dvh text-slate-800 flex flex-col selection:bg-blue-600 selection:text-white relative ${isHighContrast ? 'high-contrast' : ''}`}>
-      {/* Cursor personalizado de mira redonda para dispositivos desktop com ponteiro fino */}
-      {hasFinePointer && (
-        <SectionErrorBoundary>
-          <Suspense fallback={null}><CustomCursor /></Suspense>
-        </SectionErrorBoundary>
-      )}
 
       {/* Link de pular para o conteúdo (primeiro elemento focável) */}
       <a
@@ -1194,15 +1188,7 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
       </div>
 
       {/* Fundo de código com parallax de scroll (camada fixa, leve, sem imagem raster) */}
-      <CodeBackground />
 
-      {/* Barra de Progresso de Leitura no Topo */}
-      {!isMenuOpen && (
-        <ReadingProgressBar
-          key={activeImageView ? `img-${activeImageView.projectId}` : activeCaseId ? `case-${activeCaseId}` : currentScreen}
-          currentScreen={currentScreen}
-        />
-      )}
 
       {/* Header Fixo com Botão Único "MENU DE NAVEGAÇÃO" */}
       <Header
