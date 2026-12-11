@@ -63,7 +63,6 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
-            if (id.includes('/three/')) return 'vendor-three';
             if (id.includes('/motion/') || id.includes('/framer-motion/')) return 'vendor-motion';
             if (id.includes('/react-dom/') || id.includes('/react/')) return 'vendor-react';
             if (id.includes('/lucide-react/')) return 'vendor-icons';
@@ -75,8 +74,6 @@ export default defineConfig(() => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
-        react: path.resolve(__dirname, 'node_modules/react'),
-        'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
       },
       dedupe: ['react', 'react-dom'],
     },

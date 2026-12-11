@@ -1,7 +1,7 @@
 import { followInApp, projectUrl } from '../sitePages';
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { shouldReduceMedia } from '../mediaPrefs';
+import { motion } from 'motion/react';
+import { useHydrating, useReducedMedia } from '../mediaPrefs';
 import {
   ExternalLink,
   Maximize2,
@@ -361,8 +361,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   const [filter, setFilter] = useState<'all' | 'landing' | 'institutional'>('all');
 
   // Detecção de preferências de acessibilidade e redução de movimento
-  const systemPrefersReduced = useReducedMotion();
-  const prefersReduced = Boolean(systemPrefersReduced || shouldReduceMedia());
+  const prefersReduced = useReducedMedia();
+  const startsVisible = React.useRef(useHydrating()).current;
 
   const filteredProjects = PORTFOLIO_PROJECTS.filter((p) => {
     if (filter === 'all') return true;
@@ -453,7 +453,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
           {/* Grade de Projetos Reais */}
           <motion.div
-            initial={{ opacity: 0, y: prefersReduced ? 0 : 24 }}
+            initial={startsVisible ? false : { opacity: 0, y: prefersReduced ? 0 : 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05, margin: '0px 0px 80px 0px' }}
             transition={{ duration: prefersReduced ? 0 : 0.55, ease: [0.16, 1, 0.3, 1] }}
@@ -483,7 +483,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 
         {/* Banner Inferior com Conversão Direta (sem tilt — removido dez/2026) */}
         <motion.div
-          initial={{ opacity: 0, y: prefersReduced ? 0 : 20 }}
+          initial={startsVisible ? false : { opacity: 0, y: prefersReduced ? 0 : 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.01, margin: '0px 0px 80px 0px' }}
           transition={{ duration: prefersReduced ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}

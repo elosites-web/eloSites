@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 
 // Preferências/limitações do aparelho usadas para decidir se animações pesadas devem rodar.
 
@@ -167,6 +167,22 @@ export function getMotionTier(): MotionTier {
   if (hasFinePointer() && capable) return 'full';
 
   return 'lite';
+}
+
+// React uses the server snapshot for the hydration render, including inside
+// Suspense boundaries that hydrate after their parent has already mounted.
+const subscribeToHydration = () => () => {};
+
+export function useHydrating() {
+  return useSyncExternalStore(subscribeToHydration, () => false, () => true);
+}
+
+export function useMotionTier(): MotionTier {
+  return useHydrating() ? 'lite' : getMotionTier();
+}
+
+export function useReducedMedia() {
+  return !useHydrating() && shouldReduceMedia();
 }
 
 /**

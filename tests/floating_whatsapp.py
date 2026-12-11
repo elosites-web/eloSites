@@ -22,6 +22,8 @@ class FloatingWhatsAppTests(BrowserSite):
           addEventListener('elosites-bubble-visibility', e => bubbleEvents.push(e.detail.isVisible));""")
         try:
             page.goto(f"http://127.0.0.1:{self.server.server_port}/#{route}")
+            # The static Hero can be visible before React starts the timers.
+            page.locator('html[style*="color-scheme: dark"]').wait_for(state="attached")
             yield page, downloads
             self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), page.evaluate("innerWidth"))
             self.assertEqual(errors, [])

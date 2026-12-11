@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
-import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
+import { motion } from 'motion/react';
+import { useMotionTier, useReducedMedia } from '../mediaPrefs';
 
 interface Interactive3DCardProps {
   children: React.ReactNode;
@@ -44,9 +44,8 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
   const rafIdRef = useRef<number | null>(null);
   const pointerPosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
 
-  const systemPrefersReduced = useReducedMotion();
-  const prefersReduced = Boolean(systemPrefersReduced || shouldReduceMedia());
-  const tier = getMotionTier();
+  const prefersReduced = useReducedMedia();
+  const tier = useMotionTier();
   const glareEnabled = glare && !prefersReduced && tier !== 'none';
 
   useEffect(() => {

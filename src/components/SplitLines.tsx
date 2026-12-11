@@ -1,5 +1,5 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { getMotionTier } from '../mediaPrefs';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { useReveal } from './Reveal';
 
 interface SplitLinesProps {
   /** Texto completo do título. Permanece no DOM; nada é inventado. */
@@ -21,15 +21,11 @@ interface SplitLinesProps {
  */
 export const SplitLines: React.FC<SplitLinesProps> = ({ text, as, className = '', id }) => {
   const Tag = (as ?? 'h2') as React.ElementType;
-  const enabled = React.useRef(getMotionTier() !== 'none').current;
-  const containerRef = useRef<HTMLElement | null>(null);
+  const { ref: containerRef, visible, enabled } = useReveal({ threshold: 0.25, rootMargin: '0px' });
   const lastWidthRef = useRef<number | null>(null);
   const [lineMap, setLineMap] = useState<number[]>([]);
-  const [isMeasured, setIsMeasured] = useState(!enabled);
-  const [inView, setInView] = useState(!enabled);
 
   const words = React.useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
-  const visible = !enabled || (inView && isMeasured);
 
   // Agrupa palavras por linha visual para que o stagger seja por linha.
   useLayoutEffect(() => {
@@ -43,10 +39,7 @@ export const SplitLines: React.FC<SplitLinesProps> = ({ text, as, className = ''
     const measure = () => {
       if (cancelled) return;
       const spans = el.querySelectorAll<HTMLElement>('[data-sl-word]');
-      if (!spans.length) {
-        setIsMeasured(true);
-        return;
-      }
+      if (!spans.length) return;
 
       // Lê todos os offsetTop em uma única passagem contígua (sem intercalar escritas no DOM)
       const tops: number[] = [];
@@ -76,7 +69,6 @@ export const SplitLines: React.FC<SplitLinesProps> = ({ text, as, className = ''
         }
         return nextMap;
       });
-      setIsMeasured(true);
     };
 
     const scheduleMeasure = () => {
@@ -135,29 +127,6 @@ export const SplitLines: React.FC<SplitLinesProps> = ({ text, as, className = ''
       }
     };
   }, [enabled, words]);
-
-  useEffect(() => {
-    if (!enabled) {
-      setInView(true);
-      return;
-    }
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [enabled]);
 
   if (!enabled) {
     return (

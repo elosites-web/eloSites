@@ -1,10 +1,6 @@
-import React, { useRef } from 'react';
-import {
-  motion,
-  useInView,
-  useReducedMotion,
-} from 'motion/react';
-import { getMotionTier } from '../mediaPrefs';
+import React from 'react';
+import { motion } from 'motion/react';
+import { useReveal } from './Reveal';
 import { MOTION_CONFIG } from '../motionConfig';
 
 interface AssembleWordProps {
@@ -25,7 +21,7 @@ const AssembleWord: React.FC<AssembleWordProps> = ({ inView, index, children }) 
   return (
     <motion.span
       aria-hidden="true"
-      initial={{ opacity: 0.1, y: 16, filter: 'blur(5px)' }}
+      initial={false}
       animate={
         inView
           ? { opacity: 1, y: 0, filter: 'blur(0px)' }
@@ -77,15 +73,7 @@ export const ScrollAssemble: React.FC<ScrollAssembleProps> = ({
   id,
 }) => {
   const Tag = (as ?? 'h2') as React.ElementType;
-  const containerRef = useRef<HTMLElement | null>(null);
-  const systemPrefersReduced = useReducedMotion();
-  const enabled = React.useRef(
-    getMotionTier() !== 'none' && !systemPrefersReduced
-  ).current;
-
-  // Dispara a montagem quando o título entra na tela (um pouco antes, com
-  // margem), uma única vez. Não depende mais da posição do scroll.
-  const inView = useInView(containerRef, { once: true, margin: '0px 0px -40px 0px' });
+  const { ref: containerRef, visible: inView, enabled } = useReveal({ rootMargin: '0px 0px -40px 0px' });
 
   const words = React.useMemo(() => text.split(/\s+/).filter(Boolean), [text]);
 

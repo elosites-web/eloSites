@@ -1,7 +1,7 @@
 import React from 'react';
 import { SERVICES } from '../serviceData';
-import { motion, useReducedMotion } from 'motion/react';
-import { shouldReduceMedia } from '../mediaPrefs';
+import { motion } from 'motion/react';
+import { useHydrating, useReducedMedia } from '../mediaPrefs';
 import {
   Target,
   Building2,
@@ -38,8 +38,8 @@ const FadeInBlock: React.FC<FadeInBlockProps> = ({
   className = '',
   yOffset = 12,
 }) => {
-  const systemPrefersReduced = useReducedMotion();
-  const prefersReduced = Boolean(systemPrefersReduced || shouldReduceMedia());
+  const prefersReduced = useReducedMedia();
+  const startsVisible = React.useRef(useHydrating()).current;
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -47,7 +47,7 @@ const FadeInBlock: React.FC<FadeInBlockProps> = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset }}
+      initial={startsVisible ? false : { opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '0px 0px 50px 0px' }}
       transition={{

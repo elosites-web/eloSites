@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'motion/react';
-import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
+import { useHydrating, useMotionTier } from '../mediaPrefs';
 
 interface TypewriterSloganProps {
   mode?: 'inicio' | 'all';
@@ -69,14 +68,11 @@ export const TypewriterSlogan: React.FC<TypewriterSloganProps> = ({
   mode = 'all',
   className = '',
 }) => {
-  const systemPrefersReduced = useReducedMotion();
-  const isReduced = Boolean(
-    systemPrefersReduced || shouldReduceMedia() || getMotionTier() === 'none'
-  );
-  // O slogan só é digitado letra por letra no tier 'full' (desktop capaz).
-  // Em 'lite' (celular e PC fraco) a frase aparece completa de imediato: o
-  // título precisa estar legível no primeiro paint, sem começar quase invisível.
-  const showInstant = isReduced || getMotionTier() !== 'full';
+  const hydrating = useHydrating();
+  const motionTier = useMotionTier();
+  // Keep a pre-rendered slogan visible through hydration, even on desktops
+  // that support the typewriter animation on subsequent client navigation.
+  const showInstant = useRef(hydrating || motionTier !== 'full').current;
 
   const wordTextRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const cursorRefs = useRef<(HTMLSpanElement | null)[]>([]);
