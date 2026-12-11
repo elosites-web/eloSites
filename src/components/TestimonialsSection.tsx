@@ -842,25 +842,9 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                 }}
               />
 
-              {/* Anel orbital superior para reforçar a leitura espacial do cilindro 3D.
-                  O anel inferior foi REMOVIDO (2026-12-08): a elipse brilhante na base dos cards
-                  era a "mancha" que o dono do site via — uma faixa clara sob os cards. A base
-                  fica limpa; o anel superior continua marcando o topo do cilindro. */}
-              {total > 1 && !prefersReduced && (
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute left-1/2 top-2 -translate-x-1/2 w-[78%] max-w-[680px] h-7 rounded-[100%] border transition-all duration-500 ${
-                    isRotating
-                      ? 'border-[#6677a1]'
-                      : 'border-[#303d59]'
-                  }`}
-                  style={{
-                    background:
-                      'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 60%, transparent 80%)',
-                    transform: 'translateX(-50%) rotateX(76deg)',
-                  }}
-                />
-              )}
+              {/* Anéis orbitais do cilindro REMOVIDOS (inferior em 2026-12-08, superior em
+                  2026-12-11): as elipses brilhantes acima/abaixo dos cards eram lidas pelo
+                  dono do site como "mancha" — faixa clara solta no fundo. Topo e base limpos. */}
 
               {/* Botões laterais de navegação (visíveis em telas médias e grandes, mantendo fácil alcance) */}
               {total > 1 && (

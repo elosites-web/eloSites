@@ -649,7 +649,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                             ))}
                           </div>
                           <div className="scroll-fade-text pt-3 border-t border-[#303d59] flex items-center justify-between text-[10px] text-slate-400">
-                            <span className="text-emerald-400">✓ 0 erros de sintaxe</span>
+                            <span className="text-emerald-400">✓ Sem erros de sintaxe</span>
                             <span>TypeScript 5.6 • Vite 6</span>
                           </div>
                         </div>
