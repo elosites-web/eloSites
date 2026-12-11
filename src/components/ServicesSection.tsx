@@ -69,7 +69,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
   return (
     <section
       id="servicos"
-      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#090e20]/30 backdrop-blur-[0.5px] relative"
+      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#090e20]/30 relative"
     >
       {/* Luz ambiente de fundo */}
       <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/3 left-0 w-80 h-80 bg-indigo-500/[0.07] blur-[130px] rounded-full pointer-events-none" />

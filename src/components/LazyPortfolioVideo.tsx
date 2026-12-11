@@ -18,6 +18,10 @@ export const LazyPortfolioVideo: React.FC<LazyPortfolioVideoProps> = (props) => 
 );
 
 const PLAY_THRESHOLD = 0.3;
+// Limite global: no máximo 2 vídeos do portfólio decodificando ao mesmo tempo.
+// Ao entrar um terceiro, o que começou primeiro pausa (o pôster volta a cobrir).
+const MAX_CONCURRENT_VIDEOS = 2;
+const playingVideos: Array<() => void> = [];
 const FRAMES_BEFORE_REVEAL = 12;
 const REVEAL_WITHOUT_FRAME_CALLBACK_MS = 600;
 const MAX_REVEAL_WAIT_MS = 2500;
@@ -28,7 +32,7 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
   alt,
   className = '',
   wrapperClassName = 'relative w-full h-full overflow-hidden',
-  rootMargin = '500px 0px 500px 0px',
+  rootMargin = '250px 0px 250px 0px',
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [shouldPreload, setShouldPreload] = useState(false);
@@ -96,6 +100,8 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
     };
 
     const pausePlayback = () => {
+      const idx = playingVideos.indexOf(pausePlayback);
+      if (idx >= 0) playingVideos.splice(idx, 1);
       cancelPlayback?.();
       cancelPlayback = undefined;
       video.pause();
@@ -108,6 +114,10 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
             pausePlayback();
             setHasPresentedFrames(false);
           } else if (entry.intersectionRatio >= PLAY_THRESHOLD && !cancelPlayback) {
+            while (playingVideos.length >= MAX_CONCURRENT_VIDEOS) {
+              playingVideos[0]?.();
+            }
+            playingVideos.push(pausePlayback);
             startPlayback();
           }
         }

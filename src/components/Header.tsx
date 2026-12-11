@@ -271,8 +271,8 @@ export const Header: React.FC<HeaderProps> = ({
       <header
         ref={headerRef}
         id="header-nav"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md border-b border-blue-500/20 py-2 sm:py-2.5 shadow-xl shadow-black/60 pointer-events-auto ${
-          isMenuOpen ? 'bg-[#090E23]' : 'bg-[#050814]/90'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-blue-500/20 py-2 sm:py-2.5 shadow-xl shadow-black/60 pointer-events-auto ${
+          isMenuOpen ? 'bg-[#090E23]' : 'bg-[#050814]/95'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">

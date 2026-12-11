@@ -58,7 +58,7 @@ export default defineConfig(() => {
     appType: 'mpa' as const,
     plugins: [react(), tailwindcss(), cartaoFallbackPlugin(), staticPages()],
     build: {
-      target: 'es2019',
+      target: 'es2020',
       rollupOptions: {
         output: {
           manualChunks(id) {
