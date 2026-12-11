@@ -19,7 +19,7 @@ export const FounderCard: React.FC<FounderCardProps> = ({ className = '' }) => {
 
   return (
     <BiReveal direction="up" delay={80} className={`w-full ${className}`}>
-      <div className="relative w-full rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#070b1a]/95 border border-indigo-500/20 shadow-2xl shadow-black/80 backdrop-blur-xl overflow-hidden group hover:border-indigo-500/35 transition-all duration-300">
+      <div className="relative w-full rounded-3xl p-6 sm:p-8 lg:p-10 bg-[#070b1a]/95 border border-indigo-500/20 shadow-2xl shadow-black/80 overflow-hidden group hover:border-indigo-500/35 transition-all duration-300">
         {/* Cantoneiras decorativas técnicas (top-left & bottom-right) */}
         <div
           className="absolute top-3.5 left-3.5 w-4 h-4 border-t-2 border-l-2 border-indigo-400/40 rounded-tl pointer-events-none"

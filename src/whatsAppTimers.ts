@@ -33,6 +33,7 @@ export function useWhatsAppSchedule(eligible: boolean, bubbleVisible: boolean) {
   const [requested, setRequested] = useState(false);
   const [phase, setPhase] = useState<'first' | 'open' | 'repeat'>('first');
   const [held, setHeld] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     let timer: number;
@@ -60,12 +61,12 @@ export function useWhatsAppSchedule(eligible: boolean, bubbleVisible: boolean) {
     setPhase(current => current === phase ? next : current);
   }, [phase]);
   const close = useCallback(() => {
-    setPhase(previous => previous === 'open' ? 'repeat' : previous);
+    setDismissed(true);
     setHeld(false);
   }, []);
 
-  const open = phase === 'open';
-  const counting = loaded && eligible && (!open || (bubbleVisible && !held));
+  const open = phase === 'open' && !dismissed;
+  const counting = loaded && eligible && !dismissed && (!open || (bubbleVisible && !held));
   useEligibleTimeout(WA_TIMINGS[phase], counting, advance);
   return { requested, open, held, setHeld, close };
 }

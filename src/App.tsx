@@ -236,6 +236,9 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
   // preloadScreens.ts. (dez/2026)
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    // Escalonado: um chunk por vez, com respiro entre eles, para o parse
+    // não travar a rolagem em aparelhos fracos (performance, dez/2026).
+    const timers: number[] = [];
     const preloadAllScreens = () => {
       const ids: ScreenId[] = [
         'servicos',
@@ -246,20 +249,26 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
         'parceria-trafego',
         'faq',
       ];
-      ids.forEach((id) => preloadScreen(id));
+      ids.forEach((id, index) => {
+        timers.push(window.setTimeout(() => preloadScreen(id), index * 700));
+      });
     };
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
       cancelIdleCallback?: (id: number) => void;
     };
     if (typeof w.requestIdleCallback === 'function') {
-      const idleId = w.requestIdleCallback(preloadAllScreens, { timeout: 4000 });
+      const idleId = w.requestIdleCallback(preloadAllScreens, { timeout: 8000 });
       return () => {
         w.cancelIdleCallback?.(idleId);
+        timers.forEach((timer) => window.clearTimeout(timer));
       };
     }
-    const timer = window.setTimeout(preloadAllScreens, 2500);
-    return () => window.clearTimeout(timer);
+    const timer = window.setTimeout(preloadAllScreens, 4000);
+    return () => {
+      window.clearTimeout(timer);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
   }, []);
 
   // Estados dedicados de navegação para Case e Captura de Imagem (Substituição de modais por páginas)

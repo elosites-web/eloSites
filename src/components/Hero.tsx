@@ -180,7 +180,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
     // Código completo de imediato quando o movimento é reduzido OU o tier não
     // é 'full': em 'lite' (celular e PC fraco) não há digitação de código — são
     // menos loops de animação no primeiro carregamento e o mockup já nasce legível.
-    if (isReduced || motionTier !== 'full') {
+    if (isReduced || motionTier === 'none') {
       for (let i = 0; i < HERO_CODE_LINES.length; i++) {
         const textEl = codeLineTextRefs.current[i];
         const ghostEl = codeLineGhostRefs.current[i];
@@ -615,24 +615,24 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                           </div>
 
                           {/* Mini Indicador de Pilares na Tela */}
-                          <div className="scroll-fade-text relative z-10 grid grid-cols-4 gap-1.5 pt-2 border-t border-[#303d59] text-slate-300">
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
-                              <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
+                          <div className="scroll-fade-text relative z-10 grid grid-cols-4 gap-1.5 pt-2 border-t border-[#303d59] text-slate-300 w-full">
+                            <div className="flex items-center justify-center text-center h-6 sm:h-7 px-0.5 rounded-md bg-[#10182c] border border-[#303d59] min-w-0">
+                              <span className="font-mono text-[8px] sm:text-[10px] font-semibold text-slate-200 tracking-wide sm:tracking-wider uppercase text-center whitespace-nowrap">
                                 Design
                               </span>
                             </div>
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
-                              <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
+                            <div className="flex items-center justify-center text-center h-6 sm:h-7 px-0.5 rounded-md bg-[#10182c] border border-[#303d59] min-w-0">
+                              <span className="font-mono text-[8px] sm:text-[10px] font-semibold text-slate-200 tracking-wide sm:tracking-wider uppercase text-center whitespace-nowrap">
                                 Veloz
                               </span>
                             </div>
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
-                              <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
+                            <div className="flex items-center justify-center text-center h-6 sm:h-7 px-0.5 rounded-md bg-[#10182c] border border-[#303d59] min-w-0">
+                              <span className="font-mono text-[8px] sm:text-[10px] font-semibold text-slate-200 tracking-wide sm:tracking-wider uppercase text-center whitespace-nowrap">
                                 SEO
                               </span>
                             </div>
-                            <div className="flex items-center justify-center text-center py-1 px-1 rounded-md bg-[#10182c] border border-[#303d59]">
-                              <span className="font-mono text-[9px] sm:text-[10px] font-semibold text-slate-200 tracking-wider uppercase text-center">
+                            <div className="flex items-center justify-center text-center h-6 sm:h-7 px-0.5 rounded-md bg-[#10182c] border border-[#303d59] min-w-0">
+                              <span className="font-mono text-[8px] sm:text-[10px] font-semibold text-slate-200 tracking-wide sm:tracking-wider uppercase text-center whitespace-nowrap">
                                 Mobile
                               </span>
                             </div>

@@ -116,7 +116,7 @@ export const DifferentialsSection: React.FC<DifferentialsSectionProps> = () => {
                         <div
                           className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 ${
                             item.isWhatsApp
-                              ? 'bg-[#25D366] text-white border border-emerald-300/40'
+                              ? 'bg-emerald-700 text-white border border-emerald-300'
                               : 'bg-[#10182c] border border-[#303d59] text-[#ffde59]'
                           }`}
                         >
