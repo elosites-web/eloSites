@@ -18,7 +18,6 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { SplitLines } from './SplitLines';
 import { SITE_CONFIG, PAYMENT_CONDITIONS, whatsappUrl } from '../types';
 import { Interactive3DCard } from './Interactive3DCard';
 import { MagneticButton } from './MagneticButton';
@@ -83,11 +82,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
             <div className="commercial-kicker section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold uppercase">
               <span>SERVIÇOS & CONDIÇÕES COMERCIAIS</span>
             </div>
-            <SplitLines
-              as="h1"
-              text="Qual site faz sentido para você?"
-              className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance leading-tight"
-            />
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance leading-tight">
+              Qual site faz sentido para você?
+            </h1>
             <p className="text-base sm:text-lg text-slate-300/95 leading-relaxed">
               Você escolhe uma página ou um site com várias páginas. O preço depende do conteúdo e do tamanho do projeto. Combinamos o valor e a forma de pagamento antes de começar. Confira as condições abaixo.
             </p>
@@ -97,15 +94,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
           <div
             className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 lg:gap-8 max-w-5xl mx-auto w-full min-w-0 items-stretch service-list"
           >
-            {SERVICES.map((service, index) => {
+            {SERVICES.map((service) => {
               const Icon = service.id === 'landing-page' ? Target : Building2;
               const ctaUrl = whatsappUrl(service.ctaMessage);
 
               return (
-                <BiReveal
+                <div
                   key={service.id}
-                  direction={index === 0 ? 'left' : 'tilt'}
-                  index={index}
                   className="h-full w-full min-w-0 max-w-full flex flex-col scroll-snap-card card-snap-item"
                 >
                   <Interactive3DCard maxTilt={1.2} allowDrag={true} animatedBorder={false} className="h-full w-full min-w-0 max-w-full flex flex-col flex-1">
@@ -123,17 +118,17 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                           </span>
                         </div>
 
-                        <FadeInBlock delay={40}>
+                        <div>
                           <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white mb-2">
                             {service.title}
                           </h3>
                           <p className="text-[15px] sm:text-base text-slate-200 leading-relaxed font-normal">
                             {service.description}
                           </p>
-                        </FadeInBlock>
+                        </div>
 
                         {/* Destaques principais do formato */}
-                        <FadeInBlock delay={80} className="space-y-2.5 pt-4 border-t border-[#303d59]">
+                        <div className="space-y-2.5 pt-4 border-t border-[#303d59]">
                           <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold block">
                             Destaques do formato:
                           </span>
@@ -148,22 +143,22 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                               </div>
                             ))}
                           </div>
-                        </FadeInBlock>
+                        </div>
 
                         {/* Caixa de Nota de Escopo */}
-                        <FadeInBlock delay={110} className="pt-2">
+                        <div className="pt-2">
                           <div className="rounded-[1.1rem] border border-[#303d59] bg-[#10182c] p-3.5">
                             <div className="flex items-start gap-2.5 text-[13px] sm:text-[13.5px] text-slate-300 leading-relaxed">
                               <Info className="w-4 h-4 text-[#ffde59] shrink-0 mt-0.5" aria-hidden="true" />
                               <span>{service.scopeNote}</span>
                             </div>
                           </div>
-                        </FadeInBlock>
+                        </div>
                       </div>
 
                       {/* Bloco de Orçamento Personalizado & CTA */}
                       <div className="mt-auto pt-5 border-t border-[#303d59] space-y-4 flex flex-col justify-end">
-                        <FadeInBlock delay={140} className="p-3.5 sm:p-4 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] space-y-1.5">
+                        <div className="p-3.5 sm:p-4 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] space-y-1.5">
                           <div className="flex items-center justify-between">
                             <span className="text-[12.5px] sm:text-xs font-semibold text-[#d6e0ff] uppercase tracking-wide">
                               Proposta Comercial
@@ -175,7 +170,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                           <p className="text-[13px] sm:text-sm text-slate-200 leading-relaxed">
                             Definido pelo escopo do projeto. Confira abaixo as opções no Pix, no débito e no cartão.
                           </p>
-                        </FadeInBlock>
+                        </div>
 
                         <MagneticButton
                           href={ctaUrl}
@@ -192,7 +187,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       </div>
                     </article>
                   </Interactive3DCard>
-                </BiReveal>
+                </div>
               );
             })}
           </div>
@@ -385,9 +380,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                 <div className="glass-card-interactive surface-card commercial-panel service-card scroll-perf-card relative rounded-[1.5rem] border border-[#303d59] hover:border-[#6677a1] p-6 sm:p-8 !mb-0 bracket-panel transition-all">
                   <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                     <FadeInBlock delay={30} className="space-y-2 text-center lg:text-left">
-                      <div className="inline-flex items-center gap-1.5 font-mono text-xs text-(--cor-destaque-comercial) font-semibold uppercase">
-                        <Sparkles className="w-4 h-4" />
-                        <span>Orçamento Sob Medida</span>
+                      <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/35 bg-[#161633] px-3 py-1.5 text-xs font-semibold text-indigo-100">
+                        <Sparkles className="w-3.5 h-3.5 shrink-0 text-violet-300" aria-hidden="true" />
+                        <span>Orçamento personalizado para o seu negócio</span>
                       </div>
                       <h4 className="text-xl sm:text-2xl font-bold text-white">
                         Cada projeto é orçado conforme suas necessidades reais
