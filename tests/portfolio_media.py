@@ -42,3 +42,26 @@ class PortfolioMediaTests(BrowserSite):
             self.assertTrue(poster.evaluate("(img) => img.complete && img.naturalWidth > 0"))
             expect(page.locator("#portfolio video")).to_have_count(0)
             self.assertEqual(media, [])
+
+
+    def test_mobile_badge_fits_and_small_mockup_uses_responsive_poster(self):
+        with self.browser.new_context(
+            viewport={"width": 320, "height": 640}, device_scale_factor=1, reduced_motion="reduce"
+        ) as context:
+            page = context.new_page()
+            page.goto(f"http://127.0.0.1:{self.server.server_port}/portfolio/")
+            cards = page.locator("#portfolio article")
+            for card in cards.all():
+                badge = card.locator("span").filter(has_text="Mobile").filter(has=page.locator("svg")).last
+                expect(badge).to_be_visible()
+                self.assertTrue(badge.evaluate("""badge => {
+                    const phone = badge.parentElement.getBoundingClientRect();
+                    const label = badge.getBoundingClientRect();
+                    const card = badge.closest('article').getBoundingClientRect();
+                    return label.left >= card.left && label.right <= phone.right
+                        && label.bottom <= card.bottom && label.height < 20;
+                }"""))
+            mobile_poster = cards.first.get_by_role("img", name="Versão Mobile do site JV Salvaia Personal Trainer")
+            mobile_poster.scroll_into_view_if_needed()
+            expect(mobile_poster).to_be_visible()
+            self.assertRegex(mobile_poster.evaluate("img => img.currentSrc"), r"-160w\.(avif|webp)$")

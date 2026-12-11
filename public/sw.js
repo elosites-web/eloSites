@@ -54,6 +54,8 @@ self.addEventListener('fetch', (event) => {
   // Ignorar requisições não-GET, extensões, ou dependências do Vite em desenvolvimento
   if (
     request.method !== 'GET' ||
+    request.destination === 'video' ||
+    request.headers.has('range') ||
     !request.url.startsWith('http') ||
     request.url.includes('/node_modules/') ||
     request.url.includes('/@vite/') ||

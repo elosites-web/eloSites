@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { getPortfolioImageSource } from '../portfolioResponsiveImages';
 import { useHydrating, useMotionTier } from '../mediaPrefs';
 
 interface LazyPortfolioVideoProps {
@@ -8,12 +9,14 @@ interface LazyPortfolioVideoProps {
   className?: string;
   wrapperClassName?: string;
   priority?: boolean;
+  sizes?: string;
 }
 
 const PLAY_THRESHOLD = 0.3;
+const STOP_THRESHOLD = 0.15;
 const VIEW_DWELL_MS = 160;
 type Preview = {
-  visible: boolean;
+  visibleRatio: number;
   start: () => void;
   stop: () => void;
 };
@@ -21,23 +24,27 @@ type Preview = {
 const previews = new Map<Element, Preview>();
 let observer: IntersectionObserver | undefined;
 let active: Preview | undefined;
-let pending: number | undefined;
+let pending: { preview: Preview; timer: number } | undefined;
 
 function updatePlayback() {
-  window.clearTimeout(pending);
-  if (active && (document.hidden || !active.visible)) {
+  if (active && (document.hidden || active.visibleRatio < STOP_THRESHOLD)) {
     active.stop();
     active = undefined;
   }
-  if (active || document.hidden) return;
 
-  const next = Array.from(previews.values()).find(preview => preview.visible);
-  if (next) {
-    pending = window.setTimeout(() => {
+  const next = !active && !document.hidden
+    ? Array.from(previews.values()).find(preview => preview.visibleRatio >= PLAY_THRESHOLD)
+    : undefined;
+  if (pending?.preview === next) return;
+  window.clearTimeout(pending?.timer);
+  pending = next && {
+    preview: next,
+    timer: window.setTimeout(() => {
+      pending = undefined;
       active = next;
       next.start();
-    }, VIEW_DWELL_MS);
-  }
+    }, VIEW_DWELL_MS),
+  };
 }
 
 function observePreview(element: Element, preview: Preview) {
@@ -45,10 +52,10 @@ function observePreview(element: Element, preview: Preview) {
     observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const item = previews.get(entry.target);
-        if (item) item.visible = entry.isIntersecting && entry.intersectionRatio >= PLAY_THRESHOLD;
+        if (item) item.visibleRatio = entry.isIntersecting ? entry.intersectionRatio : 0;
       }
       updatePlayback();
-    }, { threshold: PLAY_THRESHOLD });
+    }, { threshold: [STOP_THRESHOLD, PLAY_THRESHOLD] });
     document.addEventListener('visibilitychange', updatePlayback);
   }
 
@@ -57,7 +64,7 @@ function observePreview(element: Element, preview: Preview) {
   return () => {
     observer?.unobserve(element);
     previews.delete(element);
-    preview.visible = false;
+    preview.visibleRatio = 0;
     updatePlayback();
     if (previews.size === 0) {
       observer?.disconnect();
@@ -78,6 +85,7 @@ function PortfolioVideo({
   className = '',
   wrapperClassName = 'relative w-full h-full overflow-hidden',
   priority = false,
+  sizes,
 }: LazyPortfolioVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -98,7 +106,7 @@ function PortfolioVideo({
     const fail = () => setVideoFailed(true);
     video.addEventListener('error', fail);
     const unsubscribe = observePreview(container, {
-      visible: false,
+      visibleRatio: 0,
       start() {
         const id = ++playbackId;
         video.muted = true;
@@ -130,24 +138,37 @@ function PortfolioVideo({
     };
   }, [canPlay, src]);
 
+  const responsive = poster && getPortfolioImageSource(poster);
+  const slot = sizes || (responsive ? responsive.defaultSizes : undefined);
+  const posterSizes = !priority && slot ? `auto, ${slot}` : slot;
   const presented = canPlay && showVideo;
   return (
     <div ref={containerRef} className={wrapperClassName}>
       {poster && !posterFailed ? (
-        <img
-          src={poster}
-          alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
-          decoding="async"
-          className={`absolute inset-0 z-10 h-full w-full bg-slate-900 ${className}`}
+        <picture
+          className="absolute inset-0 z-10 block"
           style={{
             opacity: presented ? 0 : 1,
             visibility: presented ? 'hidden' : 'visible',
             transition: presented ? 'opacity 250ms ease, visibility 0s linear 250ms' : undefined,
           }}
-          onError={() => setPosterFailed(true)}
-        />
+        >
+          {responsive && (
+            <>
+              <source type="image/avif" srcSet={responsive.avifSrcSet} sizes={posterSizes} />
+              <source type="image/webp" srcSet={responsive.webpSrcSet} sizes={posterSizes} />
+            </>
+          )}
+          <img
+            src={poster}
+            alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            decoding="async"
+            className={`h-full w-full bg-slate-900 ${className}`}
+            onError={() => setPosterFailed(true)}
+          />
+        </picture>
       ) : !presented && (
         <div
           className="absolute inset-0 z-10 bg-slate-900 flex flex-col items-center justify-center p-3 text-center text-xs text-slate-400"

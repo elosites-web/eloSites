@@ -83,5 +83,27 @@ class PortfolioPages(BrowserSite):
         page.close()
 
 
+
+    def test_back_from_case_preserves_filtered_mockup_and_scroll(self):
+        with self.browser.new_page(viewport={"width": 390, "height": 700}, reduced_motion="reduce") as page:
+            page.goto(self.base + "/portfolio/")
+            filter_button = page.get_by_role("button", name="Sites Institucionais")
+            filter_button.click()
+            expect(filter_button).to_have_attribute("aria-pressed", "true")
+            card = page.locator("#portfolio article").last
+            mobile = card.get_by_role("button", name="Ver imagem mobile")
+            mobile.click()
+            link = card.get_by_role("link", name="Ver o projeto")
+            link.scroll_into_view_if_needed()
+            original_scroll = page.evaluate("window.scrollY")
+            self.assertGreater(original_scroll, 700)
+            link.click()
+            expect(page.locator("#case-detail-page h1")).to_be_visible()
+            page.go_back()
+            expect(filter_button).to_have_attribute("aria-pressed", "true")
+            expect(mobile).to_have_attribute("aria-pressed", "true")
+            page.wait_for_function("top => Math.abs(window.scrollY - top) <= 2", arg=original_scroll)
+
+
 if __name__ == "__main__":
     unittest.main()

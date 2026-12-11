@@ -649,11 +649,9 @@ article.portfolio-card.bracket-panel::after {
 @keyframes pulseGradientButton {
   0%, 100% {
     transform: scale(1) translateZ(0);
-    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45), 0 0 0 0 rgba(99, 102, 241, 0.55);
   }
   50% {
     transform: scale(1.045) translateZ(0);
-    box-shadow: 0 8px 26px rgba(99, 102, 241, 0.6), 0 0 0 10px rgba(99, 102, 241, 0);
   }
 }
 
@@ -679,24 +677,13 @@ article.portfolio-card.bracket-panel::after {
   }
 }
 
-@keyframes pulseGradientGreenGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
-  }
-  50% {
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.5), 0 0 8px rgba(52, 211, 153, 0.85);
-  }
-}
-
 /* Variante sutil para fora do horário de atendimento (brilho atenuado e respiração mais lenta) */
 @keyframes pulseGradientButtonOffline {
   0%, 100% {
     transform: scale(1) translateZ(0);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.65), 0 0 8px rgba(99, 102, 241, 0.16);
   }
   50% {
     transform: scale(1.018) translateZ(0);
-    box-shadow: 0 6px 16px rgba(30, 41, 59, 0.75), 0 0 12px rgba(245, 158, 11, 0.22);
   }
 }
 
@@ -719,15 +706,6 @@ article.portfolio-card.bracket-panel::after {
   80%, 100% {
     transform: scale(1.65) translateZ(0);
     opacity: 0;
-  }
-}
-
-@keyframes pulseGradientAmberGlowOffline {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.28);
-  }
-  50% {
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22), 0 0 5px rgba(251, 191, 36, 0.45);
   }
 }
 
@@ -768,15 +746,11 @@ article.portfolio-card.bracket-panel::after {
 }
 
 .animate-gradient-dot-glow {
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-  animation: pulseGradientGreenGlow 2s ease-in-out infinite;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4), 0 0 5px rgba(52, 211, 153, 0.5);
 }
 
 .animate-gradient-dot-glow-offline {
-  backface-visibility: hidden;
-  will-change: transform, opacity;
-  animation: pulseGradientAmberGlowOffline 3.4s ease-in-out infinite;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25), 0 0 3px rgba(251, 191, 36, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

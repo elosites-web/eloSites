@@ -23,7 +23,18 @@ function screenshot(src: string, width: number, height: number, widths: number[]
   };
 }
 
+const videoPosterWidths = [480, 800, 1280];
+const videoPosterProjects = [
+  'jv-salvaia', 'toledo-seguranca', 'garagem-mailasque',
+  'duelo-fim-de-ano', 'historias-da-fe', 'jl-jardinagem',
+];
+
 const screenshots = [
+  ...videoPosterProjects.map(id =>
+    screenshot(`/videos/${id}-desktop-poster.jpg`, 1280, 800, videoPosterWidths)
+  ),
+  screenshot('/videos/historias-da-fe-mobile-poster.jpg', 390, 844, [160, 320, 390]),
+  screenshot('/videos/jl-jardinagem-mobile-poster.jpg', 390, 844, [160, 320, 390]),
   screenshot('/portifolio-jvsalvaia-desktop.webp', 1440, 780, desktopWidths),
   screenshot('/portifolio-jvsalvaia-mobile.webp', 1080, 1945, mobileWidths),
   screenshot('/portifolio-toledoseguranca-desktop.webp', 1440, 778, desktopWidths),

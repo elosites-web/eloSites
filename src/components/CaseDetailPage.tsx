@@ -202,6 +202,7 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
                         <LazyPortfolioVideo
                           src={project.desktopVideo}
                           poster={project.videoPoster || project.desktopImage}
+                          sizes="(max-width: 639px) calc(100vw - 68px), (max-width: 1023px) calc(100vw - 92px), (max-width: 1087px) 57vw, 632px"
                           alt={`Vídeo de demonstração Desktop de ${project.title}`}
                           className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                         />
@@ -273,6 +274,7 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
                         <LazyPortfolioVideo
                           src={project.mobileVideo}
                           poster={project.mobileImage}
+                          sizes="218px"
                           alt={`Vídeo de demonstração Mobile de ${project.title}`}
                           className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                         />
