@@ -5,7 +5,6 @@ import { SectionErrorBoundary } from './components/SectionErrorBoundary';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Footer } from './components/Footer';
-import { ReadingProgressBar } from './components/ReadingProgressBar';
 import {
   DifferentialsSkeleton,
   PortfolioSkeleton,
@@ -13,66 +12,25 @@ import {
   BookingSkeleton,
   SimpleSectionSkeleton,
 } from './components/SectionSkeletons';
-import { preloadDeferredChrome, preloadScreen } from './preloadScreens';
+import { preloadDeferredChrome } from './preloadScreens';
 import { ScreenId, SCREENS } from './types';
-import { shouldReduceMedia, getMotionTier } from './mediaPrefs';
+import { shouldReduceMedia } from './mediaPrefs';
 import { Sparkles } from 'lucide-react';
-import { MOTION_CONFIG } from './motionConfig';
-import { CodeBackground } from './components/CodeBackground';
 import { BiReveal } from './components/BiReveal';
 import { ScrollAssemble } from './components/ScrollAssemble';
 import { useWhatsAppEligibility } from './useWhatsAppEligibility';
 import { useWhatsAppSchedule } from './whatsAppTimers';
 import type { PortfolioProjectData } from './portfolioData';
 
-const CustomCursor = lazy(() =>
-  import('./components/CustomCursor').then(mod => ({ default: mod.CustomCursor }))
-);
 const FloatingWhatsApp = lazy(() =>
   import('./components/FloatingWhatsApp').then(mod => ({ default: mod.FloatingWhatsApp }))
 );
 
-function useFinePointer() {
-  const [matches, setMatches] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia?.('(pointer: fine)');
-    if (!query) return;
-    const update = () => setMatches(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
-  return matches;
-}
-
-const resolvedLazyModules = new Set<string>();
-const lazyModuleListeners = new Set<() => void>();
-
-function subscribeLazyModuleResolved(listener: () => void): () => void {
-  lazyModuleListeners.add(listener);
-  return () => {
-    lazyModuleListeners.delete(listener);
-  };
-}
-
-function lazyTracked<P>(
-  key: string,
-  loader: () => Promise<{ default: React.ComponentType<P> }>
-) {
-  return lazy(() =>
-    loader().then((mod) => {
-      resolvedLazyModules.add(key);
-      lazyModuleListeners.forEach((listener) => listener());
-      return mod;
-    })
-  );
-}
-
 // Load the initial route before rendering so renderToString can complete its
 // Suspense boundaries and the browser can hydrate them without a fallback.
-function preloadable<P extends object>(key: string, loader: () => Promise<{ default: React.ComponentType<P> }>) {
+function preloadable<P extends object>(loader: () => Promise<{ default: React.ComponentType<P> }>) {
   let loaded: React.ComponentType<P> | undefined;
-  const Lazy = lazyTracked(key, loader);
+  const Lazy = lazy(loader);
   function Section(props: P) {
     const Component = loaded ?? Lazy;
     return <Component {...props} />;
@@ -85,57 +43,57 @@ function preloadable<P extends object>(key: string, loader: () => Promise<{ defa
 }
 
 // Code-splitting via React.lazy para acelerar a carga inicial da tela Início
-const FounderCard = lazyTracked('FounderCard', () =>
+const FounderCard = lazy(() =>
   import('./components/FounderCard').then((mod) => ({ default: mod.FounderCard }))
 );
-const TechnicalSpecialtiesBanner = lazyTracked('TechnicalSpecialtiesBanner', () =>
+const TechnicalSpecialtiesBanner = lazy(() =>
   import('./components/TechnicalSpecialtiesBanner').then((mod) => ({
     default: mod.TechnicalSpecialtiesBanner,
   }))
 );
-const PortfolioSection = preloadable('PortfolioSection', () =>
+const PortfolioSection = preloadable(() =>
   import('./components/PortfolioSection').then((mod) => ({ default: mod.PortfolioSection }))
 );
-const TestimonialsSection = lazyTracked('TestimonialsSection', () =>
+const TestimonialsSection = lazy(() =>
   import('./components/TestimonialsSection').then((mod) => ({ default: mod.TestimonialsSection }))
 );
-const ServicesSection = preloadable('ServicesSection', () =>
+const ServicesSection = preloadable(() =>
   import('./components/ServicesSection').then((mod) => ({ default: mod.ServicesSection }))
 );
-const DifferentialsSection = preloadable('DifferentialsSection', () =>
+const DifferentialsSection = preloadable(() =>
   import('./components/DifferentialsSection').then((mod) => ({ default: mod.DifferentialsSection }))
 );
-const ProjectBriefBookingSection = lazyTracked('ProjectBriefBookingSection', () =>
+const ProjectBriefBookingSection = lazy(() =>
   import('./components/ProjectBriefBookingSection').then((mod) => ({
     default: mod.ProjectBriefBookingSection,
   }))
 );
-const ProcessSection = preloadable('ProcessSection', () =>
+const ProcessSection = preloadable(() =>
   import('./components/ProcessSection').then((mod) => ({ default: mod.ProcessSection }))
 );
-const FaqSection = lazyTracked('FaqSection', () =>
+const FaqSection = lazy(() =>
   import('./components/FaqSection').then((mod) => ({ default: mod.FaqSection }))
 );
-const ContactCtaSection = lazyTracked('ContactCtaSection', () =>
+const ContactCtaSection = lazy(() =>
   import('./components/ContactCtaSection').then((mod) => ({
     default: mod.ContactCtaSection,
   }))
 );
-const PaidTrafficPartnershipSection = lazyTracked('PaidTrafficPartnershipSection', () =>
+const PaidTrafficPartnershipSection = lazy(() =>
   import('./components/PaidTrafficPartnershipSection').then((mod) => ({
     default: mod.PaidTrafficPartnershipSection,
   }))
 );
-const LegalModals = lazyTracked('LegalModals', () =>
+const LegalModals = lazy(() =>
   import('./components/LegalModals').then((mod) => ({ default: mod.LegalModals }))
 );
-const SitemapModal = lazyTracked('SitemapModal', () =>
+const SitemapModal = lazy(() =>
   import('./components/SitemapModal').then((mod) => ({ default: mod.SitemapModal }))
 );
-const CaseDetailPage = preloadable('CaseDetailPage', () =>
+const CaseDetailPage = preloadable(() =>
   import('./components/CaseDetailPage').then((mod) => ({ default: mod.CaseDetailPage }))
 );
-const ProjectImageView = lazyTracked('ProjectImageView', () =>
+const ProjectImageView = preloadable(() =>
   import('./components/ProjectImageView').then((mod) => ({ default: mod.ProjectImageView }))
 );
 
@@ -172,66 +130,6 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
   const [hasMountedSitemap, setHasMountedSitemap] = useState<boolean>(false);
   const [isWhatsAppBubbleOpen, setIsWhatsAppBubbleOpen] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [, setLazyLoadTick] = useState<number>(0);
-
-  useEffect(() => {
-    return subscribeLazyModuleResolved(() => {
-      setLazyLoadTick((tick) => tick + 1);
-    });
-  }, []);
-
-  // Rolagem NATIVA em todos os tiers (2026-12-11): o Lenis com inércia
-  // (lerp 0.09) dava sensação de arrasto/lentidão no PC do dono e brigava
-  // com as âncoras (scrollTo instantâneo + lerp puxando de volta).
-  // Navegação rápida e âncora precisa valem mais que o scroll cinematográfico.
-
-  // Pré-carrega os chunks das telas em idle, após o primeiro paint, para
-  // que navegar não mostre o esqueleto ("prévia") antes da página: com o
-  // chunk já em cache, a troca de tela é imediata. O preload só acontecia
-  // no hover/foco do menu — no toque não há hover e no clique rápido o
-  // chunk ainda não estava lá, então o Suspense exibia o esqueleto. O
-  // preloadScreen já bloqueia em saveData/conexão lenta
-  // (isPrefetchBlocked), então nada é baixado nesses casos. Ver
-  // preloadScreens.ts. (dez/2026)
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    // Escalonado: um chunk por vez, com respiro entre eles, para o parse
-    // não travar a rolagem em aparelhos fracos (performance, dez/2026).
-    const timers: number[] = [];
-    const preloadAllScreens = () => {
-      const ids: ScreenId[] = [
-        'servicos',
-        'portfolio',
-        'avaliacoes',
-        'processo',
-        'orcamento',
-        'parceria-trafego',
-        'faq',
-      ];
-      ids.forEach((id, index) => {
-        timers.push(window.setTimeout(() => preloadScreen(id), index * 700));
-      });
-    };
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (typeof w.requestIdleCallback === 'function') {
-      const idleId = w.requestIdleCallback(preloadAllScreens, { timeout: 8000 });
-      return () => {
-        w.cancelIdleCallback?.(idleId);
-        timers.forEach((timer) => window.clearTimeout(timer));
-      };
-    }
-    const timer = window.setTimeout(preloadAllScreens, 4000);
-    return () => {
-      window.clearTimeout(timer);
-      timers.forEach((t) => window.clearTimeout(t));
-    };
-  }, []);
-
-  // Estados dedicados de navegação para Case e Captura de Imagem (Substituição de modais por páginas)
-  const hasFinePointer = useFinePointer();
   const { heroRef, eligible } = useWhatsAppEligibility();
   const whatsApp = useWhatsAppSchedule(eligible, isWhatsAppBubbleOpen);
   const [activeProject, setActiveProject] = useState<PortfolioProjectData | null>(initialPage.project);
@@ -467,30 +365,18 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
     }
   }, []);
 
-  // Monitora continuamente e salva a posição de rolagem vertical apenas das rotas de portfólio, case e imagem
+  // Preserve the last position across history navigation, even if the browser
+  // changes the offset before the route is reconciled.
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (!isRestoringScrollRef.current) {
-            const routeKey = currentRouteKeyRef.current;
-            if (
-              routeKey === 'portfolio' ||
-              routeKey.startsWith('case/') ||
-              routeKey.startsWith('imagem/')
-            ) {
-              scrollPositionsRef.current[routeKey] = window.scrollY || window.pageYOffset || 0;
-            }
-          }
-          ticking = false;
-        });
-        ticking = true;
+    const savePortfolioPosition = () => {
+      if (isRestoringScrollRef.current) return;
+      const route = currentRouteKeyRef.current;
+      if (route === 'portfolio' || route.startsWith('case/') || route.startsWith('imagem/')) {
+        scrollPositionsRef.current[route] = window.scrollY;
       }
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', savePortfolioPosition, { passive: true });
+    return () => window.removeEventListener('scroll', savePortfolioPosition);
   }, []);
 
   // Hook do Framer Motion combinado com a preferência de acessibilidade
@@ -605,6 +491,10 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
           const { getProjectById } = await import('./portfolioData');
           if (!isCurrent()) return;
           project = getProjectById(projectId);
+          if (project) {
+            await (imageMatch ? ProjectImageView.preload() : CaseDetailPage.preload());
+          }
+          if (!isCurrent()) return;
           setCatalogStatus('idle');
         } catch {
           if (isCurrent()) setCatalogStatus('error');
@@ -1186,9 +1076,6 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
           ? `Estudo de Caso: ${activeProject.title}`
           : `Tela ${currentMeta.number}: ${currentMeta.title}`}
       </div>
-
-      {/* Fundo de código com parallax de scroll (camada fixa, leve, sem imagem raster) */}
-
 
       {/* Header Fixo com Botão Único "MENU DE NAVEGAÇÃO" */}
       <Header

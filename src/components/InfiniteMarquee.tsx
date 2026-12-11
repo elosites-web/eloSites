@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useReducedMedia } from '../mediaPrefs';
+import { useMotionTier } from '../mediaPrefs';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface MarqueeItem {
@@ -52,7 +52,7 @@ export const InfiniteMarquee: React.FC<InfiniteMarqueeProps> = ({
     typeof document !== 'undefined' ? document.hidden : false
   );
 
-  const isReduced = useReducedMedia();
+  const isReduced = useMotionTier() === 'none';
 
   // Atualiza refs quando props mudam
   useEffect(() => {

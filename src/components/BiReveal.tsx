@@ -1,5 +1,4 @@
 import React from 'react';
-import { useScrollDirection } from '../useScrollDirection';
 import { useReveal } from './Reveal';
 
 export type RevealDirection = 'left' | 'right' | 'up' | 'down' | 'tilt' | 'scale' | 'auto';
@@ -32,7 +31,6 @@ export const BiReveal: React.FC<BiRevealProps> = ({
   once = true,
 }) => {
   const { ref: elementRef, visible: isInView, enabled } = useReveal({ once });
-  const { direction: scrollDir } = useScrollDirection();
   const isReduced = !enabled;
 
   // Determina a direção efetiva (se auto, alterna baseado no index)
@@ -49,65 +47,31 @@ export const BiReveal: React.FC<BiRevealProps> = ({
 
   const resolvedDistance = distance ?? (effectiveDirection === 'up' || effectiveDirection === 'down' ? 24 : 36);
 
-  // Cálculo da transformação inicial/reversa baseado na direção do scroll.
-  // 'tilt' era a entrada 3D sutil do modelo de motion (rotateX com
-  // perspectiva); a inclinação foi REMOVIDA (2026-12-08) a pedido do dono do
-  // site — 'tilt' agora é só uma entrada vertical, sem inclinar. 'scale' é
-  // a entrada crescendo. Cada card continua entrando de um jeito diferente,
-  // sem exagero.
   let transformHidden = 'none';
 
   if (!isReduced) {
-    if (scrollDir === 'down') {
-      // Rolando para baixo: entra pela direção padrão
-      switch (effectiveDirection) {
-        case 'left':
-          transformHidden = `translate3d(-${resolvedDistance}px, 0, 0)`;
-          break;
-        case 'right':
-          transformHidden = `translate3d(${resolvedDistance}px, 0, 0)`;
-          break;
-        case 'up':
-          transformHidden = `translate3d(0, ${resolvedDistance}px, 0)`;
-          break;
-        case 'down':
-          transformHidden = `translate3d(0, -${resolvedDistance}px, 0)`;
-          break;
-        case 'tilt':
-          // Sem inclinação: entrada vertical simples (era rotateX 7deg).
-          transformHidden = `translate3d(0, 22px, 0)`;
-          break;
-        case 'scale':
-          transformHidden = `translate3d(0, 16px, 0) scale(0.93)`;
-          break;
-        default:
-          transformHidden = `translate3d(-${resolvedDistance}px, 0, 0)`;
-      }
-    } else {
-      // Rolando para CIMA: movimentos invertidos ao contrário conforme solicitado
-      switch (effectiveDirection) {
-        case 'left':
-          transformHidden = `translate3d(${resolvedDistance}px, 0, 0)`;
-          break;
-        case 'right':
-          transformHidden = `translate3d(-${resolvedDistance}px, 0, 0)`;
-          break;
-        case 'up':
-          transformHidden = `translate3d(0, -${resolvedDistance}px, 0)`;
-          break;
-        case 'down':
-          transformHidden = `translate3d(0, ${resolvedDistance}px, 0)`;
-          break;
-        case 'tilt':
-          // Sem inclinação: entrada vertical simples (era rotateX -7deg).
-          transformHidden = `translate3d(0, -22px, 0)`;
-          break;
-        case 'scale':
-          transformHidden = `translate3d(0, -16px, 0) scale(0.93)`;
-          break;
-        default:
-          transformHidden = `translate3d(${resolvedDistance}px, 0, 0)`;
-      }
+    switch (effectiveDirection) {
+      case 'left':
+        transformHidden = `translate3d(-${resolvedDistance}px, 0, 0)`;
+        break;
+      case 'right':
+        transformHidden = `translate3d(${resolvedDistance}px, 0, 0)`;
+        break;
+      case 'up':
+        transformHidden = `translate3d(0, ${resolvedDistance}px, 0)`;
+        break;
+      case 'down':
+        transformHidden = `translate3d(0, -${resolvedDistance}px, 0)`;
+        break;
+      case 'tilt':
+        // Sem inclinação: entrada vertical simples (era rotateX 7deg).
+        transformHidden = `translate3d(0, 22px, 0)`;
+        break;
+      case 'scale':
+        transformHidden = `translate3d(0, 16px, 0) scale(0.93)`;
+        break;
+      default:
+        transformHidden = `translate3d(-${resolvedDistance}px, 0, 0)`;
     }
   }
 
@@ -122,7 +86,6 @@ export const BiReveal: React.FC<BiRevealProps> = ({
         ...style,
         opacity: isInView || isReduced ? 1 : 0,
         transform: isInView || isReduced ? 'none' : transformHidden,
-        willChange: !isInView && !isReduced ? 'transform, opacity' : 'auto',
         transition: isReduced
           ? 'opacity 0.2s ease-out'
           : `opacity ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, transform ${duration}s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,

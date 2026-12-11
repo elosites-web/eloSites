@@ -1,6 +1,5 @@
 import { followInApp, projectUrl } from '../sitePages';
-import React, { useRef, useState } from 'react';
-import { useMotionTier } from '../mediaPrefs';
+import React, { useState } from 'react';
 import {
   ExternalLink,
   Maximize2,
@@ -52,7 +51,6 @@ const ProjectMockupMedia: React.FC<{
         alt={alt}
         className={className}
         wrapperClassName="relative w-full h-full overflow-hidden"
-        rootMargin="500px 0px 500px 0px"
         priority={priority}
       />
     );
@@ -64,7 +62,6 @@ const ProjectMockupMedia: React.FC<{
       alt={alt}
       wrapperClassName="relative w-full h-full overflow-hidden"
       className={className}
-      rootMargin="500px 0px 500px 0px"
       sizes={sizes}
       priority={priority}
     />
@@ -76,7 +73,6 @@ interface ProjectCardProps {
   onOpenCase: (projectId: string) => void;
   onOpenImage: (projectId: string, type: 'desktop' | 'mobile') => void;
   priority?: boolean;
-  spotlightEnabled: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -84,9 +80,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   onOpenCase,
   onOpenImage,
   priority = false,
-  spotlightEnabled,
 }) => {
-  const spotlightRef = useRef<HTMLDivElement>(null);
   const [viewMode, setViewMode] = useState<ViewMode>('composite');
 
   // Disparo de preload do chunk da página de case/imagem por intenção de navegação
@@ -94,32 +88,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     preloadCaseViews();
   };
 
-  const moveSpotlight = (event: React.PointerEvent<HTMLElement>) => {
-    const spotlight = spotlightRef.current;
-    if (event.pointerType !== 'mouse' || !spotlight) return;
-
-    const bounds = event.currentTarget.getBoundingClientRect();
-    spotlight.style.transform = `translate(${event.clientX - bounds.left}px, ${event.clientY - bounds.top}px) translate(-50%, -50%)`;
-    spotlight.style.opacity = '1';
-  };
-
   return (
     <article
       onMouseEnter={handleIntentPreload}
       onFocusCapture={handleIntentPreload}
       onTouchStart={handleIntentPreload}
-      onPointerMove={spotlightEnabled ? moveSpotlight : undefined}
-      onPointerLeave={spotlightEnabled ? () => spotlightRef.current?.style.removeProperty('opacity') : undefined}
       className="portfolio-card group relative isolate flex h-full min-w-0 flex-col rounded-[1.5rem] border border-indigo-300/20 bg-[#10152a] p-4 sm:p-6 md:last:odd:col-span-2 lg:col-span-5 lg:p-7 lg:nth-[4n+1]:col-span-7 lg:nth-[4n]:col-span-7 lg:last:odd:col-span-12"
     >
-      {spotlightEnabled && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit] motion-reduce:hidden forced-colors:hidden">
-          <div
-            ref={spotlightRef}
-            className="absolute left-0 top-0 size-[36rem] bg-[radial-gradient(circle_at_center,rgba(167,139,250,0.24),rgba(99,102,241,0.10)_35%,transparent_70%)] opacity-0 transition-opacity duration-200"
-          />
-        </div>
-      )}
       {/* Top Header / Informações */}
       <div className="pb-3.5 sm:pb-4 border-b border-[#303d59] flex flex-col gap-2.5 w-full">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -211,7 +186,6 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
         {/* Display do Mockup conforme Modo (centralizado e padronizado dentro do card) */}
         <div
-          className={`relative mx-auto my-auto flex min-h-[240px] w-full max-w-3xl items-center justify-center overflow-hidden rounded-[1.1rem] border border-indigo-300/20 bg-[#090e20] p-2 sm:min-h-[300px] sm:p-4 ${spotlightEnabled ? 'motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:transform-[scale(1.015)]' : ''}`}
         >
           {/* MODO 1: COMPOSTO (Desktop com largura total + Celular sobreposto à direita e abaixo) */}
           {viewMode === 'composite' && (
@@ -381,7 +355,6 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
 }) => {
   const [filter, setFilter] = useState<'all' | 'landing' | 'institutional'>('all');
 
-  const spotlightEnabled = useMotionTier() === 'full';
 
   const filteredProjects = PORTFOLIO_PROJECTS.filter((p) => {
     if (filter === 'all') return true;
@@ -481,7 +454,6 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 key={project.id}
                 project={project}
                 priority={index === 0}
-                spotlightEnabled={spotlightEnabled}
                 onOpenCase={handleOpenCase}
                 onOpenImage={handleOpenImage}
               />
