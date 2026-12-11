@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useHydrating, useReducedMedia } from '../mediaPrefs';
 
 export interface LazyPortfolioVideoProps {
@@ -17,6 +17,10 @@ export const LazyPortfolioVideo: React.FC<LazyPortfolioVideoProps> = (props) => 
   <PortfolioVideo key={JSON.stringify([props.src, props.poster])} {...props} />
 );
 
+const FRAMES_BEFORE_REVEAL = 12;
+const REVEAL_WITHOUT_FRAME_CALLBACK_MS = 600;
+const MAX_REVEAL_WAIT_MS = 2500;
+
 const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
   src,
   poster,
@@ -28,12 +32,57 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isInView, setIsInView] = useState(false);
-  const [isReady, setIsReady] = useState(false);
+  const [hasPresentedFrames, setHasPresentedFrames] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
 
   const reduceMedia = useReducedMedia();
   const hydrating = useHydrating();
+
+  const attachVideo = useCallback((video: HTMLVideoElement | null) => {
+    if (!video) return;
+
+    video.muted = true;
+    setHasPresentedFrames(false);
+    let timeout: number | undefined;
+    let frameCallback: number | undefined;
+
+    const stopWaiting = () => {
+      window.clearTimeout(timeout);
+      if (frameCallback !== undefined) video.cancelVideoFrameCallback(frameCallback);
+    };
+
+    const reveal = () => {
+      stopWaiting();
+      setHasPresentedFrames(true);
+    };
+
+    const waitForFrames = () => {
+      if (typeof video.requestVideoFrameCallback !== 'function') {
+        timeout = window.setTimeout(reveal, REVEAL_WITHOUT_FRAME_CALLBACK_MS);
+        return;
+      }
+
+      timeout = window.setTimeout(reveal, MAX_REVEAL_WAIT_MS);
+      let frames = 0;
+      const countFrame = () => {
+        frameCallback = undefined;
+        frames += 1;
+        if (frames >= FRAMES_BEFORE_REVEAL) {
+          reveal();
+        } else {
+          frameCallback = video.requestVideoFrameCallback(countFrame);
+        }
+      };
+      frameCallback = video.requestVideoFrameCallback(countFrame);
+    };
+
+    video.addEventListener('playing', waitForFrames, { once: true });
+    return () => {
+      video.removeEventListener('playing', waitForFrames);
+      stopWaiting();
+    };
+  }, []);
 
   useEffect(() => {
     if (isInView || reduceMedia) return;
@@ -62,7 +111,7 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
 
   // A montagem do vídeo inicia o carregamento com a fonte já presente.
   const shouldLoad = !hydrating && isInView && !reduceMedia && !hasError;
-  const showVideo = shouldLoad && isReady;
+  const showVideo = shouldLoad && hasPresentedFrames;
   const reportVideoError = () => setHasError(true);
 
   return (
@@ -73,13 +122,17 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          className={className}
-          style={{ visibility: showVideo ? 'hidden' : 'visible' }}
+          className={`absolute inset-0 z-10 h-full w-full bg-slate-900 ${className}`}
+          style={{
+            opacity: showVideo ? 0 : 1,
+            visibility: showVideo ? 'hidden' : 'visible',
+            transition: showVideo ? 'opacity 250ms ease, visibility 0s linear 250ms' : undefined,
+          }}
           onError={() => setPosterFailed(true)}
         />
       ) : !showVideo && (
         <div
-          className="absolute inset-0 bg-slate-900/90 flex flex-col items-center justify-center p-3 text-center text-xs text-slate-400"
+          className="absolute inset-0 z-10 bg-slate-900 flex flex-col items-center justify-center p-3 text-center text-xs text-slate-400"
           aria-label={alt}
         >
           <span>Prévia em vídeo indisponível</span>
@@ -87,21 +140,15 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
       )}
       {shouldLoad && (
         <video
-          ref={(element) => {
-            if (element) {
-              element.muted = true;
-              if (element.readyState >= element.HAVE_FUTURE_DATA) setIsReady(true);
-            }
-          }}
-          className={`absolute inset-0 ${className}`}
-          style={{ visibility: showVideo ? 'visible' : 'hidden' }}
+          ref={attachVideo}
+          className={`absolute inset-0 h-full w-full ${className}`}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
           aria-label={alt}
-          onCanPlay={() => setIsReady(true)}
+          aria-hidden={!showVideo}
           onError={reportVideoError}
         >
           <source src={src} type="video/mp4" onError={reportVideoError} />
