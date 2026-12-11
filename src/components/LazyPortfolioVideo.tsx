@@ -17,6 +17,7 @@ export const LazyPortfolioVideo: React.FC<LazyPortfolioVideoProps> = (props) => 
   <PortfolioVideo key={JSON.stringify([props.src, props.poster])} {...props} />
 );
 
+const PLAY_THRESHOLD = 0.3;
 const FRAMES_BEFORE_REVEAL = 12;
 const REVEAL_WITHOUT_FRAME_CALLBACK_MS = 600;
 const MAX_REVEAL_WAIT_MS = 2500;
@@ -28,10 +29,9 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
   className = '',
   wrapperClassName = 'relative w-full h-full overflow-hidden',
   rootMargin = '500px 0px 500px 0px',
-  priority = false,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [isInView, setIsInView] = useState(false);
+  const [shouldPreload, setShouldPreload] = useState(false);
   const [hasPresentedFrames, setHasPresentedFrames] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
@@ -40,10 +40,12 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
   const hydrating = useHydrating();
 
   const attachVideo = useCallback((video: HTMLVideoElement | null) => {
-    if (!video) return;
+    const element = containerRef.current;
+    if (!video || !element || typeof IntersectionObserver === 'undefined') return;
 
     video.muted = true;
     setHasPresentedFrames(false);
+    let attached = true;
     let timeout: number | undefined;
     let frameCallback: number | undefined;
 
@@ -78,27 +80,42 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
     };
 
     video.addEventListener('playing', waitForFrames, { once: true });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || entry.intersectionRatio < PLAY_THRESHOLD) return;
+
+        observer.disconnect();
+        video.play().catch(() => {
+          if (attached) setHasError(true);
+        });
+      },
+      { rootMargin: '0px', threshold: PLAY_THRESHOLD }
+    );
+
+    observer.observe(element);
     return () => {
+      attached = false;
+      observer.disconnect();
       video.removeEventListener('playing', waitForFrames);
       stopWaiting();
     };
   }, []);
 
   useEffect(() => {
-    if (isInView || reduceMedia) return;
+    if (shouldPreload || reduceMedia) return;
 
     const element = containerRef.current;
     if (!element) return;
 
     if (typeof IntersectionObserver === 'undefined') {
-      setIsInView(true);
+      setShouldPreload(true);
       return;
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
-          setIsInView(true);
+          setShouldPreload(true);
           observer.disconnect();
         }
       },
@@ -107,10 +124,10 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [rootMargin, isInView, reduceMedia]);
+  }, [rootMargin, shouldPreload, reduceMedia]);
 
   // A montagem do vídeo inicia o carregamento com a fonte já presente.
-  const shouldLoad = !hydrating && isInView && !reduceMedia && !hasError;
+  const shouldLoad = !hydrating && shouldPreload && !reduceMedia && !hasError;
   const showVideo = shouldLoad && hasPresentedFrames;
   const reportVideoError = () => setHasError(true);
 
@@ -120,7 +137,7 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
         <img
           src={poster}
           alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
+          loading="eager"
           decoding="async"
           className={`absolute inset-0 z-10 h-full w-full bg-slate-900 ${className}`}
           style={{
@@ -142,7 +159,6 @@ const PortfolioVideo: React.FC<LazyPortfolioVideoProps> = ({
         <video
           ref={attachVideo}
           className={`absolute inset-0 h-full w-full ${className}`}
-          autoPlay
           muted
           loop
           playsInline
