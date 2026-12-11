@@ -467,7 +467,8 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
           </div>
 
           {/* COLUNA DIREITA: Mockup Composto Interativo com abas Preview ao Vivo / Código React e Scroll Cinematográfico */}
-          <div className="lg:col-span-6 relative mt-6 lg:mt-0">
+          <div className="lg:col-span-6 relative isolate mt-6 lg:mt-0">
+            <span className="hero-depth-type" aria-hidden="true">ēloSites</span>
             <BiReveal direction="right" delay={150}>
               {/* Mockup reto: o tilt de scroll (rotateX) foi removido
                   (2026-12-08) a pedido do dono do site. */}

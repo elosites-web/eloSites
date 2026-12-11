@@ -29,3 +29,36 @@
   :where(#inicio, #servicos, #portfolio, #case-detail-page, #project-image-view, #avaliacoes, #como-funciona, #diferenciais, #briefing-agendamento, #parceria-trafego, #faq, #contato, .cartao-ambiente, #sobre-fundador, .erro-ambiente)::before { display: none; }
 }
 html[data-save-data="true"] :where(#inicio, #servicos, #portfolio, #case-detail-page, #project-image-view, #avaliacoes, #como-funciona, #diferenciais, #briefing-agendamento, #parceria-trafego, #faq, #contato, .cartao-ambiente, #sobre-fundador, .erro-ambiente)::before { display: none; }
+
+/* As duas metades do halo se encontram nas junções de cada página. */
+.home-offer {
+  position: relative;
+  isolation: isolate;
+}
+
+:where(#inicio, #como-funciona, #faq, #contato) {
+  --ambient-seam-bottom: radial-gradient(ellipse 55% 100% at 50% 100%, rgb(129 102 241 / .12), transparent);
+}
+
+:where(.home-offer, #diferenciais, #contato, #sobre-fundador) {
+  --ambient-seam-top: radial-gradient(ellipse 55% 100% at 50% 0%, rgb(129 102 241 / .12), transparent);
+}
+
+:is(#diferenciais, #contato, #sobre-fundador) {
+  border-top-color: transparent;
+}
+
+#sobre-fundador {
+  --ambient-seam-base: linear-gradient(#090e20, transparent);
+}
+
+:where(#inicio, .home-offer, #como-funciona, #diferenciais, #faq, #contato, #sobre-fundador)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ambient-seam-top, none) center top / 100% 6rem no-repeat,
+    var(--ambient-seam-bottom, none) center bottom / 100% 6rem no-repeat,
+    var(--ambient-seam-base, none) center top / 100% 6rem no-repeat;
+}

@@ -2527,3 +2527,33 @@ html {
 .home-offer-list li strong { color: #ffffff; font-weight: 650; }
 .home-offer-note { margin-top: 1rem; font-size: .85rem; color: #8fa1bd; }
 @media (max-width: 720px) { .home-offer { grid-template-columns: 1fr; } }
+
+.hero-depth-type {
+  position: absolute;
+  z-index: -1;
+  inset: -.56em 0 auto;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 20vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.07em;
+  text-align: center;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(110deg, rgb(99 102 241 / .29), rgb(167 139 250 / .19));
+  background-clip: text;
+}
+
+@media (min-width: 1024px) {
+  .hero-depth-type {
+    font-size: clamp(7rem, 11vw, 11rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .hero-depth-type {
+    display: none;
+  }
+}
