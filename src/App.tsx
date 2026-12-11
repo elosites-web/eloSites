@@ -1,5 +1,5 @@
 import { pageMeta, projectUrl, routeAtLocation, screenUrl, withCurrentSearch } from './sitePages';
-import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'motion/react';
 import { SectionErrorBoundary } from './components/SectionErrorBoundary';
 import { Header } from './components/Header';
@@ -20,6 +20,7 @@ import { BiReveal } from './components/BiReveal';
 import { ScrollAssemble } from './components/ScrollAssemble';
 import { useWhatsAppEligibility } from './useWhatsAppEligibility';
 import { useWhatsAppSchedule } from './whatsAppTimers';
+import type { PortfolioViewState } from './components/PortfolioSection';
 import type { PortfolioProjectData } from './portfolioData';
 
 const FloatingWhatsApp = lazy(() =>
@@ -162,6 +163,16 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
     };
   }, [cancelActiveScrollJob]);
 
+  const portfolioViewRef = useRef<PortfolioViewState>({ filter: 'all', modes: {} });
+  const [portfolioScroll, setPortfolioScroll] = useState<{ top: number } | null>(null);
+
+  // A altura do destino só existe após o commit, inclusive ao voltar de uma captura.
+  useLayoutEffect(() => {
+    if (!portfolioScroll || !isRestoringScrollRef.current) return;
+    window.scrollTo({ top: portfolioScroll.top, left: 0, behavior: 'instant' });
+    isRestoringScrollRef.current = false;
+  }, [portfolioScroll]);
+
   // Calcula a posição exata de rolagem descontando a altura real do cabeçalho fixo (#header-nav)
   const computeAnchorScrollTop = useCallback((el: HTMLElement): number => {
     const headerEl =
@@ -241,16 +252,11 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
       let attempts = 0;
       const maxAttempts = 50; // Limite de 50 tentativas (~2s) para nunca manter observadores ativos indefinidamente
       let pollTimer: number | null = null;
-      let observer: MutationObserver | null = null;
       let rafId: number | null = null;
       let stabilizeTimer: number | null = null;
 
       const cleanup = () => {
         cancelled = true;
-        if (observer) {
-          observer.disconnect();
-          observer = null;
-        }
         if (pollTimer !== null) {
           window.clearTimeout(pollTimer);
           pollTimer = null;
@@ -278,12 +284,7 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
       const findReadyTarget = (): HTMLElement | null => {
         for (const id of candidateIds) {
           const el = document.getElementById(id);
-          if (el && el.isConnected) {
-            const rect = el.getBoundingClientRect();
-            if (rect.height > 0) {
-              return el;
-            }
-          }
+          if (el && el.getClientRects().length) return el;
         }
         return null;
       };
@@ -295,16 +296,6 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
         const hasPendingSkeleton = Boolean(mainEl?.querySelector('[aria-busy="true"]'));
 
         if (el && (!hasPendingSkeleton || attempts > 15)) {
-          // Desconecta MutationObserver e encerra o polling imediatamente
-          if (observer) {
-            observer.disconnect();
-            observer = null;
-          }
-          if (pollTimer !== null) {
-            window.clearTimeout(pollTimer);
-            pollTimer = null;
-          }
-
           const targetY = computeAnchorScrollTop(el);
           window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
 
@@ -338,16 +329,6 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
         }
         pollTimer = window.setTimeout(step, 40);
       };
-
-      const mainRoot = document.getElementById('main-content') || document.body;
-      if (typeof MutationObserver !== 'undefined' && mainRoot) {
-        observer = new MutationObserver(() => {
-          if (!cancelled) {
-            tryResolve();
-          }
-        });
-        observer.observe(mainRoot, { childList: true, subtree: true });
-      }
 
       rafId = window.requestAnimationFrame(() => {
         step();
@@ -428,52 +409,12 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
       // Fecha o menu móvel ao sincronizar rota
       setIsMenuOpen(false);
 
-      const restoreSavedPosition = (targetY: number) => {
+      const restoreSavedPosition = (top: number) => {
         cancelActiveScrollJob();
         isRestoringScrollRef.current = true;
-        window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
-
-        let cancelled = false;
-        let rafId: number | null = null;
-        let timerId: number | null = null;
-
-        const cleanup = () => {
-          cancelled = true;
-          if (rafId !== null) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-          if (timerId !== null) {
-            window.clearTimeout(timerId);
-            timerId = null;
-          }
-          window.removeEventListener('wheel', cleanup);
-          window.removeEventListener('touchstart', cleanup);
-          window.removeEventListener('pointerdown', cleanup);
-          window.removeEventListener('keydown', cleanup);
-          isRestoringScrollRef.current = false;
-        };
-
-        window.addEventListener('wheel', cleanup, { passive: true, once: true });
-        window.addEventListener('touchstart', cleanup, { passive: true, once: true });
-        window.addEventListener('pointerdown', cleanup, { passive: true, once: true });
-        window.addEventListener('keydown', cleanup, { passive: true, once: true });
-
-        rafId = window.requestAnimationFrame(() => {
-          if (!cancelled) {
-            window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
-          }
-        });
-
-        timerId = window.setTimeout(() => {
-          if (!cancelled) {
-            window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
-          }
-          cleanup();
-        }, 100);
-
-        activeScrollJobCancelRef.current = cleanup;
+        setPortfolioScroll({ top });
       };
+      const isCurrent = () => version === routeVersion.current && location.href === requestedUrl;
 
       // 1. Rota de captura de imagem em alta resolução:
       // #case/:id/:type ou #case/:id/imagem/:type ou #imagem/:id/:type ou #case-:id-:type
@@ -486,7 +427,6 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
       if (projectId) {
         // Em uma navegação interna, mantenha a página de origem até salvar seu scroll.
         if (source === 'init') setCatalogStatus('loading');
-        const isCurrent = () => version === routeVersion.current && location.href === requestedUrl;
         try {
           const { getProjectById } = await import('./portfolioData');
           if (!isCurrent()) return;
@@ -540,6 +480,16 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
         setActiveProject(project);
         restoreSavedPosition(typeof savedY === 'number' ? savedY : 0);
         return;
+      }
+
+      if (rawHash === 'portfolio' && currentRouteKeyRef.current.startsWith('case/')) {
+        try {
+          await PortfolioSection.preload();
+        } catch {
+          if (isCurrent()) setCatalogStatus('error');
+          return;
+        }
+        if (!isCurrent()) return;
       }
 
       // 3. Ao entrar em qualquer tela institucional, desativa visualizações de case e imagem
@@ -926,6 +876,7 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
           <SectionErrorBoundary>
             <Suspense fallback={<PortfolioSkeleton />}>
               <PortfolioSection
+                viewState={portfolioViewRef.current}
                 onNavigateToServices={() => navigateToScreen('servicos')}
                 onOpenCase={(id) => {
                   openPortfolioUrl(projectUrl(id));

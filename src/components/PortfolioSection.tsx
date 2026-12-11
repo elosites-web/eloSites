@@ -24,6 +24,12 @@ export type { PortfolioProjectData };
 export { PORTFOLIO_PROJECTS };
 
 type ViewMode = 'composite' | 'desktop' | 'mobile';
+type Filter = 'all' | 'landing' | 'institutional';
+
+export interface PortfolioViewState {
+  filter: Filter;
+  modes: Partial<Record<string, ViewMode>>;
+}
 
 /**
  * Mídia do mockup do case: vídeo de scroll (mp4, lazy-load) quando o projeto
@@ -52,6 +58,7 @@ const ProjectMockupMedia: React.FC<{
         className={className}
         wrapperClassName="relative w-full h-full overflow-hidden"
         priority={priority}
+        sizes={sizes}
       />
     );
   }
@@ -73,6 +80,7 @@ interface ProjectCardProps {
   onOpenCase: (projectId: string) => void;
   onOpenImage: (projectId: string, type: 'desktop' | 'mobile') => void;
   priority?: boolean;
+  savedModes: PortfolioViewState['modes'];
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -80,8 +88,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   onOpenCase,
   onOpenImage,
   priority = false,
+  savedModes,
 }) => {
-  const [viewMode, setViewMode] = useState<ViewMode>('composite');
+  const [viewMode, setViewMode] = useState<ViewMode>(() => savedModes[project.id] ?? 'composite');
+  const selectViewMode = (mode: ViewMode) => {
+    savedModes[project.id] = mode;
+    setViewMode(mode);
+  };
 
   // Disparo de preload do chunk da página de case/imagem por intenção de navegação
   const handleIntentPreload = () => {
@@ -126,7 +139,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className="flex items-center gap-1 bg-[#10182c]/90 p-1 rounded-xl border border-[#303d59] text-xs font-medium">
             <button
               type="button"
-              onClick={() => setViewMode('composite')}
+              onClick={() => selectViewMode('composite')}
               aria-pressed={viewMode === 'composite'}
               aria-label="Ver mockup composto sobreposto"
               className={`flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
@@ -140,7 +153,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('desktop')}
+              onClick={() => selectViewMode('desktop')}
               aria-pressed={viewMode === 'desktop'}
               aria-label="Ver imagem desktop"
               className={`flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
@@ -154,7 +167,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setViewMode('mobile')}
+              onClick={() => selectViewMode('mobile')}
               aria-pressed={viewMode === 'mobile'}
               aria-label="Ver imagem mobile"
               className={`flex items-center justify-center text-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
@@ -237,9 +250,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   />
                 </div>
                 {/* Badge visual */}
-                <div className="absolute -bottom-1.5 -left-1.5 bg-[#b6c8ff] text-[#10152a] text-[9px] font-bold px-2 py-0.5 rounded-full border border-[#b6c8ff]">
-                  📱 Mobile
-                </div>
+                <span className="absolute -bottom-1.5 -left-1.5 inline-flex w-max items-center gap-0.5 whitespace-nowrap rounded-full border border-[#b6c8ff] bg-[#b6c8ff] px-2 py-0.5 text-[9px] font-bold leading-tight text-[#10152a]">
+                  <Smartphone aria-hidden="true" className="size-2.5 shrink-0" />
+                  Mobile
+                </span>
               </div>
             </div>
           )}
@@ -344,6 +358,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
 export interface PortfolioSectionProps {
   onNavigateToServices?: () => void;
+  viewState: PortfolioViewState;
   onOpenCase?: (projectId: string) => void;
   onOpenImage?: (projectId: string, type: 'desktop' | 'mobile') => void;
 }
@@ -352,8 +367,13 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
   onNavigateToServices,
   onOpenCase,
   onOpenImage,
+  viewState,
 }) => {
-  const [filter, setFilter] = useState<'all' | 'landing' | 'institutional'>('all');
+  const [filter, setFilter] = useState<Filter>(() => viewState.filter);
+  const selectFilter = (nextFilter: Filter) => {
+    viewState.filter = nextFilter;
+    setFilter(nextFilter);
+  };
 
 
   const filteredProjects = PORTFOLIO_PROJECTS.filter((p) => {
@@ -411,7 +431,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <button
                 type="button"
-                onClick={() => setFilter('all')}
+                onClick={() => selectFilter('all')}
                 aria-pressed={filter === 'all'}
                 className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   filter === 'all'
@@ -423,7 +443,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => setFilter('landing')}
+                onClick={() => selectFilter('landing')}
                 aria-pressed={filter === 'landing'}
                 className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   filter === 'landing'
@@ -435,7 +455,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => setFilter('institutional')}
+                onClick={() => selectFilter('institutional')}
                 aria-pressed={filter === 'institutional'}
                 className={`inline-flex items-center justify-center text-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   filter === 'institutional'
@@ -454,6 +474,7 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                 key={project.id}
                 project={project}
                 priority={index === 0}
+                savedModes={viewState.modes}
                 onOpenCase={handleOpenCase}
                 onOpenImage={handleOpenImage}
               />
