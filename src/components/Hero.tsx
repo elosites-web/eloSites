@@ -412,7 +412,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                 <div
                   id="hero-pillars-explanation"
                   aria-hidden={!isPillarsExpanded}
-                  className={`grid transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  className={`grid transition-opacity duration-200 ${
                     isPillarsExpanded
                       ? 'grid-rows-[1fr] opacity-100 mt-3 sm:mt-4'
                       : 'grid-rows-[0fr] opacity-0 mt-0 pointer-events-none'

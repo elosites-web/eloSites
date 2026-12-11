@@ -20,7 +20,7 @@ export const LazyPortfolioVideo: React.FC<LazyPortfolioVideoProps> = (props) => 
 const PLAY_THRESHOLD = 0.3;
 // Limite global: no máximo 2 vídeos do portfólio decodificando ao mesmo tempo.
 // Ao entrar um terceiro, o que começou primeiro pausa (o pôster volta a cobrir).
-const MAX_CONCURRENT_VIDEOS = 2;
+const MAX_CONCURRENT_VIDEOS = 1;
 const playingVideos: Array<() => void> = [];
 const FRAMES_BEFORE_REVEAL = 12;
 const REVEAL_WITHOUT_FRAME_CALLBACK_MS = 600;
