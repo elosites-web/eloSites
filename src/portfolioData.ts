@@ -167,16 +167,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
   {
     id: 'jl-jardinagem',
     badge: 'Site Institucional para Jardinagem e Paisagismo',
-    status: 'Em breve — site em produção',
+    status: 'Publicado & Ativo',
     title: 'JL Jardinagem e Paisagismo',
     category: 'institutional',
     challenge:
       'Empresa de jardinagem e paisagismo em Jundiaí e região. Precisava de um site profissional para apresentar os serviços de jardinagem, paisagismo, podas e plantio e manutenção de jardins, e receber pedidos de orçamento direto no WhatsApp.',
     solution:
-      'Site institucional em produção para a empresa de Julio Cesar Marques da Silva (CNPJ 20.192.088/0001-06), com apresentação dos serviços, área de atuação em Jundiaí e região e contato direto pelo WhatsApp (11) 95106-2408, além do Instagram @juliojardinagemepaisagismo com fotos dos trabalhos realizados.',
+      'Site institucional finalizado para a empresa de Julio Cesar Marques da Silva (CNPJ 20.192.088/0001-06), com apresentação dos serviços, área de atuação em Jundiaí e região e contato direto pelo WhatsApp (11) 95106-2408, além do Instagram @juliojardinagemepaisagismo com fotos dos trabalhos realizados.',
     tags: ['Jardinagem', 'Paisagismo', 'Podas e Plantio', 'Manutenção de Jardins'],
-    urlLabel: 'instagram.com/juliojardinagemepaisagismo',
-    href: 'https://www.instagram.com/juliojardinagemepaisagismo',
+    urlLabel: 'jljardinagem.netlify.app',
+    href: 'https://jljardinagem.netlify.app',
     desktopImage: '/videos/jl-jardinagem-desktop-poster.jpg',
     mobileImage: '/videos/jl-jardinagem-mobile-poster.jpg',
     desktopVideo: '/videos/jl-jardinagem-desktop.mp4',
@@ -189,8 +189,8 @@ export const PORTFOLIO_PROJECTS: PortfolioProjectData[] = [
       'Contato direto no WhatsApp para pedir orçamento',
       'Link para o Instagram com fotos dos trabalhos realizados',
     ],
-    resultsNote: 'Site em produção: esta página será atualizada com o endereço do site e o vídeo de demonstração assim que o domínio for registrado e o site publicado.',
-    highlightNote: 'Site em produção — o endereço oficial e a demonstração em vídeo entram aqui assim que o site for publicado.',
+    resultsNote: 'Site publicado e ativo; pedidos de orçamento chegam direto no WhatsApp.',
+    highlightNote: 'Site no ar, com apresentação dos serviços e contato direto no WhatsApp.',
   },
 ];
 
