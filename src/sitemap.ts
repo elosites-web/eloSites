@@ -1,7 +1,7 @@
 import { PORTFOLIO_PROJECTS } from './portfolioData';
 import { projectUrl, SITE_ORIGIN } from './sitePages';
 
-export const indexedPaths = ['/', '/servicos/', '/portfolio/', ...PORTFOLIO_PROJECTS.map(p => projectUrl(p.id))];
+export const indexedPaths = ['/', '/servicos/', '/portfolio/', '/processo/', ...PORTFOLIO_PROJECTS.map(p => projectUrl(p.id))];
 
 export function generateSitemapXml(baseUrl = SITE_ORIGIN) {
   const urls = indexedPaths.map(path => `  <url><loc>${baseUrl.replace(/\/$/, '')}${path}</loc></url>`);

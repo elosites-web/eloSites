@@ -6,7 +6,7 @@ export const SITE_ORIGIN = 'https://elosites.ia.br';
 
 export function screenUrl(screen: string) {
   if (screen === 'inicio') return '/';
-  if (screen === 'servicos' || screen === 'portfolio') return `/${screen}/`;
+  if (screen === 'servicos' || screen === 'portfolio' || screen === 'processo') return `/${screen}/`;
   return `/#${screen}`;
 }
 

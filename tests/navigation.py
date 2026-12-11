@@ -9,7 +9,7 @@ from site_browser import BrowserSite
 def screen_url(route):
     if route == "inicio":
         return "/"
-    return f"/{route}/" if route in ("servicos", "portfolio") else f"/#{route}"
+    return f"/{route}/" if route in ("servicos", "portfolio", "processo") else f"/#{route}"
 
 
 class NavigationTests(BrowserSite):
@@ -99,6 +99,15 @@ class NavigationTests(BrowserSite):
             page.evaluate("location.hash = 'cartao-digital'")
             expect(page.get_by_role("heading", name="Everton Lopes")).to_be_visible()
             self.assertTrue(page.url.endswith("/cartao/"))
+
+    def test_process_navigation_and_old_link(self):
+        with self.page_at("#processo") as page:
+            nav = page.get_by_role("navigation", name="Navegação institucional")
+            expect(page).to_have_url(f"http://127.0.0.1:{self.server.server_port}/processo/")
+            expect(page.get_by_role("heading", name="Do primeiro oi ao site no ar")).to_be_visible()
+            self.active(nav, "processo")
+            page.reload()
+            expect(page.get_by_role("region", name="Da necessidade ao site pronto")).to_be_visible()
 
 
 if __name__ == "__main__":

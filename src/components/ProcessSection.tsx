@@ -4,14 +4,13 @@ import {
   motion,
   useScroll,
   useTransform,
-  useReducedMotion,
   type MotionValue,
 } from 'motion/react';
-import { getMotionTier, shouldReduceMedia } from '../mediaPrefs';
+import { useMotionTier } from '../mediaPrefs';
 import { MOTION_CONFIG } from '../motionConfig';
-import { SplitLines } from './SplitLines';
 import { Interactive3DCard } from './Interactive3DCard';
 import { BiReveal } from './BiReveal';
+import { PromptToSiteDemo } from './PromptToSiteDemo';
 
 interface ProcessStep {
   number: string;
@@ -123,47 +122,41 @@ const ProcessStepCard: React.FC<ProcessStepCardProps> = ({
 };
 
 export const ProcessSection: React.FC = () => {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const systemPrefersReduced = useReducedMotion();
-  const isReduced = Boolean(systemPrefersReduced || shouldReduceMedia());
+  const stepsRef = useRef<HTMLDivElement | null>(null);
+  const tier = useMotionTier();
   // Scrub (guia, "Quando o dedo dirige a cena" — scroll-linked): a posição
   // do dedo controla o progresso da cena. Sem mola de propósito: parar
   // congela, voltar reverte. Só nos tiers full/lite; em 'none' a seção é
   // a estática de sempre.
-  const scrubEnabled = !isReduced && getMotionTier() !== 'none';
+  const scrubEnabled = tier !== 'none';
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
+    target: stepsRef,
     offset: ['start 0.8', 'end 0.45'],
   });
 
   return (
     <section
       id="como-funciona"
-      ref={sectionRef}
-      className="section-auto-contain pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 bg-[#090e20] relative border-t border-[#303d59] overflow-x-clip"
+      className="section-auto-contain bg-[#090e20] relative border-t border-[#303d59] overflow-x-clip"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#acbfff]/20 to-transparent pointer-events-none" />
 
-      {/* Luz ambiente de fundo */}
-      <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
+      <div ref={stepsRef} className="page-shell page-x max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-20 relative z-10 isolate">
+        {/* Luz ambiente de fundo */}
+        <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/[0.08] blur-[150px] rounded-full pointer-events-none -z-10" />
 
-      <div className="page-shell page-x max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <BiReveal direction="up">
-          <div className="max-w-3xl mx-auto text-center space-y-4 mb-16 sm:mb-20">
-            <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10182c] border border-[#303d59] text-[#ffde59] text-xs font-semibold uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-[#ffde59]" />
-              <span>Como funciona</span>
-            </div>
-            <SplitLines
-              as="h2"
-              text="Do primeiro oi ao site no ar"
-              className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance"
-            />
-            <p className="text-base sm:text-lg text-slate-300/95 leading-relaxed">
-              O processo é direto e acompanhado de perto. Cuidamos da criação com agilidade e revisão humana em cada detalhe para que o site represente bem o seu negócio.
-            </p>
+        <div className="max-w-3xl mx-auto text-center space-y-4 mb-16 sm:mb-20">
+          <div className="section-kicker inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10182c] border border-[#303d59] text-[#ffde59] text-xs font-semibold uppercase">
+            <Sparkles className="w-3.5 h-3.5 text-[#ffde59]" aria-hidden="true" />
+            <span>Como funciona</span>
           </div>
-        </BiReveal>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance">
+            Do primeiro oi ao site no ar
+          </h1>
+          <p className="text-base sm:text-lg text-slate-300/95 leading-relaxed">
+            O processo é direto e acompanhado de perto. Cuidamos da criação com agilidade e revisão humana em cada detalhe para que o site represente bem o seu negócio.
+          </p>
+        </div>
 
         {/* Barrinha de progresso do scrub REMOVIDA (2026-12-08) a pedido do
             dono do site. O destaque das etapas continua: ele usa o mesmo
@@ -194,6 +187,10 @@ export const ProcessSection: React.FC = () => {
             </p>
           </div>
         </BiReveal>
+      </div>
+
+      <div className="page-shell page-x max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 relative z-10">
+        <PromptToSiteDemo />
       </div>
     </section>
   );

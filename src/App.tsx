@@ -102,7 +102,7 @@ const TestimonialsSection = lazyTracked('TestimonialsSection', () =>
 const ServicesSection = preloadable('ServicesSection', () =>
   import('./components/ServicesSection').then((mod) => ({ default: mod.ServicesSection }))
 );
-const DifferentialsSection = lazyTracked('DifferentialsSection', () =>
+const DifferentialsSection = preloadable('DifferentialsSection', () =>
   import('./components/DifferentialsSection').then((mod) => ({ default: mod.DifferentialsSection }))
 );
 const ProjectBriefBookingSection = lazyTracked('ProjectBriefBookingSection', () =>
@@ -110,7 +110,7 @@ const ProjectBriefBookingSection = lazyTracked('ProjectBriefBookingSection', () 
     default: mod.ProjectBriefBookingSection,
   }))
 );
-const ProcessSection = lazyTracked('ProcessSection', () =>
+const ProcessSection = preloadable('ProcessSection', () =>
   import('./components/ProcessSection').then((mod) => ({ default: mod.ProcessSection }))
 );
 const FaqSection = lazyTracked('FaqSection', () =>
@@ -159,6 +159,7 @@ export async function prepareInitialPage(pathname: string, year: number): Promis
   const screen = SCREENS.find(item => item.id === route)?.id ?? 'inicio';
   if (screen === 'servicos') await ServicesSection.preload();
   if (screen === 'portfolio') await PortfolioSection.preload();
+  if (screen === 'processo') await Promise.all([ProcessSection.preload(), DifferentialsSection.preload()]);
   return { screen, project: null, year };
 }
 
@@ -697,8 +698,10 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
       }
 
       // 5. Rota raiz vazia ou Início oficial
-      if (['inicio', 'portfolio', 'servicos'].includes(rawHash) && location.hash !== '#main-content') {
+      if (['inicio', 'portfolio', 'servicos', 'processo'].includes(rawHash) && location.hash !== '#main-content') {
         replaceRoute(screenUrl(rawHash));
+      } else if (rawHash === 'como-funciona') {
+        replaceRoute(screenUrl('processo'));
       } else if (['solucoes-web', 'solucoes', 'especialidades'].includes(rawHash)) {
         replaceRoute('/servicos/');
       } else if (location.pathname !== '/' && location.hash && location.hash !== '#main-content') {
