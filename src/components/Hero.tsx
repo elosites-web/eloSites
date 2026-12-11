@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   motion,
   AnimatePresence,
+  useInView,
   useScroll,
   useTransform,
   useSpring,
@@ -11,6 +12,7 @@ import {
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SITE_CONFIG, whatsappUrl } from '../types';
 import { useMotionTier } from '../mediaPrefs';
+import { MOTION_CONFIG } from '../motionConfig';
 import {
   Monitor,
   Zap,
@@ -39,8 +41,6 @@ import {
 import { Interactive3DCard } from './Interactive3DCard';
 import { MagneticButton } from './MagneticButton';
 import { InfiniteMarquee } from './InfiniteMarquee';
-import { BiReveal } from './BiReveal';
-import { useReveal } from './Reveal';
 
 interface HeroCodeLine {
   text: string;
@@ -90,6 +90,36 @@ const HERO_CODE_STEPS: HeroCodeTypingStep[] = (() => {
   return steps;
 })();
 
+const HeroLightRings = () => (
+  <svg className="hero-lighting-rings" viewBox="0 0 900 560" fill="none">
+    <defs>
+      <linearGradient id="hero-ring-light" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop stopColor="#6366f1" stopOpacity="0.05" />
+        <stop offset="0.38" stopColor="#818cf8" stopOpacity="0.58" />
+        <stop offset="0.72" stopColor="#a78bfa" stopOpacity="0.36" />
+        <stop offset="1" stopColor="#7c3aed" stopOpacity="0.06" />
+      </linearGradient>
+    </defs>
+    <g stroke="url(#hero-ring-light)" transform="rotate(-24 450 280)">
+      <ellipse cx="450" cy="280" rx="250" ry="104" strokeWidth="1.8" />
+      <ellipse cx="450" cy="280" rx="325" ry="145" strokeWidth="1.4" opacity="0.82" />
+      <ellipse cx="450" cy="280" rx="403" ry="188" opacity="0.64" />
+    </g>
+  </svg>
+);
+
+const HeroLightingParallax = ({ target }: { target: React.RefObject<HTMLElement | null> }) => {
+  const { scrollYProgress } = useScroll({ target, offset: ['start start', 'end start'] });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.2 });
+  const y = useTransform(smoothProgress, [0, 1], [0, MOTION_CONFIG.heroLightParallax]);
+
+  return (
+    <motion.div className="hero-lighting-plane" style={{ y, willChange: 'transform' }}>
+      <HeroLightRings />
+    </motion.div>
+  );
+};
+
 interface HeroInicioSectionProps {
   onNavigateToPortfolio?: () => void;
   heroWhatsappUrl: string;
@@ -106,7 +136,6 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
   const [activeTab, setActiveTab] = useState<'preview' | 'code'>('preview');
   const [isShowcaseExpanded, setIsShowcaseExpanded] = useState<boolean>(false);
   const [isPillarsExpanded, setIsPillarsExpanded] = useState<boolean>(false);
-  const mockupCardReveal = useReveal<HTMLDivElement>({ once: true });
   const codeLineTextRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const codeLineGhostRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const codeCursorRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -252,38 +281,9 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
     };
   }, [activeTab, isReduced, motionTier]);
 
-  // Referência do container do Hero institucional para animações controladas por scroll
   const heroInicioRef = useRef<HTMLElement>(null);
-
-  // Scroll progressivo contínuo e bidirecional vinculado ao Hero
-  const { scrollYProgress } = useScroll({
-    target: heroInicioRef,
-    offset: ['start start', 'end start'],
-  });
-
-  // Mola inercial suave para amortecimento orgânico estilo cinematográfico
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    mass: 0.2,
-  });
-
-  const isFullMotion = !isReduced && motionTier === 'full';
-  const isLiteMotion = !isReduced && motionTier === 'lite';
-
-  // 1. Luz de fundo (parallax sutil do gradiente radial, sem blur — barato).
-  // As orbes com blur-[130/140px] NÃO deslizam mais com o scroll: mover
-  // camadas desfocadas de 500px repinta o quadro inteiro a cada frame e
-  // pesa no PC fraco do dono (GPU de 2007); paradas, o visual é idêntico
-  // em repouso. Ver MOTION.md (dez/2026, alívio de peso).
-  const radialBgY = useTransform(
-    smoothProgress,
-    [0, 1],
-    isFullMotion ? [0, 24] : isLiteMotion ? [0, 12] : [0, 0]
-  );
-
-  // 2. Mockup SEM inclinação: o tilt de scroll (rotateX) foi removido
-  // (2026-12-08) a pedido do dono do site — cards retos em todo o site.
+  const heroInView = useInView(heroInicioRef);
+  const animateLighting = motionTier === 'full' && heroInView;
 
   return (
     <section
@@ -291,22 +291,18 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
       ref={heroInicioRef}
       className="relative pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24 overflow-hidden"
     >
-      {/* Fundo técnico com gradiente e luzes volumétricas azuis da og-image.png com parallax sutil */}
-      <motion.div
-        style={isReduced ? undefined : { y: radialBgY }}
-        className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,rgba(99,102,241,0.22),rgba(9,14,32,0))] pointer-events-none"
-      />
-      <div
-        className="ambient-glow-orb ambient-glow-indigo absolute top-1/4 right-10 w-[500px] h-[400px] bg-indigo-600/10 blur-[140px] rounded-full pointer-events-none"
-      />
-      <div
-        className="ambient-glow-orb ambient-glow-indigo absolute bottom-10 left-10 w-[450px] h-[350px] bg-indigo-600/10 blur-[130px] rounded-full pointer-events-none"
-      />
+      <div className="hero-lighting" aria-hidden="true">
+        {animateLighting ? (
+          <HeroLightingParallax target={heroInicioRef} />
+        ) : (
+          <div className="hero-lighting-plane"><HeroLightRings /></div>
+        )}
+      </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* COLUNA ESQUERDA: Tipografia de Impacto da og-image.png com BiReveal e Scroll Cinematográfico */}
+          {/* COLUNA ESQUERDA: Tipografia e ações da Hero */}
           <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 sm:space-y-7">
             
             {/* Brand Wordmark & Tagline Kicker + Headline Oficial */}
@@ -314,17 +310,16 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
               className="flex flex-col items-center lg:items-start space-y-6 sm:space-y-7 w-full"
             >
               {/* Brand Wordmark & Tagline Kicker */}
-              <BiReveal direction="left" delay={0}>
-                <div className="commercial-kicker floating-badge inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full">
+              <div>
+                <div className="commercial-kicker inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-current" />
                   </span>
                   <span className="text-xs sm:text-sm font-medium">
                     ēloSites · Jundiaí, SP
                   </span>
                 </div>
-              </BiReveal>
+              </div>
 
               <div>
                 <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold tracking-[-0.035em] text-white leading-[1.1] text-balance min-h-[88px] sm:min-h-[110px] lg:min-h-[120px] xl:min-h-[132px]">
@@ -340,7 +335,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
             <motion.div
               className="w-full flex flex-col items-center lg:items-start"
             >
-              <BiReveal direction="up" delay={100} className="w-full max-w-xl">
+              <div className="w-full max-w-xl">
                 <div
                   onClick={handleTogglePillarsExpand}
                   onKeyDown={handlePillarsKeyDown}
@@ -349,7 +344,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   aria-expanded={isPillarsExpanded}
                   aria-controls="hero-pillars-explanation"
                   aria-label="Com a sua cara Do jeito do seu negócio Abre rápido Sem lentidão Aparece no Google Preparado para as buscas Em qualquer tela Celular e computador — Pilares do seu site: clique para ler a explicação simples"
-                  className="hero-pillars-grid animate-in fade-in zoom-in-95 duration-500 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pt-2 w-full max-w-xl items-stretch cursor-pointer select-none"
+                  className="hero-pillars-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pt-2 w-full max-w-xl items-stretch cursor-pointer select-none"
                 >
                   {/* Pilar 1 */}
                   <div className="hero-pillar-card flex flex-col items-center justify-between text-center p-3 sm:p-3.5 rounded-[1.1rem] bg-[#10182c] border border-[#303d59] group hover:border-[#6677a1] transition-colors h-full min-w-0">
@@ -429,14 +424,14 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </p>
                   </div>
                 </div>
-              </BiReveal>
+              </div>
             </motion.div>
 
             {/* Botões de Ação com Micro-interações e estabilização de scroll */}
             <motion.div
               className="w-full flex flex-col items-center lg:items-start"
             >
-              <BiReveal direction="up" delay={150}>
+              <div>
                 <div className="pt-2 flex flex-col sm:flex-row items-center gap-4 w-full justify-center lg:justify-start">
                   <a
                     href={heroWhatsappUrl}
@@ -461,7 +456,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     <span>Ver projetos reais</span>
                   </MagneticButton>
                 </div>
-              </BiReveal>
+              </div>
             </motion.div>
 
           </div>
@@ -469,7 +464,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
           {/* COLUNA DIREITA: Mockup Composto Interativo com abas Preview ao Vivo / Código React e Scroll Cinematográfico */}
           <div className="lg:col-span-6 relative isolate mt-6 lg:mt-0">
             <span className="hero-depth-type" aria-hidden="true">ēloSites</span>
-            <BiReveal direction="right" delay={150}>
+            <div className="relative">
               {/* Mockup reto: o tilt de scroll (rotateX) foi removido
                   (2026-12-08) a pedido do dono do site. */}
               <div
@@ -485,7 +480,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   className="flex items-center justify-between mb-3 px-2"
                 >
                   <div
-                    className="glow-border-animated inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#10182c]/80 border border-[#303d59] backdrop-blur-md"
+                    className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#10182c] border border-[#303d59]"
                   >
                     <button
                       type="button"
@@ -512,7 +507,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   </div>
 
                   <div className="flex items-center justify-center gap-1.5 sm:gap-2 text-[10.5px] sm:text-[11px] font-mono text-emerald-300 bg-emerald-950/40 border border-emerald-500/20 px-2 sm:px-2.5 py-1 rounded-lg shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                     <span className="text-center font-mono font-medium leading-tight">
                       Build <br className="lg:hidden" />100% OK
                     </span>
@@ -520,10 +515,9 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                 </motion.div>
 
                 {/* MOCKUP DO LAPTOP 3D */}
-                <Interactive3DCard maxTilt={5} animatedBorder={true}>
+                <Interactive3DCard glare={false}>
                   <div
-                    ref={mockupCardReveal.ref}
-                    className={`reveal ${mockupCardReveal.visible ? 'is-visible' : ''} scroll-fade-card relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] p-2 backdrop-blur-xl`}
+                    className="relative rounded-[1.5rem] bg-[#10182c] border border-[#303d59] p-2"
                   >
                     
                     {/* Moldura da Tela do Laptop */}
@@ -783,7 +777,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                   </div>
                 </motion.div>
               </div>
-            </BiReveal>
+            </div>
           </div>
 
         </div>
