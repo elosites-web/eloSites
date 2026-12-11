@@ -485,6 +485,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveTab('preview')}
+                      aria-pressed={activeTab === 'preview'}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                         activeTab === 'preview'
                           ? 'bg-[#b6c8ff] text-[#10152a]'
@@ -496,6 +497,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveTab('code')}
+                      aria-pressed={activeTab === 'code'}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                         activeTab === 'code'
                           ? 'bg-[#b6c8ff] text-[#10152a]'
@@ -506,7 +508,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-center gap-1.5 sm:gap-2 text-[10.5px] sm:text-[11px] font-mono text-emerald-300 bg-emerald-950/40 border border-emerald-500/20 px-2 sm:px-2.5 py-1 rounded-lg shrink-0">
+                  <div aria-hidden="true" className="flex items-center justify-center gap-1.5 sm:gap-2 text-[10.5px] sm:text-[11px] font-mono text-emerald-300 bg-emerald-950/40 border border-emerald-500/20 px-2 sm:px-2.5 py-1 rounded-lg shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
                     <span className="text-center font-mono font-medium leading-tight">
                       Build <br className="lg:hidden" />100% OK
@@ -524,7 +526,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     <div className="rounded-xl overflow-hidden bg-[#090e20] border border-[#303d59] relative min-h-[300px] sm:min-h-[340px]">
                       
                       {/* Topbar do Navegador */}
-                      <div className="flex items-center justify-between px-3 py-2 bg-[#090e20]/80 border-b border-[#303d59]">
+                      <div aria-hidden="true" className="flex items-center justify-between px-3 py-2 bg-[#090e20]/80 border-b border-[#303d59]">
                         <div className="flex items-center gap-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block" />
                           <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block" />
