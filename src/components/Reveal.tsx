@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useHydrating, useMotionTier, useReducedMedia } from '../mediaPrefs';
-import { useScrollDirection } from '../useScrollDirection';
 
 export { BiReveal } from './BiReveal';
 
@@ -8,6 +7,39 @@ interface UseRevealOptions {
   once?: boolean;
   threshold?: number;
   rootMargin?: string;
+}
+
+type RevealCallback = (entry: IntersectionObserverEntry) => void;
+type RevealObserver = {
+  observer: IntersectionObserver;
+  callbacks: Map<Element, RevealCallback>;
+};
+const observers = new Map<string, RevealObserver>();
+
+function observeReveal(element: Element, threshold: number, rootMargin: string, callback: RevealCallback) {
+  const key = JSON.stringify([threshold, rootMargin]);
+  let group = observers.get(key);
+  if (!group) {
+    const callbacks = new Map<Element, RevealCallback>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) callbacks.get(entry.target)?.(entry);
+    }, { threshold, rootMargin });
+    group = { observer, callbacks };
+    observers.set(key, group);
+  }
+
+  const { observer, callbacks } = group;
+  callbacks.set(element, callback);
+  observer.observe(element);
+  return () => {
+    if (callbacks.get(element) !== callback) return;
+    callbacks.delete(element);
+    observer.unobserve(element);
+    if (callbacks.size === 0) {
+      observer.disconnect();
+      observers.delete(key);
+    }
+  };
 }
 
 export function useReveal<T extends HTMLElement = HTMLDivElement>(options: UseRevealOptions = {}) {
@@ -27,19 +59,11 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(options: UseRe
       setVisible(true);
       return;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          setVisible(entry.isIntersecting);
-          if (entry.isIntersecting && once) {
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold, rootMargin }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const unobserve = observeReveal(el, threshold, rootMargin, entry => {
+      setVisible(entry.isIntersecting);
+      if (entry.isIntersecting && once) unobserve();
+    });
+    return unobserve;
   }, [enabled, once, threshold, rootMargin]);
 
   return { ref, visible, enabled };
@@ -73,7 +97,6 @@ export const Reveal: React.FC<RevealProps> = ({
 }) => {
   const Tag = (as ?? 'div') as React.ElementType;
   const { ref, visible, enabled } = useReveal<HTMLElement>({ once });
-  const { direction: scrollDir } = useScrollDirection();
   const reducedMedia = useReducedMedia();
   const isReduced = reducedMedia || !enabled;
 
@@ -90,37 +113,19 @@ export const Reveal: React.FC<RevealProps> = ({
 
   let transformHidden = 'none';
   if (!isReduced) {
-    if (scrollDir === 'down') {
-      switch (effectiveDirection) {
-        case 'left':
-          transformHidden = `translate3d(-${dist}px, 0, 0)`;
-          break;
-        case 'right':
-          transformHidden = `translate3d(${dist}px, 0, 0)`;
-          break;
-        case 'up':
-          transformHidden = `translate3d(0, ${dist}px, 0)`;
-          break;
-        case 'down':
-          transformHidden = `translate3d(0, -${dist}px, 0)`;
-          break;
-      }
-    } else {
-      // Reversão bidirecional ao rolar para cima
-      switch (effectiveDirection) {
-        case 'left':
-          transformHidden = `translate3d(${dist}px, 0, 0)`;
-          break;
-        case 'right':
-          transformHidden = `translate3d(-${dist}px, 0, 0)`;
-          break;
-        case 'up':
-          transformHidden = `translate3d(0, -${dist}px, 0)`;
-          break;
-        case 'down':
-          transformHidden = `translate3d(0, ${dist}px, 0)`;
-          break;
-      }
+    switch (effectiveDirection) {
+      case 'left':
+        transformHidden = `translate3d(-${dist}px, 0, 0)`;
+        break;
+      case 'right':
+        transformHidden = `translate3d(${dist}px, 0, 0)`;
+        break;
+      case 'up':
+        transformHidden = `translate3d(0, ${dist}px, 0)`;
+        break;
+      case 'down':
+        transformHidden = `translate3d(0, -${dist}px, 0)`;
+        break;
     }
   }
 
@@ -128,7 +133,6 @@ export const Reveal: React.FC<RevealProps> = ({
     ...style,
     opacity: visible || isReduced ? 1 : 0,
     transform: visible || isReduced ? 'none' : transformHidden,
-    willChange: !visible && !isReduced ? 'transform, opacity' : 'auto',
     transition: isReduced
       ? 'opacity 0.2s ease-out'
       : `opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,

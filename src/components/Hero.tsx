@@ -3,16 +3,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   motion,
   AnimatePresence,
-  useInView,
-  useScroll,
-  useTransform,
-  useSpring,
   type Variants,
 } from 'motion/react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { SITE_CONFIG, whatsappUrl } from '../types';
 import { useMotionTier } from '../mediaPrefs';
-import { MOTION_CONFIG } from '../motionConfig';
 import {
   Monitor,
   Zap,
@@ -108,18 +103,6 @@ const HeroLightRings = () => (
   </svg>
 );
 
-const HeroLightingParallax = ({ target }: { target: React.RefObject<HTMLElement | null> }) => {
-  const { scrollYProgress } = useScroll({ target, offset: ['start start', 'end start'] });
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.2 });
-  const y = useTransform(smoothProgress, [0, 1], [0, MOTION_CONFIG.heroLightParallax]);
-
-  return (
-    <motion.div className="hero-lighting-plane" style={{ y, willChange: 'transform' }}>
-      <HeroLightRings />
-    </motion.div>
-  );
-};
-
 interface HeroInicioSectionProps {
   onNavigateToPortfolio?: () => void;
   heroWhatsappUrl: string;
@@ -180,7 +163,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
     // Código completo de imediato quando o movimento é reduzido OU o tier não
     // é 'full': em 'lite' (celular e PC fraco) não há digitação de código — são
     // menos loops de animação no primeiro carregamento e o mockup já nasce legível.
-    if (isReduced || motionTier === 'none') {
+    if (isReduced || motionTier !== 'full') {
       for (let i = 0; i < HERO_CODE_LINES.length; i++) {
         const textEl = codeLineTextRefs.current[i];
         const ghostEl = codeLineGhostRefs.current[i];
@@ -190,7 +173,6 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
         if (cursorEl) {
           cursorEl.style.display = i === lastLineIndex ? 'inline-block' : 'none';
           cursorEl.classList.remove('animate-typewriter-cursor');
-          cursorEl.classList.add('animate-pulse');
         }
       }
       return;
@@ -204,7 +186,6 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
       if (ghostEl) ghostEl.textContent = HERO_CODE_LINES[i].text;
       if (cursorEl) {
         cursorEl.style.display = i === 0 ? 'inline-block' : 'none';
-        cursorEl.classList.remove('animate-pulse');
         cursorEl.classList.add('animate-typewriter-cursor');
       }
     }
@@ -264,7 +245,6 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
         if (finalCursor) {
           finalCursor.style.display = 'inline-block';
           finalCursor.classList.remove('animate-typewriter-cursor');
-          finalCursor.classList.add('animate-pulse');
         }
         return;
       }
@@ -281,22 +261,13 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
     };
   }, [activeTab, isReduced, motionTier]);
 
-  const heroInicioRef = useRef<HTMLElement>(null);
-  const heroInView = useInView(heroInicioRef);
-  const animateLighting = motionTier === 'full' && heroInView;
-
   return (
     <section
       id="inicio"
-      ref={heroInicioRef}
       className="relative pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24 overflow-hidden"
     >
       <div className="hero-lighting" aria-hidden="true">
-        {animateLighting ? (
-          <HeroLightingParallax target={heroInicioRef} />
-        ) : (
-          <div className="hero-lighting-plane"><HeroLightRings /></div>
-        )}
+        <div className="hero-lighting-plane"><HeroLightRings /></div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -450,7 +421,7 @@ const HeroInicioSection: React.FC<HeroInicioSectionProps> = ({
                     strength={5}
                     glowColor="rgba(182, 200, 255, 0.35)"
                     wrapperClassName="w-full sm:w-auto"
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-transparent border border-[#6677a1] hover:border-[#6677a1] text-[#d6e0ff] hover:text-white transition-all text-sm sm:text-base backdrop-blur-sm"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-transparent border border-[#6677a1] hover:border-[#6677a1] text-[#d6e0ff] hover:text-white transition-all text-sm sm:text-base "
                   >
                     <Sparkles className="w-4 h-4 text-[#ffde59]" />
                     <span>Ver projetos reais</span>

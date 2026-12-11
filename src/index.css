@@ -1840,21 +1840,6 @@ body,
   color: #edf2f9;
 }
 
-/* ===== Scroll suave (Lenis) — classes recomendadas pela biblioteca ===== */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 /* ===== Fundo de código (CodeBackground) — camada fixa leve, sem imagem raster =====
    Padrão de fragmentos de código em SVG + brilhos que mudam com o scroll.
    Intensidade em motionConfig (codeParallax / codePatternOpacity). */
@@ -2611,4 +2596,14 @@ html {
   .hero-depth-type {
     display: none;
   }
+}
+
+/* Keep decorative badges static on the two browsing-heavy screens. */
+html:not([data-motion-tier='none']) :is(#inicio, #portfolio) :is(.floating-badge, .section-kicker, .founder-badge) {
+  animation: none;
+}
+
+:is(#case-detail-page, #project-image-view) .ambient-glow-orb {
+  filter: none;
+  background: radial-gradient(closest-side, rgb(99 102 241 / 9%), transparent);
 }

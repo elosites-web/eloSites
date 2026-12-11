@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { useReveal } from './Reveal';
 import { MOTION_CONFIG } from '../motionConfig';
 
@@ -10,34 +9,22 @@ interface AssembleWordProps {
   children: string;
 }
 
-/**
- * Uma palavra da frase: vai de "desmontada" (quase invisível, deslocada e
- * desfocada) a montada, com um atraso curto em cascata quando o título
- * entra na tela. Montagem RÁPIDA (ver MOTION_CONFIG.assembleWordDelay /
- * assembleWordDuration): o título inteiro monta em ~0,5s — o dono pediu
- * velocidade, não o efeito lento.
- */
-const AssembleWord: React.FC<AssembleWordProps> = ({ inView, index, children }) => {
-  return (
-    <motion.span
-      aria-hidden="true"
-      initial={false}
-      animate={
-        inView
-          ? { opacity: 1, y: 0, filter: 'blur(0px)' }
-          : { opacity: 0.1, y: 16, filter: 'blur(5px)' }
-      }
-      transition={{
-        delay: index * MOTION_CONFIG.assembleWordDelay,
-        duration: MOTION_CONFIG.assembleWordDuration,
-        ease: 'easeOut',
-      }}
-      className="inline-block will-change-transform"
-    >
-      {children}
-    </motion.span>
-  );
-};
+const AssembleWord: React.FC<AssembleWordProps> = ({ inView, index, children }) => (
+  <span
+    aria-hidden="true"
+    className="inline-block"
+    style={{
+      opacity: inView ? 1 : 0.1,
+      transform: inView ? 'none' : 'translateY(16px)',
+      transitionProperty: 'opacity, transform',
+      transitionDuration: `${MOTION_CONFIG.assembleWordDuration}s`,
+      transitionDelay: `${index * MOTION_CONFIG.assembleWordDelay}s`,
+      transitionTimingFunction: 'ease-out',
+    }}
+  >
+    {children}
+  </span>
+);
 
 interface ScrollAssembleProps {
   /** Texto completo do título. Permanece no DOM via aria-label; nada é inventado. */
@@ -47,25 +34,7 @@ interface ScrollAssembleProps {
   id?: string;
 }
 
-/**
- * Título que SE MONTA ao entrar na tela — "frases se montando ao rolar".
- *
- * Cada palavra surge em cascata RÁPIDA (opacidade + subida + desfoque)
- * assim que o título aparece, em vez de depender da posição do scroll.
- *
- * Antes, a montagem era ligada ao scroll (useScroll com faixa de 45% da
- * viewport + mola): em rolagem lenta as palavras ficavam borradas/invisíveis
- * por segundos, e em seções curtas a última palavra nem chegava a montar.
- * O dono relatou que o texto "está muuuuito lento" — por isso a montagem
- * agora dispara por IntersectionObserver e completa em ~0,5s, sem esperar
- * o usuário rolar mais. É o efeito de "letras se juntando" que o modelo de
- * motion prevê para um título de destaque por página — usar em no máximo 1
- * ou 2 títulos, para não virar excesso.
- *
- * - O texto real continua no `aria-label` do heading; os spans são
- *   `aria-hidden`, como no SplitLines.
- * - Em tier `none` ou `prefers-reduced-motion`, renderiza o texto puro.
- */
+// A entrada em cascata começa uma vez, quando o título entra na viewport.
 export const ScrollAssemble: React.FC<ScrollAssembleProps> = ({
   text,
   as,
