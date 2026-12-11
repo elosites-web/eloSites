@@ -16,7 +16,7 @@ import {
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { PortfolioProjectData } from '../portfolioData';
 import { LazyPortfolioVideo } from './LazyPortfolioVideo';
-import { whatsappUrl } from '../types';
+import { PAYMENT_OPTIONS_TEXT, whatsappUrl } from '../types';
 import { getPortfolioImageSource } from '../portfolioResponsiveImages';
 import { BiReveal } from './BiReveal';
 import { SplitLines } from './SplitLines';
@@ -413,7 +413,7 @@ export const CaseDetailPage: React.FC<CaseDetailPageProps> = ({
               Precisa de um site com essa qualidade?
             </h3>
             <p className="text-sm text-slate-200 font-medium">
-              Orçamento transparente sem custos ocultos. 20% à vista no PIX, 15% à vista no débito ou até 5x sem juros.
+              {PAYMENT_OPTIONS_TEXT}
             </p>
           </div>
 

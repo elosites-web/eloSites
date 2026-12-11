@@ -794,27 +794,6 @@ article.portfolio-card.bracket-panel::after {
   }
 }
 
-/* Cursor de digitação (Typewriter) com pulsação neon */
-@keyframes typewriterCursorBlink {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-.animate-typewriter-cursor {
-  animation: typewriterCursorBlink 0.8s steps(2, start) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-typewriter-cursor {
-    animation: none !important;
-    opacity: 1 !important;
-  }
-}
-
 /* Centralização de texto dos botões de ação (exceto botões com alinhamento explícito à esquerda) */
 button:not(.text-left):not([class*="text-left"]),
 a[role="button"]:not(.text-left):not([class*="text-left"]),

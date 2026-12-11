@@ -112,10 +112,10 @@ export const PAYMENT_CONDITIONS = {
   customBudgetNotice:
     'Cada serviço obtém orçamento personalizado, considerando escopo, seções, conteúdo e prazo acordado.',
   pixSplitRule:
-    '50% no momento da contratação para início do projeto e 50% na entrega final (via PIX).',
+    'Via Pix, 50% na contratação e 50% na entrega aprovada.',
   cashDiscountPercent: 20,
   cashDiscountText:
-    '20% de desconto sobre o valor do projeto orçado para pagamento à vista no PIX.',
+    '20% de desconto sobre o valor do projeto orçado para pagamento à vista no Pix.',
   debitDiscountPercent: 15,
   debitDiscountText:
     '15% de desconto sobre o valor do projeto orçado para pagamento à vista no débito.',
@@ -124,10 +124,18 @@ export const PAYMENT_CONDITIONS = {
     'Manutenção opcional: 10% do valor do projeto por mês, sem fidelidade e sem multa para cancelar.',
   creditCardNoInterestMax: 5,
   creditCardNoInterestText:
-    'Cartão de crédito em até 5x sem juros (1 entrada + 4 parcelas).',
+    'No cartão de crédito, até 5x sem juros.',
   creditCardInterestRangeText:
-    'De 6x até 12x no cartão de crédito com os juros/taxas da operadora para o cliente.',
+    'De 6x a 12x no cartão de crédito, com as taxas da operadora repassadas ao cliente.',
 };
+
+export const PAYMENT_OPTIONS_TEXT = [
+  PAYMENT_CONDITIONS.pixSplitRule,
+  PAYMENT_CONDITIONS.cashDiscountText,
+  PAYMENT_CONDITIONS.debitDiscountText,
+  PAYMENT_CONDITIONS.creditCardNoInterestText,
+  PAYMENT_CONDITIONS.creditCardInterestRangeText,
+].join(' ');
 
 export interface PortfolioProject {
   id: string;

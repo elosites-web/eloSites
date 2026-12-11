@@ -89,7 +89,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
               className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white text-balance leading-tight"
             />
             <p className="text-base sm:text-lg text-slate-300/95 leading-relaxed">
-              Você escolhe uma página ou um site com várias páginas. O preço depende do conteúdo e do tamanho do projeto. Combinamos tudo antes, com parcelamento no cartão ou desconto à vista no Pix e no débito.
+              Você escolhe uma página ou um site com várias páginas. O preço depende do conteúdo e do tamanho do projeto. Combinamos o valor e a forma de pagamento antes de começar. Confira as condições abaixo.
             </p>
           </div>
 
@@ -173,7 +173,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                             </span>
                           </div>
                           <p className="text-[13px] sm:text-sm text-slate-200 leading-relaxed">
-                            Definido por escopo e necessidade. Pagamento em até 5x sem juros ou desconto à vista no PIX e no débito.
+                            Definido pelo escopo do projeto. Confira abaixo as opções no Pix, no débito e no cartão.
                           </p>
                         </FadeInBlock>
 
@@ -229,9 +229,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                         <Split className="w-5 h-5" />
                       </div>
-                      <h4 className="text-base font-bold text-white">50% Início + 50% Entrega</h4>
+                      <h4 className="text-base font-bold text-white">50% na contratação + 50% na entrega via Pix</h4>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        50% no momento da contratação para iniciar imediatamente o desenvolvimento e 50% restante após a entrega e aprovação final (via PIX).
+                        {PAYMENT_CONDITIONS.pixSplitRule}
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
@@ -256,13 +256,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                         <Percent className="w-5 h-5" />
                       </div>
                       <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                        <h4 className="text-base font-bold text-white">20% de Desconto no PIX à Vista</h4>
+                        <h4 className="text-base font-bold text-white">20% de desconto no Pix à vista</h4>
                         <span className="text-[10px] font-bold uppercase bg-emerald-500 text-black px-2 py-0.5 rounded whitespace-nowrap">
                           Maior economia
                         </span>
                       </div>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Pagamento integral à vista no PIX no momento do fechamento garante 20% de desconto direto sobre o valor total do projeto orçado.
+                        {PAYMENT_CONDITIONS.cashDiscountText}
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
@@ -286,9 +286,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       <div className="w-10 h-10 rounded-xl bg-emerald-950/90 border border-emerald-500/40 flex items-center justify-center text-emerald-300">
                         <Banknote className="w-5 h-5" />
                       </div>
-                      <h4 className="text-base font-bold text-white">15% de Desconto no Débito à Vista</h4>
+                      <h4 className="text-base font-bold text-white">15% de desconto no débito à vista</h4>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Pagamento integral à vista no débito no momento do fechamento garante 15% de desconto direto sobre o valor total do projeto orçado.
+                        {PAYMENT_CONDITIONS.debitDiscountText}
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
@@ -312,14 +312,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                         <CreditCard className="w-5 h-5" />
                       </div>
-                      <h4 className="text-base font-bold text-white">Até 5x Sem Juros no Cartão</h4>
+                      <h4 className="text-base font-bold text-white">Até 5x sem juros no cartão</h4>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Aceitamos cartão de crédito em até 5 vezes sem nenhum juro para você (sendo 1 entrada + 4 parcelas mensais fixas).
+                        {PAYMENT_CONDITIONS.creditCardNoInterestText}
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
                       <div className="text-[11px] font-mono text-[#d6e0ff] bg-[#10182c] px-2.5 py-1 rounded border border-[#303d59] text-center">
-                        1 Entrada + 4 Parcelas Fixas
+                        Sem juros em até 5x
                       </div>
                     </div>
                   </div>
@@ -338,14 +338,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                         <Calendar className="w-5 h-5" />
                       </div>
-                      <h4 className="text-base font-bold text-white">De 6x até 12x no Cartão</h4>
+                      <h4 className="text-base font-bold text-white">De 6x a 12x no cartão</h4>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Para parcelamentos mais longos, viabilizamos de 6x até 12x no cartão de crédito, com repasse das taxas de juros da operadora para o cliente.
+                        {PAYMENT_CONDITIONS.creditCardInterestRangeText}
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">
                       <div className="text-[11px] font-mono text-[#bdcbe0] bg-[#10182c] px-2.5 py-1 rounded border border-[#303d59] text-center">
-                        Parcelas mínimas mensais
+                        Taxas da operadora
                       </div>
                     </div>
                   </div>
@@ -363,9 +363,9 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onNavigateToOr
                       <div className="w-10 h-10 rounded-xl bg-[#10182c] border border-[#303d59] flex items-center justify-center text-[#ffde59]">
                         <Wrench className="w-5 h-5" />
                       </div>
-                      <h4 className="text-base font-bold text-white">Manutenção Opcional 10%/mês</h4>
+                      <h4 className="text-base font-bold text-white">Manutenção opcional de 10% ao mês</h4>
                       <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Depois da entrega, você pode contratar a manutenção mensal por 10% do valor do projeto, sem fidelidade e sem multa para cancelar.
+                        {PAYMENT_CONDITIONS.maintenanceText}
                       </p>
                     </FadeInBlock>
                     <div className="mt-auto pt-4">

@@ -1016,7 +1016,7 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
       {currentScreen === 'inicio' && (
         <>
           <div ref={heroRef}>
-            <Hero mode="inicio" onNavigateToPortfolio={() => navigateToScreen('portfolio')} />
+            <Hero onNavigateToPortfolio={() => navigateToScreen('portfolio')} />
           </div>
           <section className="home-offer" aria-labelledby="home-offer-title">
             <BiReveal direction="left" className="home-offer-intro">
