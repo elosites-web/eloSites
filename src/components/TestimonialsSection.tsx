@@ -10,8 +10,6 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { SplitLines } from './SplitLines';
-import { BiReveal } from './BiReveal';
 import { SITE_CONFIG, whatsappUrl } from '../types';
 import { shouldReduceMedia, isInAppBrowser, getMotionTier } from '../mediaPrefs';
 import { getDynamicCardVariants } from '../motionVariants';
@@ -731,27 +729,15 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
       <div className="ambient-glow-orb ambient-glow-indigo-soft absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-indigo-600/[0.08] blur-[150px] rounded-full pointer-events-none" />
 
       <div className="page-shell page-x relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Cabeçalho da Seção com Reveal Suave */}
-        <motion.div
-          initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{
-            duration: prefersReduced ? 0 : 0.45,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="w-full mx-auto text-center space-y-3 mb-8 sm:mb-10"
-        >
+        <div className="w-full mx-auto text-center space-y-3 mb-8 sm:mb-10">
           <div className="section-kicker inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10182c] border border-[#303d59] text-[#ffde59] text-xs font-semibold uppercase">
             <Sparkles className="w-3.5 h-3.5 text-[#ffde59]" aria-hidden="true" />
             <span>DEPOIMENTOS DE CLIENTES REAIS</span>
           </div>
 
-          <SplitLines
-            as="h2"
-            text="O que dizem os clientes que colocaram o site no ar"
-            className="font-display text-2xl sm:text-3xl lg:text-[clamp(1.85rem,2.6vw,2.25rem)] font-bold tracking-tight text-white leading-tight"
-          />
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-[clamp(1.85rem,2.6vw,2.25rem)] font-bold tracking-tight text-white leading-tight">
+            O que dizem os clientes que colocaram o site no ar
+          </h2>
 
           <p className="text-xs sm:text-sm md:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Relatos de quem confiou na ēloSites para colocar o site no ar e receber pedidos pelo WhatsApp.
@@ -764,10 +750,9 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               <span className="text-slate-300">Projetos reais publicados no ar</span>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Filtro por Formato de Serviço */}
-        <BiReveal direction="up">
         <div className="flex flex-wrap items-center justify-center gap-2 mb-6 px-2">
           {TESTIMONIAL_TAGS.map((tag) => {
             const isTagActive = selectedTag === tag.id;
@@ -801,18 +786,11 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             );
           })}
         </div>
-        </BiReveal>
 
         {/* =========================================================================
             PALCO DO CARROSSEL CILÍNDRICO 3D (CSS 3D + PRESERVE-3D)
            ========================================================================= */}
-        <motion.div
-          variants={cardVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.12, margin: '0px 0px -40px 0px' }}
-          className="w-full"
-        >
+        <div className="w-full">
           <div
             ref={carouselContainerRef}
             data-testimonials-carousel
@@ -974,32 +952,18 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                             : 'bg-[#090e20]/95 border border-[#303d59] hover:border-[#6677a1] cursor-pointer'
                         }`}
                       >
-                        {/* (Removido 2026-12-09: a iluminação especular superior — gradiente
-                            índigo de 96px no topo do card — era a "mancha" azulada que o dono
-                            do site via na parte superior dos cards. O fundo do card fica
-                            uniforme; o filete neon de 1px no topo continua como acabamento.) */}
-
-                        {/* Filete neon superior e inferior para acabamento de painel cilíndrico */}
-                        <div
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute inset-x-6 top-0 h-[1px] transition-opacity duration-300 ${
-                            isActive ? 'opacity-90' : 'opacity-30'
-                          }`}
-                          style={{
-                            background:
-                              'linear-gradient(90deg, transparent 0%, rgba(172, 191, 255, 0.85) 35%, rgba(172, 191, 255, 0.85) 65%, transparent 100%)',
-                          }}
-                        />
-                        <div
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute inset-x-10 bottom-0 h-[1px] transition-opacity duration-300 ${
-                            isActive ? 'opacity-45' : 'opacity-20'
-                          }`}
-                          style={{
-                            background:
-                              'linear-gradient(90deg, transparent 0%, rgba(99, 102, 241, 0.7) 50%, transparent 100%)',
-                          }}
-                        />
+                        {/* O reflexo fica na borda do painel ativo. */}
+                        {isActive && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 rounded-[inherit]"
+                            style={{
+                              background:
+                                'linear-gradient(90deg, transparent, rgb(129 140 248 / 58%), rgb(196 181 253 / 46%), transparent) top center / 82% 1px no-repeat',
+                              boxShadow: 'inset 0 0 0 1px rgb(167 139 250 / 22%)',
+                            }}
+                          />
+                        )}
 
                         {/* Sombreamento direcional nos painéis laterais do cilindro para dar profundidade volumétrica */}
                         {!isActive && (
@@ -1169,7 +1133,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               )}
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Bloco de Ação Rápida no Rodapé dos Testemunhos */}
         <motion.div
