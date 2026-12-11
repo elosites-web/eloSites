@@ -19,7 +19,7 @@ class PortfolioPages(BrowserSite):
 
     def test_html_links_sitemap_and_previews_without_javascript(self):
         page = self.browser.new_page(java_script_enabled=False)
-        paths = ["/", "/servicos/", "/portfolio/"] + [f"/portfolio/{p}/" for p in PROJECTS]
+        paths = ["/", "/servicos/", "/portfolio/", "/processo/"] + [f"/portfolio/{p}/" for p in PROJECTS]
         xml = page.request.get(self.base + "/sitemap.xml").text()
         self.assertEqual([n.text for n in ET.fromstring(xml).findall(".//{*}loc")], [ORIGIN + p for p in paths])
         titles = set()
@@ -31,7 +31,14 @@ class PortfolioPages(BrowserSite):
                 expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", ORIGIN + path)
                 expect(page.locator('meta[property="og:url"]')).to_have_attribute("content", ORIGIN + path)
                 titles.add(page.title())
-                if path == "/portfolio/":
+                if path == "/processo/":
+                    demo = page.get_by_role("region", name="Da necessidade ao site pronto")
+                    expect(demo.get_by_text("Ilustração do processo da ēloSites")).to_be_visible()
+                    expect(demo.get_by_text("Exemplo de necessidade comercial")).to_be_visible()
+                    expect(demo.get_by_text("Composição visual", exact=True)).to_be_visible()
+                    expect(demo.get_by_text("Site pronto", exact=True)).to_be_visible()
+                    expect(demo.get_by_role("img")).to_be_visible()
+                elif path == "/portfolio/":
                     for p in PROJECTS:
                         expect(page.locator(f'main a[href="/portfolio/{p}/"]')).to_be_visible()
                 elif path.startswith("/portfolio/"):
