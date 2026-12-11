@@ -29,6 +29,8 @@ export const MOTION_CONFIG = {
   revealDistance: 32,
   /** Duração base (s) das entradas BiReveal. */
   revealDuration: 0.55,
+  /** Deslocamento vertical máximo (px) da luz enquanto a Hero está na viewport. */
+  heroLightParallax: 24,
   /** Deslocamento vertical total (px) do padrão de código do fundo ao rolar a página inteira. */
   codeParallax: 90,
   /** Opacidade do padrão de código do fundo (0–1). Manter baixo: é textura, não texto. */
