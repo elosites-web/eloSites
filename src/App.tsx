@@ -180,51 +180,10 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
     });
   }, []);
 
-  // Scroll suave com inércia (Lenis) — parte do modelo de motion: o scroll
-  // cinematográfico. SÓ no tier 'full' (desktop capaz com ponteiro fino).
-  // Em 'lite' (celular e PC fraco) o scroll nativo permanece: o Lenis com
-  // inércia + os efeitos de scroll pesam demais em hardware fraco e deixam a
-  // navegação lenta/travada. Em 'none' (reduced motion, saveData, aparelho
-  // fraco) também não há Lenis. Ver MOTION.md.
-  //
-  // O Lenis é importado dinamicamente SÓ quando o tier é 'full': antes ele
-  // vinha no chunk inicial (index-*.js) de TODOS os tiers, inclusive do
-  // celular, onde nunca é instanciado — peso morto no primeiro paint.
-  // Medido em 2026-12-10 (perf batch B).
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (shouldReduceMedia() || getMotionTier() !== 'full') return;
-    let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
-    let rafId = 0;
-    let cancelled = false;
-    void import('lenis')
-      .then((mod) => {
-        if (cancelled) return;
-        const Lenis = mod.default;
-        try {
-          lenis = new Lenis({
-            lerp: MOTION_CONFIG.lenisLerp,
-            smoothWheel: true,
-          });
-          const raf = (time: number) => {
-            lenis?.raf(time);
-            rafId = requestAnimationFrame(raf);
-          };
-          rafId = requestAnimationFrame(raf);
-        } catch {
-          lenis = null;
-        }
-      })
-      .catch(() => {
-        lenis = null;
-      });
-    return () => {
-      cancelled = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      lenis?.destroy();
-      lenis = null;
-    };
-  }, []);
+  // Rolagem NATIVA em todos os tiers (2026-12-11): o Lenis com inércia
+  // (lerp 0.09) dava sensação de arrasto/lentidão no PC do dono e brigava
+  // com as âncoras (scrollTo instantâneo + lerp puxando de volta).
+  // Navegação rápida e âncora precisa valem mais que o scroll cinematográfico.
 
   // Pré-carrega os chunks das telas em idle, após o primeiro paint, para
   // que navegar não mostre o esqueleto ("prévia") antes da página: com o
@@ -1159,7 +1118,7 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
             className="section-auto-contain pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 bg-[#050814]/90 border-t border-blue-500/15 relative overflow-hidden"
           >
             {/* Âncora dedicada para compatibilidade com #apresentacao */}
-            <div id="apresentacao" className="scroll-mt-24 pointer-events-none" aria-hidden="true" />
+            <div id="apresentacao" className="pointer-events-none" aria-hidden="true" />
 
             {/* Luz ambiente sutil */}
             <div className="ambient-glow-orb ambient-glow-blue-soft absolute top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-600/[0.06] blur-[140px] rounded-full pointer-events-none" />
@@ -1185,7 +1144,7 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
                 </div>
               </div>
 
-              <div id="fundador" className="scroll-mt-24">
+              <div id="fundador" >
                 <SectionErrorBoundary>
                   <Suspense fallback={<SimpleSectionSkeleton />}>
                     <FounderCard />
@@ -1194,7 +1153,7 @@ export default function App({ initialPage }: { initialPage: InitialPage }) {
               </div>
 
               {/* Banner de Base Técnica e Especialidades */}
-              <div id="base-tecnica" className="scroll-mt-24">
+              <div id="base-tecnica" >
                 <SectionErrorBoundary>
                   <Suspense fallback={<SimpleSectionSkeleton />}>
                     <TechnicalSpecialtiesBanner />
