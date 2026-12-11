@@ -263,10 +263,10 @@ export const ProjectImageView: React.FC<ProjectImageViewProps> = ({
               href={whatsappUrl(whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 border border-emerald-300 shadow-md shadow-emerald-950/60 transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white border border-emerald-300 shadow-md shadow-emerald-950/60 transition-all cursor-pointer"
             >
-              <WhatsAppIcon className="w-4 h-4 text-slate-950" />
-              <span className="font-extrabold text-slate-950">Solicitar Projeto Similar</span>
+              <WhatsAppIcon className="w-4 h-4 text-white" />
+              <span className="font-extrabold text-white">Solicitar Projeto Similar</span>
             </a>
           </div>
         </div>
