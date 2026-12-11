@@ -46,7 +46,7 @@ export const Interactive3DCard: React.FC<Interactive3DCardProps> = ({
 
   const prefersReduced = useReducedMedia();
   const tier = useMotionTier();
-  const glareEnabled = glare && !prefersReduced && tier !== 'none';
+  const glareEnabled = false; // glare desligado 2026-12-11: repintura a cada movimento do mouse
 
   useEffect(() => {
     return () => {
